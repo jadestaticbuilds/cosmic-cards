@@ -214,12 +214,28 @@
 
   /* ---------- GALLERY ---------- */
   .gstage{
-    position:relative; height:min(112vw, 500px); perspective:1250px; overflow:hidden;
+    --exw:min(64vw, 252px);
+    --floor:72%;
+    position:relative; height:min(126vw, 540px); perspective:950px; overflow:hidden;
     border-radius:18px; touch-action:pan-y;
-    background:radial-gradient(120% 90% at 50% 0%, #0a1122 0%, #05070f 62%);
+    background:#05070f;
     border:1px solid rgba(var(--targb,41,199,255),.28);
     box-shadow:inset 0 0 42px rgba(var(--targb,41,199,255),.07), 0 0 24px rgba(0,0,0,.28);
   }
+  .gstage::before{ /* the room: layered nebula depth behind the ring */
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(90% 55% at 50% -8%, rgba(124,77,255,.20), transparent 60%),
+      radial-gradient(60% 45% at 10% 32%, rgba(255,61,240,.07), transparent 65%),
+      radial-gradient(65% 50% at 90% 40%, rgba(41,199,255,.09), transparent 65%),
+      radial-gradient(120% 90% at 50% 0%, #0a1122 0%, #05070f 62%);
+  }
+  .gstage::after{ /* vignette, darkens the room edges */
+    content:""; position:absolute; inset:0; z-index:6; pointer-events:none;
+    background:radial-gradient(115% 100% at 50% 42%, transparent 52%, rgba(0,0,0,.38) 82%, rgba(0,0,0,.66) 100%);
+    box-shadow:inset 0 0 60px rgba(0,0,0,.5);
+  }
+  .gstarwrap{ position:absolute; inset:0; z-index:1; pointer-events:none; will-change:transform; }
   .gstars{ position:absolute; inset:-12%; pointer-events:none; opacity:.75;
     background-image:
       radial-gradient(1px 1px at 14% 26%, #fff, transparent),
@@ -235,14 +251,52 @@
     animation:gdrift 90s ease-in-out infinite alternate;
   }
   .gstars.far{ opacity:.4; animation-duration:140s; animation-direction:alternate-reverse; transform:scale(1.35); }
+  .gstars.near{ opacity:.5; animation-duration:60s;
+    background-image:
+      radial-gradient(2px 2px at 22% 18%, #fff, transparent),
+      radial-gradient(2px 2px at 78% 30%, #dff, transparent),
+      radial-gradient(2.5px 2.5px at 58% 66%, #fff, transparent),
+      radial-gradient(2px 2px at 36% 84%, #fcf, transparent),
+      radial-gradient(2px 2px at 88% 78%, #fff, transparent);
+  }
   @keyframes gdrift{ from{ transform:translate3d(-1.6%, -1%, 0); } to{ transform:translate3d(1.6%, 1.2%, 0); } }
-  .gring{ position:absolute; inset:0; transform-style:preserve-3d; }
+  .gdeco{ /* overhead HUD ring, echoing the concept's ceiling ring */
+    position:absolute; left:50%; top:-5%; z-index:1; width:135%; aspect-ratio:2.8; pointer-events:none;
+    transform:translateX(-50%); border-radius:50%;
+    border:1px solid rgba(var(--targb,41,199,255),.22);
+    box-shadow:0 0 24px rgba(var(--targb,41,199,255),.10), inset 0 0 24px rgba(var(--targb,41,199,255),.06);
+  }
+  .gdeco::after{ content:""; position:absolute; inset:9px; border-radius:50%; border:1px dashed rgba(var(--targb,41,199,255),.18); }
+  .gpool{ /* theme glow pooling on the floor under the ring */
+    position:absolute; left:50%; top:var(--floor); z-index:2; width:135%; height:150px; pointer-events:none;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse at center, rgba(var(--targb,41,199,255),.30), rgba(var(--targb,41,199,255),.10) 45%, transparent 68%);
+  }
+  .gfloorring{ position:absolute; left:50%; top:var(--floor); z-index:2; border-radius:50%; pointer-events:none;
+    transform:translate(-50%,-50%); border:1px solid rgba(var(--targb,41,199,255),.30); }
+  .gfloorring.r1{ width:118%; height:104px; }
+  .gfloorring.r2{ width:84%; height:72px; border-color:rgba(var(--targb,41,199,255),.20); }
+  .gfloorring.r3{ width:52%; height:44px; border-color:rgba(var(--targb,41,199,255),.26);
+    background:radial-gradient(ellipse at center, rgba(var(--targb,41,199,255),.12), transparent 70%); }
+  .gfloorfx{ /* gloss over the reflection zone, ties reflections into the floor */
+    position:absolute; left:0; right:0; top:var(--floor); bottom:0; z-index:5; pointer-events:none;
+    background:linear-gradient(180deg, rgba(var(--targb,41,199,255),.13), rgba(var(--targb,41,199,255),.03) 38%, rgba(0,0,0,.30) 88%, rgba(0,0,0,.5));
+    border-top:1px solid rgba(var(--targb,41,199,255),.35);
+    box-shadow:0 -1px 18px rgba(var(--targb,41,199,255),.18);
+  }
+  .gring{ position:absolute; inset:0; z-index:3; transform-style:preserve-3d; }
   .exhibit{
-    position:absolute; left:50%; top:50%; width:min(52vw, 205px); aspect-ratio:5/7;
-    margin-left:calc(min(52vw, 205px) / -2); margin-top:calc(min(52vw, 205px) * -0.7);
+    position:absolute; left:50%; top:var(--floor); width:var(--exw); aspect-ratio:5/7;
+    margin-left:calc(var(--exw) / -2); margin-top:calc(var(--exw) * -1.4);
     transform-style:preserve-3d; backface-visibility:hidden; -webkit-backface-visibility:hidden;
     cursor:pointer; will-change:transform, opacity;
   }
+  .exrefl{ /* floor reflection: mirrored copy below the card, faded out by mask */
+    position:absolute; left:0; top:100%; width:100%; height:54%; overflow:hidden; pointer-events:none; opacity:.42;
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.32) 55%, transparent 94%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.9), rgba(0,0,0,.32) 55%, transparent 94%);
+  }
+  .exrefl .excard{ top:0; bottom:auto; height:185.2%; transform:scaleY(-1); box-shadow:none; }
   .excard{
     position:absolute; inset:0; border-radius:9px; overflow:hidden;
     clip-path:polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
@@ -257,27 +311,59 @@
   .extier{ display:inline-block; margin-top:7px; font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
     color:var(--ta,#2bffc8); border:1px solid rgba(var(--targb,43,255,200),.7); border-radius:2px; padding:4px 11px; background:rgba(5,7,15,.8);
     clip-path:polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%); }
-  .hudc{ position:absolute; width:30px; height:30px; z-index:7; pointer-events:none; opacity:.72; }
-  .hudc.tl{ top:10px; left:10px; border-top:2px solid rgba(41,199,255,.65); border-left:2px solid rgba(41,199,255,.65); }
-  .hudc.tr{ top:10px; right:10px; border-top:2px solid rgba(41,199,255,.65); border-right:2px solid rgba(41,199,255,.65); }
-  .hudc.bl{ bottom:10px; left:10px; border-bottom:2px solid rgba(41,199,255,.65); border-left:2px solid rgba(41,199,255,.65); }
-  .hudc.br{ bottom:10px; right:10px; border-bottom:2px solid rgba(41,199,255,.65); border-right:2px solid rgba(41,199,255,.65); }
+  .hudc{ position:absolute; width:36px; height:36px; z-index:7; pointer-events:none; opacity:.9; }
+  .hudc.tl{ top:10px; left:10px; border-top:3px solid var(--ta,#29c7ff); border-left:3px solid var(--ta,#29c7ff); }
+  .hudc.tr{ top:10px; right:10px; border-top:3px solid var(--ta,#29c7ff); border-right:3px solid var(--ta,#29c7ff); }
+  .hudc.bl{ bottom:10px; left:10px; border-bottom:3px solid var(--ta,#29c7ff); border-left:3px solid var(--ta,#29c7ff); }
+  .hudc.br{ bottom:10px; right:10px; border-bottom:3px solid var(--ta,#29c7ff); border-right:3px solid var(--ta,#29c7ff); }
+  .hudtick{ position:absolute; z-index:7; pointer-events:none; background:rgba(var(--targb,41,199,255),.55); }
+  .hudtick.tc{ top:0; left:50%; width:44px; height:3px; transform:translateX(-50%); }
+  .hudtick.bc{ bottom:0; left:50%; width:44px; height:3px; transform:translateX(-50%); }
+  .hudtick.lc{ left:0; top:50%; width:3px; height:44px; transform:translateY(-50%); }
+  .hudtick.rc{ right:0; top:50%; width:3px; height:44px; transform:translateY(-50%); }
+  .greadout{
+    position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:7; pointer-events:none;
+    color:var(--ta,#29c7ff); font-size:9.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; white-space:nowrap;
+    text-shadow:0 0 8px rgba(var(--targb,41,199,255),.6); opacity:.92;
+  }
+  .greadout span{ color:var(--dim); font-weight:700; }
   .reticle{
-    position:absolute; left:50%; top:50%; z-index:8; pointer-events:none;
-    width:calc(min(52vw, 205px) + 30px); height:calc(min(52vw, 205px) * 1.4 + 30px);
+    position:absolute; left:50%; top:calc(var(--floor) - var(--exw) * 0.7); z-index:8; pointer-events:none;
+    width:calc(var(--exw) + 36px); height:calc(var(--exw) * 1.4 + 36px);
     transform:translate(-50%, -50%);
+    border:1px solid rgba(var(--targb,43,255,200),.16);
     filter:drop-shadow(0 0 9px rgba(var(--targb,43,255,200),.45));
     animation:retpulse 2.8s ease-in-out infinite;
   }
-  .reticle i{ position:absolute; width:38px; height:38px; display:block; }
-  .reticle .rtl{ top:0; left:0; border-top:3px solid var(--ta,#2bffc8); border-left:3px solid var(--ta,#2bffc8); }
-  .reticle .rtr{ top:0; right:0; border-top:3px solid var(--ta,#2bffc8); border-right:3px solid var(--ta,#2bffc8); }
-  .reticle .rbl{ bottom:0; left:0; border-bottom:3px solid var(--ta,#2bffc8); border-left:3px solid var(--ta,#2bffc8); }
-  .reticle .rbr{ bottom:0; right:0; border-bottom:3px solid var(--ta,#2bffc8); border-right:3px solid var(--ta,#2bffc8); }
+  .reticle i{ position:absolute; width:46px; height:46px; display:block; }
+  .reticle .rtl{ top:0; left:0; border-top:4px solid var(--ta,#2bffc8); border-left:4px solid var(--ta,#2bffc8); }
+  .reticle .rtr{ top:0; right:0; border-top:4px solid var(--ta,#2bffc8); border-right:4px solid var(--ta,#2bffc8); }
+  .reticle .rbl{ bottom:0; left:0; border-bottom:4px solid var(--ta,#2bffc8); border-left:4px solid var(--ta,#2bffc8); }
+  .reticle .rbr{ bottom:0; right:0; border-bottom:4px solid var(--ta,#2bffc8); border-right:4px solid var(--ta,#2bffc8); }
+  .reticle .tk{ position:absolute; display:block; background:var(--ta,#2bffc8); box-shadow:0 0 8px rgba(var(--targb,43,255,200),.7); }
+  .reticle .tk.t{ top:-3px; left:50%; width:22px; height:5px; transform:translateX(-50%); }
+  .reticle .tk.b{ bottom:-3px; left:50%; width:22px; height:5px; transform:translateX(-50%); }
+  .reticle .tk.l{ left:-3px; top:50%; width:5px; height:22px; transform:translateY(-50%); }
+  .reticle .tk.r{ right:-3px; top:50%; width:5px; height:22px; transform:translateY(-50%); }
   .reticle::after{
-    content:""; position:absolute; left:50%; top:-7px; width:11px; height:11px; transform:translateX(-50%) rotate(45deg);
+    content:""; position:absolute; left:50%; top:-17px; width:11px; height:11px; transform:translateX(-50%) rotate(45deg);
     background:var(--ta,#2bffc8); box-shadow:0 0 10px rgba(var(--targb,43,255,200),.8);
   }
+  .reticle::before{
+    content:""; position:absolute; left:50%; bottom:-17px; width:11px; height:11px; transform:translateX(-50%) rotate(45deg);
+    background:var(--ta,#2bffc8); box-shadow:0 0 10px rgba(var(--targb,43,255,200),.8);
+  }
+  .garrow{
+    position:absolute; top:calc(var(--floor) - var(--exw) * 0.7); z-index:9; width:46px; height:64px;
+    transform:translateY(-50%); cursor:pointer;
+    border:1px solid rgba(var(--targb,43,255,200),.55); color:var(--ta,#2bffc8);
+    background:linear-gradient(160deg, rgba(18,29,52,.88), rgba(6,10,20,.88));
+    font-size:26px; font-weight:900; line-height:1;
+    filter:drop-shadow(0 0 8px rgba(var(--targb,43,255,200),.3));
+  }
+  .garrow.prev{ left:8px; clip-path:polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 50%); }
+  .garrow.next{ right:8px; clip-path:polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%); }
+  .garrow:active{ transform:translateY(-50%) scale(.94); }
   @keyframes retpulse{ 0%,100%{ transform:translate(-50%,-50%) scale(1); opacity:.88; } 50%{ transform:translate(-50%,-50%) scale(1.022); opacity:1; } }
   .glabel{ text-align:center; margin-top:12px; min-height:20px; color:var(--ink); font-size:13.5px; letter-spacing:2px; text-transform:uppercase; }
   .glabel span{ color:var(--dim); }
@@ -296,7 +382,7 @@
   <header>
     <h1>Cosmic Cards</h1>
     <div class="tagline">Trading cards of the universe · Real photography</div>
-    <div class="stamp">12 cards · Build 3 · Gamified Gallery reskin</div>
+    <div class="stamp">12 cards · Build 4 · Concept-match Gallery</div>
   </header>
 
   <div class="controls">
@@ -325,11 +411,18 @@
 
   <div id="galleryview">
     <div class="gstage" id="gstage">
-      <div class="gstars far"></div>
-      <div class="gstars"></div>
+      <div class="gstarwrap" id="gstarwrap"><div class="gstars far"></div><div class="gstars"></div><div class="gstars near"></div></div>
+      <div class="gdeco" aria-hidden="true"></div>
+      <div class="gpool" aria-hidden="true"></div>
+      <div class="gfloorring r1" aria-hidden="true"></div><div class="gfloorring r2" aria-hidden="true"></div><div class="gfloorring r3" aria-hidden="true"></div>
       <div class="gring" id="gring"></div>
+      <div class="gfloorfx" aria-hidden="true"></div>
       <span class="hudc tl"></span><span class="hudc tr"></span><span class="hudc bl"></span><span class="hudc br"></span>
-      <div class="reticle" id="reticle" aria-hidden="true"><i class="rtl"></i><i class="rtr"></i><i class="rbl"></i><i class="rbr"></i></div>
+      <span class="hudtick tc"></span><span class="hudtick bc"></span><span class="hudtick lc"></span><span class="hudtick rc"></span>
+      <div class="greadout" id="greadout" aria-hidden="true"></div>
+      <div class="reticle" id="reticle" aria-hidden="true"><i class="rtl"></i><i class="rtr"></i><i class="rbl"></i><i class="rbr"></i><i class="tk t"></i><i class="tk b"></i><i class="tk l"></i><i class="tk r"></i></div>
+      <button class="garrow prev" id="gprev" aria-label="Previous card">&#8249;</button>
+      <button class="garrow next" id="gnext" aria-label="Next card">&#8250;</button>
     </div>
     <div class="glabel" id="glabel"></div>
     <div class="hint">Drag to turn the gallery · Tap the center card to open it</div>
@@ -653,15 +746,15 @@ document.querySelectorAll("#viewseg button").forEach(b => b.addEventListener("cl
 /* ---------- GALLERY ---------- */
 const gring = $("gring"), gstage = $("gstage");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let ringRot = 0, ringAnim = null, ringVel = 0;
+let ringRot = 0, ringAnim = null, ringVel = 0, lastCenter = -2;
 
 function ringStep(){ return list.length > 1 ? 360 / list.length : 0; }
 function ringRadius(){
   const n = list.length;
   if(n <= 1) return 0;
-  if(n === 2) return 190;
-  const w = Math.min(window.innerWidth * 0.52, 205);
-  return Math.round(Math.max(215, (w / 2 + 26) / Math.tan(Math.PI / n)));
+  if(n === 2) return 205;
+  const w = Math.min(window.innerWidth * 0.64, 252);
+  return Math.round(Math.max(300, (w / 2 - 10) / Math.tan(Math.PI / n)));
 }
 function centerIndex(){
   if(!list.length) return -1;
@@ -677,33 +770,44 @@ function layoutRing(){
     const a = i * step + ringRot;
     const rad = a * Math.PI / 180;
     const facing = Math.cos(rad);
-    ex.style.transform = `rotateY(${a}deg) translateZ(${R}px)`;
     const vis = Math.max(0, facing);
+    const sc = 0.93 + 0.13 * vis * vis;
+    ex.style.transform = `rotateY(${a}deg) translateZ(${R}px) scale(${sc.toFixed(3)})`;
     ex.style.opacity = (0.25 + 0.75 * vis).toFixed(2);
     ex.style.filter = `brightness(${(0.35 + 0.75 * vis).toFixed(2)})`;
     ex.dataset.center = (i === centerIndex()) ? "1" : "";
   });
+  if(!reduceMotion){
+    const wrap = $("gstarwrap");
+    if(wrap) wrap.style.transform = `translate3d(${(((ringRot % 360) + 360) % 360 * -0.03).toFixed(1)}px, 0, 0)`;
+  }
   const ci = centerIndex();
   const reticle = $("reticle");
   if(ci >= 0 && list[ci]){
     applyTheme(gstage, list[ci]); applyTheme(reticle, list[ci]); applyTheme(document.documentElement, list[ci]);
     reticle.classList.remove("hidden");
     $("glabel").innerHTML = list[ci].name + " <span>· " + list[ci].type + " · tap to open</span>";
-  } else { reticle.classList.add("hidden"); $("glabel").textContent = ""; }
+    if(ci !== lastCenter){
+      lastCenter = ci;
+      $("greadout").innerHTML = "<span>Target //</span> " + list[ci].name + " · " + list[ci].type + " · " + String(ci + 1).padStart(2, "0") + " / " + list.length;
+    }
+  } else { reticle.classList.add("hidden"); $("glabel").textContent = ""; if(lastCenter !== -1){ lastCenter = -1; $("greadout").textContent = ""; } }
   $("galempty").classList.toggle("hidden", list.length > 0);
 }
 function renderGallery(){
   if(ringAnim) cancelAnimationFrame(ringAnim);
-  ringRot = 0; ringVel = 0;
-  gring.innerHTML = list.map(c => `
-    <div class="exhibit" data-id="${c.id}"><div class="excard">
+  ringRot = 0; ringVel = 0; lastCenter = -2;
+  gring.innerHTML = list.map(c => {
+    const card = `<div class="excard">
       <div class="art"><img src="${c.img}" alt="${c.name} photograph" draggable="false">
       ${c.artist ? '<div class="ribbon">Artist impression</div>' : ''}</div>
       <div class="exbody"><div class="exname">${c.name}</div>
       <div class="extype">${c.type}</div>
       <div class="extier">${c.tier} class</div></div>
-    </div></div>`).join("");
-  gring.querySelectorAll(".exhibit").forEach(ex => applyTheme(ex.querySelector(".excard"), CARDS.find(c => c.id === ex.dataset.id)));
+    </div>`;
+    return `<div class="exhibit" data-id="${c.id}">${card}<div class="exrefl" aria-hidden="true">${card}</div></div>`;
+  }).join("");
+  gring.querySelectorAll(".exhibit").forEach(ex => applyTheme(ex, CARDS.find(c => c.id === ex.dataset.id)));
   layoutRing();
 }
 function ringAnimateTo(target, dur){
@@ -727,9 +831,12 @@ function openFromGallery(i){
   idx = i; rotY = 0; applyRot(); render(); setView("deck");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+$("gprev").addEventListener("click", () => { const s = ringStep(); if(s) ringAnimateTo(Math.round(ringRot / s) * s + s); });
+$("gnext").addEventListener("click", () => { const s = ringStep(); if(s) ringAnimateTo(Math.round(ringRot / s) * s - s); });
 let gdrag = null;
 gstage.addEventListener("pointerdown", e => {
   if(view !== "gallery") return;
+  if(e.target.closest(".garrow")) return;
   gdrag = { x: e.clientX, startRot: ringRot, moved: 0, lastX: e.clientX, lastT: performance.now(), vel: 0 };
   ringVel = 0;
   if(ringAnim) cancelAnimationFrame(ringAnim);
