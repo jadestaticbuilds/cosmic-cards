@@ -37,7 +37,7 @@
       radial-gradient(1px 1px at 92% 66%, #fff, transparent),
       radial-gradient(1px 1px at 44% 14%, #fff, transparent);
   }
-  .wrap{ position:relative; z-index:1; max-width:520px; margin:0 auto; padding:18px 16px 8px; }
+  .wrap{ position:relative; z-index:1; max-width:520px; margin:0 auto; padding:18px 16px 132px; }
   header{ text-align:center; margin-bottom:14px; }
   h1{
     font-size:30px; letter-spacing:4px; font-weight:800; text-transform:uppercase;
@@ -52,13 +52,15 @@
   .row{ display:flex; gap:8px; }
   .search{
     flex:1; background:rgba(10,15,30,.85); border:1px solid rgba(41,199,255,.35); color:var(--ink);
-    border-radius:10px; padding:10px 12px; font-size:15px; outline:none;
+    border-radius:4px; padding:10px 12px; font-size:15px; outline:none;
+    clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
     -webkit-user-select:text; user-select:text;
   }
   .search:focus{ border-color:var(--jade); box-shadow:0 0 0 2px rgba(43,255,200,.18); }
   .btn{
     background:rgba(10,15,30,.85); border:1px solid rgba(43,255,200,.4); color:var(--jade);
-    border-radius:10px; padding:10px 14px; font-size:14px; font-weight:700; letter-spacing:1px; cursor:pointer;
+    border-radius:4px; padding:10px 14px; font-size:14px; font-weight:700; letter-spacing:1px; cursor:pointer;
+    clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
   }
   .btn:active{ transform:scale(.97); }
   .btn.viewbtn{ color:var(--cyan); border-color:rgba(41,199,255,.4); }
@@ -69,19 +71,62 @@
   }
   .seg button + button{ border-left:1px solid rgba(41,199,255,.25); }
   .seg button.on{ background:var(--cyan); color:#04121f; }
-  .chips{ display:flex; gap:7px; flex-wrap:wrap; }
+  .chips{ display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; padding:3px 2px 7px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar{ display:none; }
   .chip{
-    border:1px solid rgba(143,168,191,.35); color:var(--dim); background:rgba(10,15,30,.6);
-    padding:6px 11px; border-radius:999px; font-size:12.5px; letter-spacing:1px; cursor:pointer; text-transform:uppercase;
+    flex:0 0 auto; width:72px; border:0; color:var(--dim); background:transparent;
+    padding:0; font-size:9.5px; font-weight:700; letter-spacing:1.2px; cursor:pointer; text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
   }
-  .chip.on{ color:#04140d; background:var(--jade); border-color:var(--jade); font-weight:800; box-shadow:0 0 12px rgba(43,255,200,.45); }
+  .chip .hex{
+    position:relative; width:48px; height:54px; display:block;
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background:rgba(143,168,191,.45);
+    filter:drop-shadow(0 0 5px rgba(41,199,255,.12));
+  }
+  .chip .hexin{
+    position:absolute; inset:2px; display:flex; align-items:center; justify-content:center;
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background:linear-gradient(160deg, rgba(16,25,46,.96), rgba(5,8,17,.96)); color:#9fd8e8;
+  }
+  .chip .hexin svg{ width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .chip.on{ color:var(--jade); }
+  .chip.on .hex{ background:var(--jade); filter:drop-shadow(0 0 10px rgba(43,255,200,.55)); }
+  .chip.on .hexin{ background:linear-gradient(160deg, rgba(43,255,200,.34), rgba(5,20,16,.96)); color:var(--jade); }
+  .chip:active{ transform:scale(.96); }
+
+  /* Chunky fixed game nav */
+  .bottomnav{
+    position:fixed; left:50%; transform:translateX(-50%); bottom:0; z-index:60;
+    width:min(520px, 100%); display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;
+    padding:9px 12px 34px; padding-bottom:max(34px, calc(10px + env(safe-area-inset-bottom)));
+    background:linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.92) 24%, rgba(5,7,15,.98));
+  }
+  .bottomnav button{
+    position:relative; min-height:58px; border:1px solid rgba(41,199,255,.38); color:var(--cyan);
+    background:linear-gradient(160deg, rgba(18,29,52,.97), rgba(6,10,20,.97));
+    clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    font-size:12px; font-weight:900; letter-spacing:1.6px; text-transform:uppercase; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.04), 0 8px 20px rgba(0,0,0,.42);
+  }
+  .bottomnav button svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .bottomnav button.on{
+    color:#06130d; background:linear-gradient(160deg, var(--ta,var(--jade)), rgba(20,70,58,.96));
+    border-color:rgba(var(--targb,43,255,200),.9);
+    filter:drop-shadow(0 0 12px rgba(var(--targb,43,255,200),.42));
+  }
+  .bottomnav button:active{ transform:scale(.97); }
 
   /* ---------- DECK ---------- */
   .deckhead{ display:flex; align-items:center; justify-content:space-between; margin:2px 2px 10px; }
   .counter{ color:var(--dim); font-size:12.5px; letter-spacing:2px; }
   .navbtn{
-    width:42px; height:42px; border-radius:50%; border:1px solid rgba(41,199,255,.45);
-    background:rgba(10,15,30,.85); color:var(--cyan); font-size:19px; cursor:pointer;
+    width:52px; height:48px; border-radius:4px; border:1px solid rgba(var(--targb,41,199,255),.62);
+    background:linear-gradient(160deg, rgba(18,29,52,.96), rgba(6,10,20,.96)); color:var(--ta,var(--cyan));
+    font-size:30px; font-weight:900; line-height:1; cursor:pointer;
+    clip-path:polygon(13px 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%, 0 13px);
+    filter:drop-shadow(0 0 8px rgba(var(--targb,41,199,255),.28));
   }
   .navbtn:active{ transform:scale(.94); }
   .scene{ perspective:1400px; display:flex; justify-content:center; padding:6px 0 2px; }
@@ -91,7 +136,8 @@
   }
   .card3d.grabbing{ cursor:grabbing; }
   .face{
-    position:absolute; inset:0; border-radius:18px; overflow:hidden;
+    position:absolute; inset:0; border-radius:12px; overflow:hidden;
+    clip-path:polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
     backface-visibility:hidden; -webkit-backface-visibility:hidden;
     background:linear-gradient(160deg, #0d1526, #070b16 55%, #0a0f1e);
     border:1px solid rgba(var(--targb,43,255,200),.6);
@@ -113,14 +159,19 @@
   }
   .tier{
     position:absolute; top:10px; right:10px; z-index:3; font-size:10px; font-weight:800; letter-spacing:1.5px;
-    padding:4px 8px; border-radius:6px; text-transform:uppercase; background:rgba(5,7,15,.82);
+    padding:5px 15px; border-radius:2px; text-transform:uppercase; background:rgba(5,7,15,.86);
+    clip-path:polygon(11px 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 11px 100%, 0 50%);
   }
   .tier{ color:var(--ta,#2bffc8); border:1px solid rgba(var(--targb,43,255,200),.7); box-shadow:0 0 10px rgba(var(--targb,43,255,200),.35); }
   .frontbody{ padding:13px 16px 12px; }
   .cname{ font-size:25px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; line-height:1.08; }
   .ctype{ color:var(--ta,#29c7ff); font-size:11.5px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-top:5px; }
   .quick{ display:flex; gap:8px; margin-top:13px; }
-  .qstat{ flex:1; background:rgba(var(--targb,41,199,255),.07); border:1px solid rgba(var(--targb,41,199,255),.22); border-radius:10px; padding:8px 6px; text-align:center; }
+  .qstat{ flex:1; background:rgba(var(--targb,41,199,255),.07); border:1px solid rgba(var(--targb,41,199,255),.22); border-radius:3px; padding:8px 6px; text-align:center; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+  .tierpips{ display:flex; gap:5px; margin-top:9px; align-items:center; }
+  .tierpips i{ width:15px; height:6px; display:block; background:rgba(143,168,191,.20); transform:skewX(-18deg); }
+  .tierpips i.on{ background:var(--ta,#2bffc8); box-shadow:0 0 7px rgba(var(--targb,43,255,200),.55); }
+  .tierpips span{ margin-left:5px; color:var(--dim); font-size:8.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; }
   .qstat b{ display:block; font-size:13.5px; color:#fff; line-height:1.2; }
   .qstat span{ display:block; font-size:9.5px; color:var(--dim); letter-spacing:1px; text-transform:uppercase; margin-top:3px; }
   .hint{ text-align:center; color:#54687e; font-size:11.5px; letter-spacing:1.5px; margin-top:12px; text-transform:uppercase; }
@@ -134,7 +185,7 @@
   .stats td{ padding:6px 4px; border-bottom:1px solid rgba(143,168,191,.14); vertical-align:top; }
   .stats td:first-child{ color:var(--dim); letter-spacing:1px; text-transform:uppercase; font-size:10.5px; width:38%; padding-top:8px; }
   .stats td:last-child{ color:#fff; }
-  .scalebox, .factbox{ margin-top:13px; border-radius:10px; padding:11px 12px; font-size:13px; line-height:1.5; }
+  .scalebox, .factbox{ margin-top:13px; border-radius:4px; padding:11px 12px; font-size:13px; line-height:1.5; clip-path:polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
   .scalebox{ background:rgba(var(--targb,43,255,200),.07); border:1px solid rgba(var(--targb,43,255,200),.32); }
   .scalebox b{ color:var(--ta,#2bffc8); letter-spacing:1.5px; font-size:10.5px; display:block; margin-bottom:4px; }
   .factbox{ background:rgba(var(--tbrgb,255,61,240),.07); border:1px solid rgba(var(--tbrgb,255,61,240),.34); }
@@ -148,7 +199,8 @@
   /* ---------- GRID ---------- */
   .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .mini{
-    border-radius:14px; overflow:hidden; cursor:pointer; background:linear-gradient(160deg,#0d1526,#070b16);
+    border-radius:9px; overflow:hidden; cursor:pointer; background:linear-gradient(160deg,#0d1526,#070b16);
+    clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
     border:1px solid rgba(var(--targb,41,199,255),.5);
     box-shadow:0 0 14px rgba(var(--targb,41,199,255),.16);
   }
@@ -162,10 +214,11 @@
 
   /* ---------- GALLERY ---------- */
   .gstage{
-    position:relative; height:min(128vw, 540px); perspective:1250px; overflow:hidden;
+    position:relative; height:min(112vw, 500px); perspective:1250px; overflow:hidden;
     border-radius:18px; touch-action:pan-y;
     background:radial-gradient(120% 90% at 50% 0%, #0a1122 0%, #05070f 62%);
-    border:1px solid rgba(41,199,255,.16);
+    border:1px solid rgba(var(--targb,41,199,255),.28);
+    box-shadow:inset 0 0 42px rgba(var(--targb,41,199,255),.07), 0 0 24px rgba(0,0,0,.28);
   }
   .gstars{ position:absolute; inset:-12%; pointer-events:none; opacity:.75;
     background-image:
@@ -191,7 +244,8 @@
     cursor:pointer; will-change:transform, opacity;
   }
   .excard{
-    position:absolute; inset:0; border-radius:14px; overflow:hidden;
+    position:absolute; inset:0; border-radius:9px; overflow:hidden;
+    clip-path:polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
     background:linear-gradient(160deg, #0d1526, #070b16 55%, #0a0f1e);
     border:1px solid rgba(var(--targb,43,255,200),.6);
     box-shadow:0 0 22px rgba(var(--targb,43,255,200),.30), 0 18px 36px rgba(0,0,0,.6);
@@ -201,11 +255,35 @@
   .exname{ font-size:16.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase; line-height:1.1; }
   .extype{ color:var(--ta,#29c7ff); font-size:9.5px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; margin-top:4px; }
   .extier{ display:inline-block; margin-top:7px; font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
-    color:var(--ta,#2bffc8); border:1px solid rgba(var(--targb,43,255,200),.7); border-radius:5px; padding:3px 6px; background:rgba(5,7,15,.8); }
+    color:var(--ta,#2bffc8); border:1px solid rgba(var(--targb,43,255,200),.7); border-radius:2px; padding:4px 11px; background:rgba(5,7,15,.8);
+    clip-path:polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%); }
+  .hudc{ position:absolute; width:30px; height:30px; z-index:7; pointer-events:none; opacity:.72; }
+  .hudc.tl{ top:10px; left:10px; border-top:2px solid rgba(41,199,255,.65); border-left:2px solid rgba(41,199,255,.65); }
+  .hudc.tr{ top:10px; right:10px; border-top:2px solid rgba(41,199,255,.65); border-right:2px solid rgba(41,199,255,.65); }
+  .hudc.bl{ bottom:10px; left:10px; border-bottom:2px solid rgba(41,199,255,.65); border-left:2px solid rgba(41,199,255,.65); }
+  .hudc.br{ bottom:10px; right:10px; border-bottom:2px solid rgba(41,199,255,.65); border-right:2px solid rgba(41,199,255,.65); }
+  .reticle{
+    position:absolute; left:50%; top:50%; z-index:8; pointer-events:none;
+    width:calc(min(52vw, 205px) + 30px); height:calc(min(52vw, 205px) * 1.4 + 30px);
+    transform:translate(-50%, -50%);
+    filter:drop-shadow(0 0 9px rgba(var(--targb,43,255,200),.45));
+    animation:retpulse 2.8s ease-in-out infinite;
+  }
+  .reticle i{ position:absolute; width:38px; height:38px; display:block; }
+  .reticle .rtl{ top:0; left:0; border-top:3px solid var(--ta,#2bffc8); border-left:3px solid var(--ta,#2bffc8); }
+  .reticle .rtr{ top:0; right:0; border-top:3px solid var(--ta,#2bffc8); border-right:3px solid var(--ta,#2bffc8); }
+  .reticle .rbl{ bottom:0; left:0; border-bottom:3px solid var(--ta,#2bffc8); border-left:3px solid var(--ta,#2bffc8); }
+  .reticle .rbr{ bottom:0; right:0; border-bottom:3px solid var(--ta,#2bffc8); border-right:3px solid var(--ta,#2bffc8); }
+  .reticle::after{
+    content:""; position:absolute; left:50%; top:-7px; width:11px; height:11px; transform:translateX(-50%) rotate(45deg);
+    background:var(--ta,#2bffc8); box-shadow:0 0 10px rgba(var(--targb,43,255,200),.8);
+  }
+  @keyframes retpulse{ 0%,100%{ transform:translate(-50%,-50%) scale(1); opacity:.88; } 50%{ transform:translate(-50%,-50%) scale(1.022); opacity:1; } }
   .glabel{ text-align:center; margin-top:12px; min-height:20px; color:var(--ink); font-size:13.5px; letter-spacing:2px; text-transform:uppercase; }
   .glabel span{ color:var(--dim); }
   @media (prefers-reduced-motion: reduce){
     .gstars{ animation:none; }
+    .reticle{ animation:none; }
   }
   .empty{ text-align:center; color:var(--dim); padding:34px 10px; font-size:14px; line-height:1.6; }
   footer{ text-align:center; color:#3d4f63; font-size:10.5px; letter-spacing:1.5px; margin-top:20px; text-transform:uppercase; line-height:1.9; }
@@ -218,21 +296,18 @@
   <header>
     <h1>Cosmic Cards</h1>
     <div class="tagline">Trading cards of the universe · Real photography</div>
-    <div class="stamp">12 cards · Build 2 · Per-card themes + 3D Gallery</div>
+    <div class="stamp">12 cards · Build 3 · Gamified Gallery reskin</div>
   </header>
 
   <div class="controls">
     <div class="row">
       <input class="search" id="search" type="search" placeholder="Search the deck..." autocomplete="off">
       <button class="btn" id="shuffle">Shuffle</button>
-      <div class="seg" id="viewseg">
-        <button data-v="deck" class="on">Deck</button><button data-v="gallery">Gallery</button><button data-v="grid">Grid</button>
-      </div>
     </div>
     <div class="chips" id="chips"></div>
   </div>
 
-  <div id="deckview">
+  <div id="deckview" class="hidden">
     <div class="deckhead">
       <button class="navbtn" id="prev" aria-label="Previous card">&#8249;</button>
       <div class="counter" id="counter"></div>
@@ -248,11 +323,13 @@
     <div class="hint">Drag the card to spin it · Tap to flip</div>
   </div>
 
-  <div id="galleryview" class="hidden">
+  <div id="galleryview">
     <div class="gstage" id="gstage">
       <div class="gstars far"></div>
       <div class="gstars"></div>
       <div class="gring" id="gring"></div>
+      <span class="hudc tl"></span><span class="hudc tr"></span><span class="hudc bl"></span><span class="hudc br"></span>
+      <div class="reticle" id="reticle" aria-hidden="true"><i class="rtl"></i><i class="rtr"></i><i class="rbl"></i><i class="rbr"></i></div>
     </div>
     <div class="glabel" id="glabel"></div>
     <div class="hint">Drag to turn the gallery · Tap the center card to open it</div>
@@ -270,6 +347,11 @@
   </footer>
 </div>
 
+<nav class="bottomnav" id="viewseg" aria-label="Cosmic Cards views">
+  <button data-v="gallery" class="on" aria-label="Gallery view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"></circle><ellipse cx="12" cy="12" rx="9" ry="4.2"></ellipse><path d="M3.5 15.5c2.8 2.2 5.6 3.3 8.5 3.3s5.7-1.1 8.5-3.3"></path></svg><span>Gallery</span></button>
+  <button data-v="deck" aria-label="Deck view"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2"></rect><path d="M9 4H6a2 2 0 0 0-2 2v12"></path><path d="M18 4h1a2 2 0 0 1 2 2v12"></path></svg><span>Deck</span></button>
+  <button data-v="grid" aria-label="Grid view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg><span>Grid</span></button>
+</nav>
 <script data-goatcounter="https://georgestriderbuilds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 "use strict";
@@ -413,19 +495,24 @@ function applyTheme(el, c){
 }
 
 const TYPES = ["ALL","PLANET","STAR","BLACK HOLE","GALAXY","NEBULA","EXOPLANET"];
-let typeFilter = "ALL", query = "", view = "deck";
+let typeFilter = "ALL", query = "", view = "gallery";
 let list = CARDS.slice();
 let idx = 0, rotY = 0, anim = null;
 
 const $ = id => document.getElementById(id);
 const card3d = $("card3d"), faceF = $("facefront"), faceB = $("faceback");
 
+function tierPips(c){
+  const filled = c.tier === "OMEGA" ? 5 : c.tier === "APEX" ? 4 : 3;
+  return `<div class="tierpips" aria-label="${c.tier} tier">${Array.from({length:5}, (_,i)=>`<i class="${i < filled ? 'on' : ''}"></i>`).join("")}<span>Tier signal</span></div>`;
+}
 function frontHTML(c){
   return `<div class="art"><img src="${c.img}" alt="${c.name} photograph" draggable="false">
     ${c.artist ? '<div class="ribbon">Artist impression</div>' : ''}
     <div class="tier ${c.tier}">${c.tier} class</div></div>
     <div class="frontbody"><div class="cname">${c.name}</div>
     <div class="ctype">${c.type}</div>
+    ${tierPips(c)}
     <div class="quick">${c.quick.map(q=>`<div class="qstat"><b>${q[0]}</b><span>${q[1]}</span></div>`).join("")}</div></div>`;
 }
 function backHTML(c){
@@ -442,7 +529,7 @@ function render(){
   if(!c){ faceF.innerHTML = ""; faceB.innerHTML = ""; $("counter").textContent = "0 / 0"; $("dots").innerHTML=""; return; }
   faceF.innerHTML = frontHTML(c);
   faceB.innerHTML = backHTML(c);
-  applyTheme(faceF, c); applyTheme(faceB, c); applyTheme(card3d, c);
+  applyTheme(faceF, c); applyTheme(faceB, c); applyTheme(card3d, c); applyTheme(document.documentElement, c);
   $("counter").textContent = (idx+1) + " / " + list.length + " · " + c.name.toUpperCase();
   $("dots").innerHTML = list.map((_,i)=>`<div class="dot ${i===idx?'on':''}" data-i="${i}"></div>`).join("");
   document.querySelectorAll(".dot").forEach(d => d.addEventListener("click", ()=>{ idx = +d.dataset.i; snapTo(0); render(); }));
@@ -521,8 +608,17 @@ $("shuffle").addEventListener("click", () => {
   if(view !== "deck") setView("deck");
 });
 
+const TYPE_ICONS = {
+  "ALL": '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>',
+  "PLANET": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><ellipse cx="12" cy="12" rx="9.5" ry="3.4"></ellipse></svg>',
+  "STAR": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"></path></svg>',
+  "BLACK HOLE": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"></circle><path d="M20 12c0 2.8-3.6 5-8 5-4.7 0-8.5-2.2-8.5-5S7 5.8 10.5 5.2C14 4.6 17 5.8 18.5 8"></path><path d="M4 15c2.5 2 5.4 3 8.5 3 3.8 0 7-1.5 8.5-4"></path></svg>',
+  "GALAXY": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"></circle><path d="M12 10.2c.8-2.8 3-4.2 5-3.7 2.2.5 3 3 1.8 5"></path><path d="M13.8 12c2.8.8 4.2 3 3.7 5-.5 2.2-3 3-5 1.8"></path><path d="M12 13.8c-.8 2.8-3 4.2-5 3.7-2.2-.5-3-3-1.8-5"></path><path d="M10.2 12C7.4 11.2 6 9 6.5 7c.5-2.2 3-3 5-1.8"></path></svg>',
+  "NEBULA": '<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.2 8.7 4.5 4.5 0 0 0 7 18z"></path><path d="M9 11h.01M15 9h.01M13 14h.01"></path></svg>',
+  "EXOPLANET": '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5"></circle><path d="M14 5.5A7 7 0 1 1 5.5 14"></path><path d="M17 15l4 4M19 13l3 3M15 19l3 3"></path></svg>'
+};
 const chipsEl = $("chips");
-chipsEl.innerHTML = TYPES.map(t => `<button class="chip ${t==='ALL'?'on':''}" data-t="${t}">${t}</button>`).join("");
+chipsEl.innerHTML = TYPES.map(t => `<button class="chip ${t==='ALL'?'on':''}" data-t="${t}" aria-label="Filter by ${t}"><span class="hex"><span class="hexin">${TYPE_ICONS[t] || ''}</span></span><span>${t}</span></button>`).join("");
 chipsEl.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
   typeFilter = ch.dataset.t;
   chipsEl.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === ch));
@@ -588,9 +684,12 @@ function layoutRing(){
     ex.dataset.center = (i === centerIndex()) ? "1" : "";
   });
   const ci = centerIndex();
+  const reticle = $("reticle");
   if(ci >= 0 && list[ci]){
+    applyTheme(gstage, list[ci]); applyTheme(reticle, list[ci]); applyTheme(document.documentElement, list[ci]);
+    reticle.classList.remove("hidden");
     $("glabel").innerHTML = list[ci].name + " <span>· " + list[ci].type + " · tap to open</span>";
-  } else $("glabel").textContent = "";
+  } else { reticle.classList.add("hidden"); $("glabel").textContent = ""; }
   $("galempty").classList.toggle("hidden", list.length > 0);
 }
 function renderGallery(){
