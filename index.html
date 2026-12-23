@@ -426,7 +426,7 @@
   <header>
     <h1>Cosmic Cards</h1>
     <div class="tagline">Trading cards of the universe · Real photography</div>
-    <div class="stamp">12 cards · Build 7 · One screen · Jade Static Builds</div>
+    <div class="stamp">18 cards · Build 8 · Full Solar System</div>
   </header>
 
   <div class="controls">
@@ -491,6 +491,42 @@
 "use strict";
 const CARDS = [
 {
+  id:"mercury", name:"Mercury", type:"PLANET", tier:"PRIME", img:"img/mercury.jpg", artist:false,
+  quick:[["4,879 km","Diameter"],["600 °C","Day to night swing"],["88 days","One year"]],
+  story:"The swift planet, a scorched iron world racing around the Sun every 88 days. Mercury is the smallest planet, barely wider than Earth's Moon, and most of its inside is a single enormous iron core, possibly the stripped remains of a bigger young planet that lost its outer layers to a giant collision. Its face is a museum of craters with almost no air to erase them, yet NASA's MESSENGER orbiter found water ice hiding in permanently shadowed craters at the poles, frozen solid in the dark, not far from ground hot enough to melt lead.",
+  stats:[["Diameter","4,879 km"],["Mass","3.30 × 10²³ kg · about 1/18 of Earth"],["Distance from Sun","0.39 AU · about 58 million km"],["Surface temp","About −180 °C at night, up to 430 °C by day"],["Moons","None"],["Visited","Mariner 10, 1974 · MESSENGER, the first Mercury orbiter, 2011 to 2015"]],
+  scale:"If the Sun were a beach ball, Mercury would be a poppy seed about 10 meters away, closer to the fire than any other world dares sit.",
+  fact:"Mercury is shrinking. As its giant iron core cools, the whole planet contracts, wrinkling its surface into cliffs hundreds of kilometers long, like the skin of a dried apple.",
+  credit:"Photo: NASA / JPL, MESSENGER mosaic. Public domain."
+},
+{
+  id:"venus", name:"Venus", type:"PLANET", tier:"APEX", img:"img/venus.jpg", artist:false,
+  quick:[["465 °C","Surface temp"],["92 atm","Air pressure"],["243 days","One day, backwards"]],
+  story:"Earth's estranged twin. Venus is nearly our size, but a runaway greenhouse effect made it the hottest planet in the solar system, hotter than Mercury even though it sits farther from the Sun. Its air is carbon dioxide crushed to 92 times Earth's surface pressure, its clouds are made of sulfuric acid, and it spins backwards so slowly that one day on Venus outlasts its whole year. No camera can see the ground through that murk, so this portrait was drawn by radar: NASA's Magellan orbiter pinged through the clouds for four years to map a hidden world.",
+  stats:[["Diameter","12,104 km"],["Mass","4.87 × 10²⁴ kg · about 82 percent of Earth"],["Distance from Sun","0.72 AU · about 108 million km"],["Surface","About 465 °C under 92 atmospheres of pressure"],["Sky","Carbon dioxide under clouds of sulfuric acid"],["Mapped","Magellan radar survey, 1990 to 1994"]],
+  scale:"If Earth were a beach ball, Venus would be a beach ball barely a centimeter smaller, the closest twin Earth has, wrapped in fog nothing can see through.",
+  fact:"Venus spins backwards, and so slowly that its day is longer than its year. A sunrise there comes once every 117 Earth days, and the Sun rises in the west.",
+  credit:"Image: NASA / JPL, Magellan radar global view (PIA00104), colored from radar data. Public domain. The surface itself cannot be photographed through the clouds."
+},
+{
+  id:"earth", name:"Earth", type:"PLANET", tier:"APEX", img:"img/earth.jpg", artist:false,
+  quick:[["12,742 km","Diameter"],["71%","Covered by ocean"],["Only one","Known living world"]],
+  story:"Home, and the control group for every other card in this deck. Earth is the only world known to hold liquid water oceans on its surface, an oxygen sky, and life, from trench microbes to the crew who took this photograph. Apollo 17's astronauts shot the Blue Marble on December 7, 1972, on their way to the Moon: the first fully sunlit portrait of the whole planet, Africa and Antarctica in a single frame. Everything you have ever known happened on the small blue disk in this picture.",
+  stats:[["Diameter","12,742 km"],["Mass","5.97 × 10²⁴ kg, the densest planet in the solar system"],["Distance from Sun","1 AU · about 150 million km, the yardstick every other distance in this deck is measured with"],["Moon","One, unusually large for its planet, and it steadies Earth's tilt"],["Age","About 4.54 billion years"],["Photo","Apollo 17, December 7, 1972, taken by the crew on the way to the Moon"]],
+  scale:"If Earth were a beach ball, the whole life-giving atmosphere would be thinner than the plastic skin of the ball, and Everest would be a bump smaller than a grain of sand.",
+  fact:"Earth is the only planet not named for a god, and the densest world in the solar system. It is also, so far, the only confirmed place in the universe where anyone is looking back.",
+  credit:"Photo: NASA, Apollo 17 crew, the Blue Marble, 1972. Public domain."
+},
+{
+  id:"mars", name:"Mars", type:"PLANET", tier:"PRIME", img:"img/mars.jpg", artist:false,
+  quick:[["21.9 km","Tallest volcano"],["4,000 km","Canyon system"],["24h 37m","One day"]],
+  story:"The red planet, a cold desert wearing the solar system's biggest scenery. Mars hosts Olympus Mons, a volcano about two and a half times the height of Everest, and Valles Marineris, a canyon system long enough to stretch across the United States. The dark scar across this photo is that canyon. Mars was once warm and wet, with rivers carving valleys and lakes filling craters. Today its water survives mostly as ice and its air is a whisper of what it was, while robot rovers crawl its crater floors reading the rocks of a world that lost its climate.",
+  stats:[["Diameter","6,779 km"],["Mass","6.42 × 10²³ kg · about a tenth of Earth"],["Distance from Sun","1.52 AU · about 228 million km"],["Tallest peak","Olympus Mons, about 21.9 km, roughly 2.5 × Everest"],["Moons","2 small lumpy moons, Phobos and Deimos"],["Average temp","About −65 °C, though summer afternoons at the equator can reach 20 °C"]],
+  scale:"Mars packs a whole planet's worth of extremes into a small frame: its dry, rocky surface adds up to about the same total area as all of Earth's continents combined.",
+  fact:"Sunsets on Mars are blue. Fine dust scatters the red light across the whole sky and leaves a cold blue glow around the setting Sun, an Earth sunset turned inside out.",
+  credit:"Photo: NASA / JPL / USGS, Viking orbiter global mosaic. Public domain. The scar across the middle is Valles Marineris."
+},
+{
   id:"jupiter", name:"Jupiter", type:"PLANET", tier:"APEX", img:"img/jupiter.jpg", artist:false,
   quick:[["139,820 km","Diameter"],["318 × Earth","Mass"],["9h 56m","One day"]],
   story:"The king of the planets, a ball of hydrogen and helium so large that every other planet in the solar system could fit inside it. Jupiter formed first, about 4.6 billion years ago, and its gravity has been shepherding the solar system ever since, flinging comets around and shielding the inner planets. Its stripes are rivers of cloud moving in opposite directions, and the Great Red Spot is a storm wider than Earth that has been raging for centuries.",
@@ -509,6 +545,15 @@ const CARDS = [
   credit:"Photo: NASA / JPL / Space Science Institute, Cassini equinox mosaic. Public domain."
 },
 {
+  id:"uranus", name:"Uranus", type:"PLANET", tier:"PRIME", img:"img/uranus.jpg", artist:false,
+  quick:[["98°","Sideways tilt"],["−224 °C","Coldest air measured"],["84 years","One year"]],
+  story:"The sideways planet. Something enormous smashed into Uranus long ago and knocked it clean over, so it rolls around the Sun lying on its side, its rings and moons circling over its poles, each pole taking a 21 year turn facing the Sun. Behind the pale, hazy face on this card, the calmest looking in the deck, Uranus is an ice giant of water, ammonia and methane slush, and its atmosphere is the coldest ever measured on any planet. Only one spacecraft has ever been there: Voyager 2, for a single flyby in 1986.",
+  stats:[["Diameter","50,724 km"],["Mass","8.68 × 10²⁵ kg · about 14.5 Earths"],["Distance from Sun","19.2 AU · about 2.9 billion km"],["Tilt","97.8 degrees, it orbits lying on its side"],["Cold record","About −224 °C in its upper air, the coldest planetary atmosphere ever measured"],["Moons","29 known, the newest announced in 2025"],["Discovered","1781, by William Herschel, the first planet found with a telescope"]],
+  scale:"If the Sun were a beach ball, Uranus would be a marble rolling on its side about half a kilometer away, out in the deep cold and dark.",
+  fact:"Uranus was nearly named George. Herschel proposed calling it the Georgian Planet after King George III, and British almanacs printed that name for decades before Uranus won out.",
+  credit:"Photo: NASA, Voyager 2 flyby, 1986. Public domain. The pale face is real: Uranus really is this featureless in visible light."
+},
+{
   id:"neptune", name:"Neptune", type:"PLANET", tier:"PRIME", img:"img/neptune.jpg", artist:false,
   quick:[["2,100 km/h","Top winds"],["165 years","One year"],["−200 °C","Average temp"]],
   story:"The deep blue edge of the Sun's family, found by mathematics before any telescope saw it. Astronomers noticed Uranus being tugged off course, calculated where the culprit had to be, and pointed a telescope at empty sky in 1846. Neptune was there, within a degree of the prediction. It is a world of supersonic storms and methane ice haze, lit by sunlight 900 times fainter than ours, and it has completed exactly one orbit since its discovery.",
@@ -516,6 +561,15 @@ const CARDS = [
   scale:"If the Sun were a beach ball on a goal line, Neptune would be a blue marble about 800 meters down the field, in the dark and the cold.",
   fact:"Neptune radiates more than twice as much heat as it receives from the distant Sun. Something inside it is still cooking, 4.5 billion years after it formed.",
   credit:"Photo: NASA, Voyager 2 flyby, 1989. Public domain."
+},
+{
+  id:"pluto", name:"Pluto", type:"DWARF PLANET", tier:"PRIME", img:"img/pluto.jpg", artist:false,
+  quick:[["2,377 km","Diameter"],["248 years","One year"],["−229 °C","Average temp"]],
+  story:"The beloved exile. Pluto was the ninth planet for 76 years, until astronomers started finding worlds like it out in the Kuiper Belt and voted it into a new category in 2006: dwarf planet. The demotion never dented its fame, and in 2015 NASA's New Horizons flew past after a nine year journey and found a world far stranger than expected: glaciers of nitrogen ice, mountains of water ice, a thin blue haze, and a vast pale heart, a frozen sea that may be slowly rolling the whole dwarf planet onto its side.",
+  stats:[["Diameter","2,377 km, smaller than Earth's Moon"],["Mass","1.30 × 10²² kg · about 0.2 percent of Earth"],["Distance from Sun","About 39.5 AU · roughly 5.9 billion km, on a tilted, looping orbit"],["Moons","5, and Charon is half Pluto's size, so the pair waltz around a point in space between them"],["The heart","Sputnik Planitia, a nitrogen ice glacier about 1,000 km wide"],["Discovered","1930, by Clyde Tombaugh · visited once, by New Horizons in July 2015"]],
+  scale:"Pluto is small enough to unroll onto a map: its entire surface would cover about the area of Russia, with very little to spare.",
+  fact:"Pluto has not completed even one orbit since the year it was discovered. Its year is 248 Earth years long, so the first full lap since 1930 finishes in 2178.",
+  credit:"Photo: NASA / Johns Hopkins APL / SwRI, New Horizons true color image, 2015, reprocessed 2018. Public domain."
 },
 {
   id:"wasp12b", name:"WASP-12b", type:"EXOPLANET", tier:"APEX", img:"img/wasp12b.jpg", artist:true,
@@ -603,6 +657,12 @@ const CARDS = [
 /* Per-card color themes, drawn from the object itself (George, Dec 22, 2026).
    a = primary accent (frame edge, type line, scale box), b = secondary (back accents, tier text). */
 const THEMES = {
+  mercury:    { a:"#c8ccd4", b:"#8f97a3" },
+  venus:      { a:"#ffb02e", b:"#ffe08a" },
+  earth:      { a:"#3fa7ff", b:"#5ce08a" },
+  mars:       { a:"#d63c14", b:"#ff7a45" },
+  uranus:     { a:"#7fe8dc", b:"#d8fff6" },
+  pluto:      { a:"#e8c39a", b:"#a83a2e" },
   jupiter:    { a:"#e07b39", b:"#f2d5a0" },
   saturn:     { a:"#e8c87a", b:"#f7ead0" },
   neptune:    { a:"#3f7bff", b:"#39d5ff" },
@@ -729,7 +789,7 @@ document.addEventListener("keydown", e => {
 
 function refilter(){
   const q = query.trim().toLowerCase();
-  list = CARDS.filter(c => (typeFilter === "ALL" || c.type === typeFilter) && (!q || c.name.toLowerCase().includes(q)));
+  list = CARDS.filter(c => (typeFilter === "ALL" || c.type === typeFilter || (typeFilter === "PLANET" && c.type === "DWARF PLANET")) && (!q || c.name.toLowerCase().includes(q)));
   idx = 0; rotY = 0; applyRot(); render(); renderGrid(); renderGallery();
 }
 $("search").addEventListener("input", e => { query = e.target.value; refilter(); });
