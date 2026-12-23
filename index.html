@@ -487,25 +487,104 @@
     .gpname{ font-size:15px; }
     .gpview{ width:92px; font-size:11.5px; }
   }
+  .excard .art{ height:76%; margin:8px 8px 0; }
+  .exbody{ padding:7px 11px 8px; }
+  .exname{ font-size:15px; }
   .hidden{ display:none !important; }
+
+/* ---------- BUILD 11: REFERENCE UI ---------- */
+  /* slim top: one compact brand row + one chip row; search lives behind
+     the nav Search button and the gear, in a collapsible row */
+  .wrap{ padding-top:8px; }
+  .brandrow{ flex:none; display:flex; align-items:center; gap:9px; margin-bottom:7px; }
+  .brandmark{ width:36px; height:40px; flex:none; display:flex; align-items:center; justify-content:center;
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background:linear-gradient(160deg, rgba(43,255,200,.85), rgba(124,77,255,.85));
+    filter:drop-shadow(0 0 8px rgba(43,255,200,.4)); }
+  .brandmark svg{ width:23px; height:23px; fill:#06130d; stroke:#06130d; stroke-width:1; }
+  .brandmark svg circle{ fill:none; stroke:#06130d; stroke-width:1.6; }
+  .brandtxt{ flex:1; min-width:0; }
+  .brandname{ font-size:14.5px; font-weight:900; letter-spacing:1.7px; text-transform:uppercase; line-height:1.05; white-space:nowrap; }
+  .brandname b{ color:var(--jade); font-weight:900; }
+  .brandsub{ color:#54687e; font-size:8.5px; letter-spacing:1.6px; text-transform:uppercase; margin-top:2px; white-space:nowrap; }
+  .gearbtn{ flex:none; width:34px; height:34px; cursor:pointer; color:#9fd8e8;
+    border:1px solid rgba(41,199,255,.4); background:linear-gradient(160deg, rgba(18,29,52,.95), rgba(6,10,20,.95));
+    clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); display:flex; align-items:center; justify-content:center; }
+  .gearbtn svg{ width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; }
+  .gearbtn:active{ transform:scale(.93); }
+  .brandrow .hudpills{ flex:none; }
+  .searchrow{ flex:none; display:flex; gap:8px; margin-bottom:7px; }
+  .searchrow .search{ flex:1; }
+  .chips{ flex:none; margin-bottom:7px; }
+  .chip{ width:58px; font-size:8px; }
+  .chip .hex{ width:38px; height:42px; }
+  .chip .hexin svg{ width:19px; height:19px; }
+  /* thin HUD arc replaces the chunky corner reticle */
+  .reticle{ display:none !important; }
+  .hudarc{ position:absolute; z-index:8; pointer-events:none; overflow:visible; opacity:.6;
+    left:50%; top:calc(var(--floor) - var(--exw) * 0.7);
+    width:calc(var(--exw) * 1.52); aspect-ratio:1; transform:translate(-50%,-50%);
+    filter:drop-shadow(0 0 6px rgba(var(--targb,43,255,200),.35)); opacity:.95; }
+  .gstage.webgl .hudarc{ transform:none; }
+  .hudarc circle{ fill:none; stroke:var(--ta,#2bffc8); }
+  .hudarc .arc-outer{ stroke-width:1.4; opacity:.4; stroke-dasharray:2 7; }
+  .hudarc .arc-main{ stroke-width:2; opacity:.85; stroke-dasharray:64 10 4 10 22 8 3 8; }
+  .hudarc .arc-in{ stroke-width:1.1; opacity:.5; stroke-dasharray:1.5 6; }
+  .hudarc .arcd{ fill:var(--ta,#2bffc8); transform-box:fill-box; transform-origin:center; transform:rotate(45deg); opacity:.95; }
+  /* big angular side chevrons, reference style */
+  .garrow{ width:52px; height:88px; font-size:36px; top:50%; background:linear-gradient(160deg, rgba(18,29,52,.72), rgba(6,10,20,.78)); }
+  .garrow.prev{ left:6px; clip-path:polygon(38% 0, 100% 14%, 100% 86%, 38% 100%, 0 50%); }
+  .garrow.next{ right:6px; clip-path:polygon(0 14%, 62% 0, 100% 50%, 62% 100%, 0 86%); }
+  /* info panel: reference rows with segmented meters of the real stats */
+  .gpstats{ flex-direction:column; gap:5px; margin-top:8px; }
+  .gprow{ display:flex; align-items:center; gap:8px; }
+  .gplab{ flex:0 0 86px; color:var(--dim); font-size:8.5px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gpbar{ flex:1; display:flex; gap:3px; min-width:0; }
+  .gpbar i{ flex:1; height:7px; display:block; background:rgba(143,168,191,.18); transform:skewX(-18deg); }
+  .gpbar i.on{ background:var(--ta,#2bffc8); box-shadow:0 0 6px rgba(var(--targb,43,255,200),.55); }
+  .gpval{ flex:none; color:#fff; font-size:11.5px; font-weight:800; white-space:nowrap; }
+  .gpcta{ flex:none; width:104px; display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:5px; }
+  .gpview{ width:100%; padding:13px 6px; }
+  .gpsub2{ text-align:center; color:var(--dim); font-size:8px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; }
+  /* deck front goes full-bleed like the reference face */
+  .face.front .art{ height:69%; }
+  .face.front .frontbody{ padding:10px 16px 10px; }
+  .face.front .cname{ font-size:23px; }
+  /* card backs: the scroll region must truly reach the end. Copilot's
+     classic missing piece (min-height:0 chain) plus room at the end, and
+     the back owns its vertical pan instead of the card drag handler. */
+  .scene{ min-height:0; }
+  .backscroll{ height:100%; max-height:100%; overflow-y:auto; overscroll-behavior:contain;
+    touch-action:pan-y; padding:16px 16px 40px; scrollbar-width:thin; }
+  .backscroll .credit{ padding-bottom:6px; }
+  @media (max-height: 760px){
+    .brandsub{ display:none; }
+    .brandmark{ width:34px; height:38px; }
+    .brandname{ font-size:15px; }
+    .chip{ width:52px; } .chip .hex{ width:33px; height:37px; }
+    .gpcta{ width:92px; }
+    .gplab{ flex-basis:70px; }
+  }
 </style>
 </head>
 <body>
 <div class="stars"></div>
 <div class="wrap">
-  <header>
-    <h1>Cosmic Cards</h1>
-    <div class="tagline">Trading cards of the universe · Real photography</div>
-    <div class="stamp">54 cards · Build 10 · Screenshot Match</div>
-  </header>
-
-  <div class="controls">
-    <div class="row">
-      <input class="search" id="search" type="search" placeholder="Search the deck..." autocomplete="off">
-      <button class="btn" id="shuffle">Shuffle</button>
+  <div class="brandrow">
+    <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path><circle cx="12" cy="12" r="2.6"></circle></svg></div>
+    <div class="brandtxt">
+      <div class="brandname">Cosmic <b>Vault</b></div>
+      <div class="brandsub stamp">Build 11 · Reference UI</div>
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="hudpills"><span class="hudpill" id="hudtotal"><b>54</b> cards</span><span class="hudpill alt" id="hudpos">01 / 54</span></div>
+    <button class="gearbtn" id="gearbtn" aria-label="Deck tools, search and shuffle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"></path></svg></button>
   </div>
+
+  <div class="searchrow hidden" id="searchrow">
+    <input class="search" id="search" type="search" placeholder="Search the deck..." autocomplete="off">
+    <button class="btn" id="shuffle">Shuffle</button>
+  </div>
+  <div class="chips" id="chips"></div>
 
   <div id="deckview" class="hidden">
     <div class="deckhead">
@@ -524,10 +603,6 @@
   </div>
 
   <div id="galleryview">
-    <div class="hudbar">
-      <div class="hudmark"><i></i><span>Cosmic <b>Vault</b></span></div>
-      <div class="hudpills"><span class="hudpill" id="hudtotal"><b>54</b> cards</span><span class="hudpill alt" id="hudpos">01 / 54</span></div>
-    </div>
     <div class="gstage" id="gstage">
       <div class="groom" aria-hidden="true"></div>
       <div class="gstarwrap" id="gstarwrap"><div class="gstars far"></div><div class="gstars"></div><div class="gstars near"></div></div>
@@ -541,6 +616,7 @@
       <span class="hudtick tc"></span><span class="hudtick bc"></span><span class="hudtick lc"></span><span class="hudtick rc"></span>
       <div class="greadout" id="greadout" aria-hidden="true"></div>
       <div class="reticle" id="reticle" aria-hidden="true"><i class="rtl"></i><i class="rtr"></i><i class="rbl"></i><i class="rbr"></i><i class="tk t"></i><i class="tk b"></i><i class="tk l"></i><i class="tk r"></i></div>
+      <svg class="hudarc" id="hudarc" viewBox="0 0 400 400" aria-hidden="true"><circle class="arc-outer" cx="200" cy="200" r="186"></circle><circle class="arc-main" cx="200" cy="200" r="168"></circle><circle class="arc-in" cx="200" cy="200" r="152"></circle><rect class="arcd" x="194" y="6" width="12" height="12"></rect><rect class="arcd" x="194" y="382" width="12" height="12"></rect><rect class="arcd" x="6" y="194" width="12" height="12"></rect><rect class="arcd" x="382" y="194" width="12" height="12"></rect></svg>
       <button class="garrow prev" id="gprev" aria-label="Previous card">&#8249;</button>
       <button class="garrow next" id="gnext" aria-label="Next card">&#8250;</button>
     </div>
@@ -551,7 +627,7 @@
         <div class="gpdesc" id="gpdesc"></div>
         <div class="gpstats" id="gpstats"></div>
       </div>
-      <button class="gpview" id="gpview">View card<span>Opens in deck</span></button>
+      <div class="gpcta"><button class="gpview" id="gpview">View card</button><div class="gpsub2">Opens in Deck</div></div>
     </div>
     <div class="empty hidden" id="galempty">No cards match. Try another word, or clear the filter.</div>
   </div>
@@ -1149,9 +1225,8 @@ function frontHTML(c){
     ${c.artist ? '<div class="ribbon">Artist impression</div>' : ''}
     <div class="tier ${c.tier}">${c.tier} class</div></div>
     <div class="frontbody"><div class="cname">${c.name}</div>
-    <div class="ctype">${c.type}</div>
-    ${tierPips(c)}
-    <div class="quick">${c.quick.map(q=>`<div class="qstat"><b>${q[0]}</b><span>${q[1]}</span></div>`).join("")}</div></div>`;
+    <div class="ctype">${c.type} · ${c.tier} class</div>
+    ${tierPips(c)}</div>`;
 }
 function backHTML(c){
   return `<div class="backscroll"><div class="bname">${c.name}</div>
@@ -1193,8 +1268,19 @@ function animateTo(target, dur){
 function snapTo(base){ animateTo(Math.round((rotY - base)/360)*360 + base); }
 function flip(){ animateTo(Math.round(rotY/180)*180 + 180, 450); }
 
-let drag = null;
+let drag = null, backTap = null;
 card3d.addEventListener("pointerdown", e => {
+  /* Build 11 (note 2): when the back is showing, a touch that starts on
+     the back's scroll region belongs to the scroll, not the spin. The
+     drag handler used to capture every pointer and rotate the card, so
+     long backs could never be scrolled to their end. */
+  const norm = ((rotY % 360) + 360) % 360;
+  if(norm > 90 && norm < 270 && e.target.closest(".backscroll")){
+    /* the scroll owns drags, but a clean tap (no move, no scroll) still flips */
+    const bs = e.target.closest(".backscroll");
+    backTap = { x: e.clientX, y: e.clientY, t: performance.now(), st: bs.scrollTop, bs };
+    return;
+  }
   drag = { x: e.clientX, startRot: rotY, moved: 0, t: performance.now() };
   card3d.classList.add("grabbing");
   card3d.setPointerCapture(e.pointerId);
@@ -1208,6 +1294,12 @@ card3d.addEventListener("pointermove", e => {
   applyRot();
 });
 card3d.addEventListener("pointerup", e => {
+  if(backTap){
+    const bt = backTap; backTap = null;
+    const moved = Math.hypot(e.clientX - bt.x, e.clientY - bt.y);
+    if(moved < 8 && performance.now() - bt.t < 450 && bt.bs.scrollTop === bt.st) flip();
+    return;
+  }
   if(!drag) return;
   card3d.classList.remove("grabbing");
   const wasDrag = drag.moved > 8;
@@ -1215,7 +1307,7 @@ card3d.addEventListener("pointerup", e => {
   if(wasDrag){ animateTo(Math.round(rotY/180)*180); }
   else flip();
 });
-card3d.addEventListener("pointercancel", ()=>{ drag = null; card3d.classList.remove("grabbing"); snapTo(0); });
+card3d.addEventListener("pointercancel", ()=>{ drag = null; backTap = null; card3d.classList.remove("grabbing"); snapTo(0); });
 
 function goto(i){
   if(!list.length) return;
@@ -1293,7 +1385,15 @@ function setView(v){
   if(window.G3D) window.G3D.setActive(v === "gallery" && use3D);
 }
 document.querySelectorAll("#viewseg button[data-v]").forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
-$("navsearch").addEventListener("click", () => { const inp = $("search"); inp.focus(); inp.scrollIntoView({ block: "nearest" }); });
+function toggleSearch(focusIt){
+  const row = $("searchrow");
+  const show = row.classList.contains("hidden");
+  row.classList.toggle("hidden", !show);
+  if(show && focusIt) $("search").focus();
+  if(window.G3D) window.G3D.setActive(view === "gallery" && use3D);
+}
+$("navsearch").addEventListener("click", () => toggleSearch(true));
+$("gearbtn").addEventListener("click", () => toggleSearch(false));
 
 /* ---------- GALLERY ---------- */
 const gring = $("gring"), gstage = $("gstage");
@@ -1302,7 +1402,7 @@ let use3D = false;
 function tryInit3D(){
   if(use3D || !window.G3D) return;
   let okInit = false;
-  try{ okInit = window.G3D.init(gstage, () => ringRot, $("reticle")); }catch(e){ okInit = false; }
+  try{ okInit = window.G3D.init(gstage, () => ringRot, $("reticle"), $("hudarc")); }catch(e){ okInit = false; }
   if(okInit){
     use3D = true;
     gstage.classList.add("webgl");
@@ -1383,13 +1483,23 @@ function updatePanel(i){
   applyTheme(panel, c);
   $("gpname").textContent = c.name;
   $("gptier").textContent = c.tier + " class";
-  const deckNo = CARDS.indexOf(c) + 1;
-  $("gpsub").textContent = c.type + " // Card " + String(deckNo).padStart(2, "0") + " of " + CARDS.length;
+  $("gpsub").textContent = c.type + " // " + c.quick[0][1] + " " + c.quick[0][0];
   const dot = c.story.indexOf(". ");
   let desc = dot > 40 ? c.story.slice(0, dot + 1) : c.scale;
   if(desc.length > 118) desc = desc.slice(0, 115).trim() + "...";
   $("gpdesc").textContent = desc;
-  $("gpstats").innerHTML = c.quick.map(q=>`<div class="gpstat"><b>${q[0]}</b><span>${q[1]}</span></div>`).join("");
+  const nums = c.quick.map(q => {
+    const m = String(q[0]).replace(/,/g, "").match(/(-?[\d.]+)\s*\/\s*([\d.]+)|(-?[\d.]+)/);
+    if(!m) return NaN;
+    return m[3] !== undefined ? parseFloat(m[3]) : parseFloat(m[1]) / parseFloat(m[2]);
+  });
+  const maxN = Math.max(...nums.filter(v => isFinite(v) && v > 0), 0);
+  $("gpstats").innerHTML = c.quick.map((q, i) => {
+    const v = nums[i];
+    const filled = (isFinite(v) && maxN > 0) ? Math.max(1, Math.round(8 * Math.abs(v) / maxN)) : 4;
+    const segs = Array.from({length: 8}, (_, k) => `<i class="${k < filled ? 'on' : ''}"></i>`).join("");
+    return `<div class="gprow"><span class="gplab">${q[1]}</span><span class="gpbar">${segs}</span><b class="gpval">${q[0]}</b></div>`;
+  }).join("");
   $("hudtotal").innerHTML = "<b>" + CARDS.length + "</b> cards";
   $("hudpos").textContent = String(i + 1).padStart(2, "0") + " / " + list.length;
   $("gpview").onclick = () => openFromGallery(i);
@@ -1493,7 +1603,7 @@ window.G3D = (() => {
   const CAM_Y = 1.6, LOOK_Y = 2.2, CEIL_Y = 7.2, CEIL_R = 2.0;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let inited = false, active = false;
-  let stage = null, getRot = null, reticleEl = null;
+  let stage = null, getRot = null, reticleEl = null, hudarcEl = null;
   let renderer, scene, camera, raycaster;
   let ringGroup, ceilGroup, stars, poolMat, ceilThemeMat, poolMesh = null;
   let floorMats = [], floorScales = [];
@@ -1542,96 +1652,100 @@ window.G3D = (() => {
     const { canvas, card, theme } = rec;
     const x = canvas.getContext('2d');
     const W = 512, H = 717;
-    const bg = x.createLinearGradient(0,0,W,H);
-    bg.addColorStop(0, '#0d1526'); bg.addColorStop(0.55, '#070b16'); bg.addColorStop(1, '#0a0f1e');
-    x.fillStyle = bg; x.fillRect(0,0,W,H);
-    /* top strip: machined band that carries the tier pill */
-    const stripG = x.createLinearGradient(0, 0, 0, 84);
-    stripG.addColorStop(0, '#16203a'); stripG.addColorStop(1, '#070b16');
-    x.fillStyle = stripG; x.fillRect(20, 20, W - 40, 64);
-    x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2; x.strokeRect(21, 21, W - 42, 62);
-    x.save(); x.translate(52, 52); x.rotate(Math.PI / 4);
-    x.fillStyle = theme.b; x.fillRect(-8, -8, 16, 16); x.restore();
-    x.save(); x.translate(W - 52, 52); x.rotate(Math.PI / 4);
-    x.fillStyle = theme.b; x.fillRect(-8, -8, 16, 16); x.restore();
-    /* photo, cover-cropped into the art window */
-    const px = 46, py = 98, pw = W - 92, ph = 316;
+    /* deterministic jitter seed from the card id: the plasma edge looks
+       irregular and alive, but a face redraws identically every time */
+    let seed = 7;
+    for(const ch of card.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+    const mixW = (hex, f) => {
+      const n = parseInt(hex.slice(1), 16);
+      const r = Math.round(((n >> 16) & 255) + (255 - ((n >> 16) & 255)) * f);
+      const g = Math.round(((n >> 8) & 255) + (255 - ((n >> 8) & 255)) * f);
+      const b = Math.round((n & 255) + (255 - (n & 255)) * f);
+      return `rgb(${r},${g},${b})`;
+    };
+    /* base */
+    x.fillStyle = '#04060c'; x.fillRect(0, 0, W, H);
+    /* FULL-BLEED photo: fills the face inside the plasma padding, with a
+       dark gradient band at the bottom carrying the name (reference) */
+    const px = 16, py = 16, pw = W - 32, ph = H - 32;
     x.save(); x.beginPath(); x.rect(px, py, pw, ph); x.clip();
     if(rec.img && rec.img.naturalWidth){
       const ir = rec.img.naturalWidth / rec.img.naturalHeight, r = pw / ph;
       let dw, dh;
       if(ir > r){ dh = ph; dw = ph * ir; } else { dw = pw; dh = pw / ir; }
-      x.drawImage(rec.img, px + (pw - dw)/2, py + (ph - dh)/2, dw, dh);
+      x.drawImage(rec.img, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
     } else {
-      x.fillStyle = '#0a1220'; x.fillRect(px, py, pw, ph);
+      const g0 = x.createLinearGradient(0, 0, W, H);
+      g0.addColorStop(0, '#0d1526'); g0.addColorStop(1, '#070b16');
+      x.fillStyle = g0; x.fillRect(px, py, pw, ph);
     }
-    const fade = x.createLinearGradient(0, py + ph - 70, 0, py + ph);
-    fade.addColorStop(0, 'rgba(5,7,15,0)'); fade.addColorStop(1, 'rgba(5,7,15,0.9)');
-    x.fillStyle = fade; x.fillRect(px, py, pw, ph);
+    const band = x.createLinearGradient(0, H - 300, 0, H);
+    band.addColorStop(0, 'rgba(4,6,12,0)');
+    band.addColorStop(0.45, 'rgba(4,6,12,0.55)');
+    band.addColorStop(0.75, 'rgba(4,6,12,0.92)');
+    band.addColorStop(1, 'rgba(4,6,12,0.98)');
+    x.fillStyle = band; x.fillRect(px, py, pw, ph);
     x.restore();
     if(card.artist){
-      x.fillStyle = 'rgba(5,7,15,0.85)'; x.fillRect(px + 10, py + 10, 168, 30);
-      x.strokeStyle = 'rgba(255,195,92,0.7)'; x.lineWidth = 1.5; x.strokeRect(px + 10, py + 10, 168, 30);
+      x.fillStyle = 'rgba(5,7,15,0.85)'; x.fillRect(px + 12, py + 12, 176, 32);
+      x.strokeStyle = 'rgba(255,195,92,0.7)'; x.lineWidth = 1.5; x.strokeRect(px + 12, py + 12, 176, 32);
       x.fillStyle = '#ffc35c'; x.font = '800 15px "Segoe UI", system-ui, sans-serif';
-      x.fillText('ARTIST IMPRESSION', px + 19, py + 30);
+      x.fillText('ARTIST IMPRESSION', px + 21, py + 33);
     }
-    /* machined bezel: dark metal band, metallic edge light, theme neon
-       lines inside and out, a framed photo window, corner plates, rivets */
-    x.strokeStyle = '#04060c'; x.lineWidth = 24; x.strokeRect(12, 12, W - 24, H - 24);
-    const bezG = x.createLinearGradient(0, 0, W, H);
-    bezG.addColorStop(0, 'rgba(255,255,255,0.30)'); bezG.addColorStop(0.5, 'rgba(130,150,180,0.10)'); bezG.addColorStop(1, 'rgba(255,255,255,0.24)');
-    x.strokeStyle = bezG; x.lineWidth = 3; x.strokeRect(22, 22, W - 44, H - 44);
-    x.strokeStyle = theme.a; x.lineWidth = 4; x.strokeRect(4, 4, W - 8, H - 8);
-    x.strokeStyle = theme.a; x.lineWidth = 3; x.strokeRect(31, 31, W - 62, H - 62);
-    x.strokeStyle = theme.a; x.lineWidth = 5; x.strokeRect(px - 4, py - 4, pw + 8, ph + 8);
-    x.strokeStyle = 'rgba(255,255,255,0.14)'; x.lineWidth = 2; x.strokeRect(px + 5, py + 5, pw - 10, ph - 10);
-    x.strokeStyle = theme.b; x.lineWidth = 7;
-    [[14,14,1,1],[W-14,14,-1,1],[14,H-14,1,-1],[W-14,H-14,-1,-1]].forEach(([cx, cy, sx, sy]) => {
-      x.beginPath(); x.moveTo(cx + sx * 54, cy); x.lineTo(cx, cy); x.lineTo(cx, cy + sy * 54); x.stroke();
+    /* PLASMA EDGE (Copilot's layering): the frame lives in the padding
+       around the photo so its glow is never clipped by the texture edge.
+       Pass 1 wide and faint, pass 2 narrower and brighter, pass 3 a hot
+       core with white mixed in. Segmented strokes with seeded jitter
+       give the irregular energy feel instead of a flat neon line. */
+    const plasma = (inset, width, style, alpha, blur, jitter) => {
+      x.save();
+      x.globalAlpha = alpha; x.strokeStyle = style; x.lineWidth = width;
+      x.shadowColor = theme.a; x.shadowBlur = blur; x.lineCap = 'round';
+      const seg = 26, x0 = inset, y0 = inset, x1 = W - inset, y1 = H - inset;
+      const pt = (t) => { /* t walks the perimeter 0..1 */
+        const per = 2 * ((x1 - x0) + (y1 - y0)); let d = t * per;
+        if(d < x1 - x0) return [x0 + d, y0];
+        d -= x1 - x0; if(d < y1 - y0) return [x1, y0 + d];
+        d -= y1 - y0; if(d < x1 - x0) return [x1 - d, y1];
+        d -= x1 - x0; return [x0, y1 - d];
+      };
+      x.beginPath();
+      for(let i = 0; i <= seg; i++){
+        const [vx, vy] = pt(i / seg);
+        const jx = (rnd() - 0.5) * jitter, jy = (rnd() - 0.5) * jitter;
+        if(i === 0) x.moveTo(vx + jx, vy + jy); else x.lineTo(vx + jx, vy + jy);
+      }
+      x.closePath(); x.stroke(); x.restore();
+    };
+    plasma(15, 15, theme.a, 0.20, 26, 3.2);
+    plasma(15, 7, theme.a, 0.50, 16, 2.0);
+    plasma(15, 2.6, mixW(theme.a, 0.55), 0.95, 10, 1.1);
+    /* inner hairline in the second theme color, plus corner sparks */
+    x.save(); x.globalAlpha = 0.75; x.strokeStyle = theme.b; x.lineWidth = 1.6;
+    x.strokeRect(27, 27, W - 54, H - 54); x.restore();
+    x.fillStyle = mixW(theme.a, 0.4);
+    [[15,15],[W-15,15],[15,H-15],[W-15,H-15]].forEach(([cx, cy]) => {
+      x.save(); x.translate(cx, cy); x.rotate(Math.PI / 4); x.fillRect(-6, -6, 12, 12); x.restore();
     });
-    x.fillStyle = 'rgba(230,242,255,0.8)';
-    [[27,27],[W-27,27],[27,H-27],[W-27,H-27]].forEach(([rx, ry]) => { x.beginPath(); x.arc(rx, ry, 4, 0, 7); x.fill(); });
-    /* tier badge */
-    const tierTxt = card.tier + ' CLASS';
-    x.font = '800 19px "Segoe UI", system-ui, sans-serif';
-    const tw = x.measureText(tierTxt).width + 30;
-    x.fillStyle = 'rgba(5,7,15,0.88)'; x.fillRect((W - tw) / 2, 36, tw, 32);
-    x.strokeStyle = theme.a; x.lineWidth = 1.5; x.strokeRect((W - tw) / 2, 36, tw, 32);
-    x.fillStyle = theme.a; x.fillText(tierTxt, (W - tw) / 2 + 15, 58);
-    /* name */
+    /* bottom band text: NAME, TYPE // TIER, diamond pips */
     const name = card.name.toUpperCase();
-    let fs = 54;
+    let fs = 52;
     x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif';
-    while(x.measureText(name).width > W - 68 && fs > 24){ fs -= 3; x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif'; }
-    x.fillStyle = '#eef7ff'; x.fillText(name, 36, 486);
-    /* type */
-    try{ x.letterSpacing = '7px'; }catch(e){}
-    x.font = '700 24px "Segoe UI", system-ui, sans-serif';
-    x.fillStyle = theme.a; x.fillText(card.type, 36, 526);
+    while(x.measureText(name).width > W - 76 && fs > 22){ fs -= 3; x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif'; }
+    x.save(); x.shadowColor = 'rgba(0,0,0,0.9)'; x.shadowBlur = 10;
+    x.fillStyle = '#f2f8ff'; x.fillText(name, 38, 606); x.restore();
+    try{ x.letterSpacing = '6px'; }catch(e){}
+    x.font = '700 22px "Segoe UI", system-ui, sans-serif';
+    x.fillStyle = theme.a;
+    x.fillText(card.type + ' // ' + card.tier + ' CLASS', 38, 646);
     try{ x.letterSpacing = '0px'; }catch(e){}
-    /* tier pips */
     const filled = card.tier === 'OMEGA' ? 5 : card.tier === 'APEX' ? 4 : 3;
     for(let i = 0; i < 5; i++){
-      x.fillStyle = i < filled ? theme.a : 'rgba(143,168,191,0.25)';
-      x.fillRect(36 + i * 38, 544, 28, 9);
+      x.save(); x.translate(48 + i * 34, 676); x.rotate(Math.PI / 4);
+      x.fillStyle = i < filled ? theme.a : 'rgba(143,168,191,0.30)';
+      x.fillRect(-7, -7, 14, 14); x.restore();
     }
-    x.font = '800 13px "Segoe UI", system-ui, sans-serif';
-    x.fillStyle = '#8fa8bf'; x.fillText('TIER SIGNAL', 36 + 5 * 38 + 6, 554);
-    /* quick stats */
-    const colW = (W - 68) / 3;
-    card.quick.forEach((q, i) => {
-      const cx = 36 + i * colW;
-      let vf = 23;
-      x.font = '800 ' + vf + 'px "Segoe UI", system-ui, sans-serif';
-      while(x.measureText(q[0]).width > colW - 10 && vf > 13){ vf -= 1; x.font = '800 ' + vf + 'px "Segoe UI", system-ui, sans-serif'; }
-      x.fillStyle = '#ffffff'; x.fillText(q[0], cx, 616);
-      x.font = '700 14px "Segoe UI", system-ui, sans-serif';
-      x.fillStyle = '#8fa8bf';
-      const lab = q[1].toUpperCase();
-      let lf = 14;
-      while(x.measureText(lab).width > colW - 8 && lf > 9){ lf -= 1; x.font = '700 ' + lf + 'px "Segoe UI", system-ui, sans-serif'; }
-      x.fillText(lab, cx, 644);
-    });
     rec.tex.needsUpdate = true;
   }
 
@@ -1670,7 +1784,7 @@ window.G3D = (() => {
     const pedRing = new THREE.Mesh(pedRingGeo, new THREE.MeshBasicMaterial({
       color: theme.a, transparent: true, opacity: 0.85, side: THREE.DoubleSide
     }));
-    pedRing.rotation.x = -Math.PI/2; pedRing.position.y = 0.102;
+    pedRing.rotation.x = -Math.PI/2; pedRing.position.y = 0.104;
     group.add(pedRing);
     const refl = new THREE.Mesh(reflGeo, new THREE.MeshBasicMaterial({
       color: theme.a, transparent: true, opacity: 0.07, depthWrite: false
@@ -1825,8 +1939,8 @@ window.G3D = (() => {
     camera.aspect = w / h;
     const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const tanH = tanV * camera.aspect;
-    const dW = (CW / 2) / (0.415 * tanH);
-    const thT = Math.min(0.72, Math.max(0.36, 0.415 * camera.aspect / (CW / CH)));
+    const dW = (CW / 2) / (0.345 * tanH);
+    const thT = Math.min(0.72, Math.max(0.36, 0.345 * camera.aspect / (CW / CH)));
     const dH = (CH / 2) / (thT * tanV);
     camDist = Math.max(dW, dH);
     camera.position.set(0, CAM_Y, radius + camDist);
@@ -1869,7 +1983,7 @@ window.G3D = (() => {
     stepDeg = curCards.length > 1 ? 360 / curCards.length : 0;
     radius = curCards.length <= 1 ? 4.6
       : curCards.length === 2 ? 3.8
-      : Math.max(4.4, (CW/2 + 0.24) / Math.tan(Math.PI / curCards.length));
+      : Math.min(14, Math.max(4.4, (CW/2 + 0.24) / Math.tan(Math.PI / curCards.length)));
     while(ringGroup.children.length) ringGroup.remove(ringGroup.children[0]);
     pickMeshes = [];
     curCards.forEach((card, i) => {
@@ -1880,6 +1994,8 @@ window.G3D = (() => {
       b.group.position.set(radius * Math.sin(a), 0, radius * Math.cos(a));
       b.group.lookAt(radius * Math.sin(a) * 2, 0, radius * Math.cos(a) * 2);
       b.group.userData.listIndex = i;
+      b.group.userData.ringPos = b.group.position.clone();
+      b.group.userData.ringRotY = b.group.rotation.y;
       b.slab.userData.listIndex = i;
       ringGroup.add(b.group);
       pickMeshes.push(b.slab);
@@ -1942,7 +2058,7 @@ window.G3D = (() => {
   function placeReticle(){
     if(!reticleEl) return;
     const m = measure();
-    if(!m || !m.rectPx){ reticleEl.style.visibility = 'hidden'; return; }
+    if(!m || !m.rectPx){ reticleEl.style.visibility = 'hidden'; if(hudarcEl) hudarcEl.style.visibility = 'hidden'; return; }
     const pad = 12, r = m.rectPx;
     reticleEl.style.visibility = 'visible';
     reticleEl.style.left = (r.x - pad) + 'px';
@@ -1951,6 +2067,14 @@ window.G3D = (() => {
     reticleEl.style.height = (r.h + pad * 2) + 'px';
     const cy = (r.y + r.h / 2) + 'px';
     stage.querySelectorAll('.garrow').forEach(a => { a.style.top = cy; });
+    if(hudarcEl){
+      const size = Math.round(Math.max(r.w, r.h) * 1.42);
+      hudarcEl.style.visibility = 'visible';
+      hudarcEl.style.left = Math.round(r.x + r.w / 2 - size / 2) + 'px';
+      hudarcEl.style.top = Math.round(r.y + r.h / 2 - size / 2) + 'px';
+      hudarcEl.style.width = size + 'px';
+      hudarcEl.style.height = size + 'px';
+    }
   }
 
   function tick(){
@@ -1960,10 +2084,31 @@ window.G3D = (() => {
     ringGroup.rotation.y = rot * Math.PI / 180;
     /* back-arc cards are exhibits nobody can read; hide them so the room
        behind the front arc stays dark like the reference */
+    const rotRad = rot * Math.PI / 180;
     ringGroup.children.forEach(g => {
       let a = (g.userData.listIndex * stepDeg + rot) % 360;
       if(a > 180) a -= 360; if(a < -180) a += 360;
       g.visible = Math.abs(a) <= 108;
+      const o = stepDeg ? a / stepDeg : 0; /* continuous offset in steps */
+      if(Math.abs(o) <= 2.6 && g.userData.ringPos){
+        const ao = Math.abs(o);
+        const dispA = Math.sign(o) * (ao <= 1 ? ao * 7.5 : 7.5 + (ao - 1) * 3.5), dist = radius, sc = 1 - 0.13 * ao;
+        const phi = (dispA - rot) * Math.PI / 180;
+        g.position.set(dist * Math.sin(phi), 0, dist * Math.cos(phi));
+        const push = new THREE.Vector3(0, 0, -1.5 * Math.abs(o)).applyAxisAngle(new THREE.Vector3(0, 1, 0), -rotRad);
+        g.position.add(push);
+        g.rotation.y = phi;
+        g.scale.setScalar(Math.max(0.68, sc));
+      } else if(g.userData.ringPos){
+        g.position.copy(g.userData.ringPos);
+        g.rotation.y = g.userData.ringRotY;
+        g.scale.setScalar(1);
+      }
+      const halo = g.children[2];
+      if(halo && halo.material){
+        const heat = Math.max(0, Math.cos(a * Math.PI / 180));
+        halo.material.opacity = 0.14 + 0.34 * heat * heat;
+      }
     });
     if(curCards.length && stepDeg){
       const n = curCards.length;
@@ -1996,13 +2141,13 @@ window.G3D = (() => {
   }
 
   return {
-    init(stageEl, getRotFn, reticle){
+    init(stageEl, getRotFn, reticle, hudarc){
       if(inited) return true;
       try{
         renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
         if(!renderer || !renderer.getContext()) return false;
       }catch(e){ return false; }
-      stage = stageEl; getRot = getRotFn; reticleEl = reticle || null;
+      stage = stageEl; getRot = getRotFn; reticleEl = reticle || null; hudarcEl = hudarc || null;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setClearColor(0x05070f, 0);
       const holder = stage.querySelector('#g3d');
@@ -2017,10 +2162,11 @@ window.G3D = (() => {
       slabGeo = new THREE.BoxGeometry(CW, CH, 0.09);
       rimGeo = new THREE.PlaneGeometry(CW + 0.16, CH + 0.16);
       reflGeo = new THREE.PlaneGeometry(CW, CH);
-      pedGeo = new THREE.CylinderGeometry(0.95, 1.1, 0.10, 28);
-      pedRingGeo = new THREE.RingGeometry(0.84, 0.95, 28);
+      pedGeo = new THREE.CylinderGeometry(1.32, 1.48, 0.10, 28);
+      pedRingGeo = new THREE.RingGeometry(1.14, 1.32, 28);
       buildRoom();
       inited = true;
+      if(window.ResizeObserver) new ResizeObserver(() => resize()).observe(stage);
       resize();
       window.addEventListener('resize', resize);
       requestAnimationFrame(tick);
@@ -2043,12 +2189,33 @@ window.G3D = (() => {
       const hits = raycaster.intersectObjects(pickMeshes, false);
       return hits.length ? hits[0].object.userData.listIndex : -1;
     },
+    frontBoxes(){
+      if(!inited || !curCards.length) return [];
+      const n = curCards.length;
+      const rot = getRot ? getRot() : 0;
+      const ci = stepDeg ? ((Math.round(-rot / stepDeg) % n) + n) % n : 0;
+      const out = [];
+      for(let o = -3; o <= 3; o++){
+        const idx = ((ci + o) % n + n) % n;
+        const b = built[curCards[idx].id];
+        if(!b) continue;
+        const box = new THREE.Box3().setFromObject(b.slab);
+        let l = 1e9, r = -1e9, t = 1e9, bt = -1e9;
+        for(const cx of [box.min.x, box.max.x]) for(const cy of [box.min.y, box.max.y]) for(const cz of [box.min.z, box.max.z]){
+          const q = projectPt(cx, cy, cz);
+          l = Math.min(l, q.fx); r = Math.max(r, q.fx); t = Math.min(t, q.fy); bt = Math.max(bt, q.fy);
+        }
+        out.push({ o, l: +l.toFixed(3), r: +r.toFixed(3), t: +t.toFixed(3), b: +bt.toFixed(3) });
+      }
+      return out;
+    },
     measure,
     debug(){
       return {
         inited, active, cards: curCards.length, pickMeshes: pickMeshes.length,
         center: lastCenter, radius: +radius.toFixed(2),
         reflections: Object.keys(built).length,
+        frontBoxes: this.frontBoxes ? this.frontBoxes() : [],
         textures: textureCount(), shells: Object.keys(built).length,
         composition: measure()
       };
