@@ -426,7 +426,7 @@
   <header>
     <h1>Cosmic Cards</h1>
     <div class="tagline">Trading cards of the universe · Real photography</div>
-    <div class="stamp">18 cards · Build 8 · Full Solar System</div>
+    <div class="stamp">54 cards · Build 9 · Mega Expansion</div>
   </header>
 
   <div class="controls">
@@ -651,6 +651,330 @@ const CARDS = [
   scale:"If the Milky Way were a beach ball, Andromeda would be a slightly bigger beach ball drifting toward it from about 25 meters away, closing in for a slow-motion collision.",
   fact:"In a dark sky, Andromeda spans about six full Moons side by side. Most people only ever notice its bright core. The rest is there, just too faint for city eyes.",
   credit:"Photo: Adam Evans, CC BY 2.0, long-exposure astrophotography with hydrogen-alpha data, via Wikimedia Commons."
+},
+{
+  id:"moon", name:"The Moon", type:"MOON", tier:"PRIME", img:"img/moon.jpg", artist:false,
+  quick:[["3,474 km","Diameter"],["384,400 km","From Earth"],["12","People walked on it"]],
+  story:"Earth's constant companion, and the only world beyond Earth that human beings have ever stood on. The Moon was born in violence about 4.5 billion years ago, when a Mars sized world slammed into the young Earth and the wreckage gathered into a new body in orbit. It is drifting away from us at about 3.8 centimeters a year, and because it spins exactly once per orbit, the same face has watched over every human who ever lived. This portrait is a mosaic built from thousands of images by NASA's Lunar Reconnaissance Orbiter, the sharpest full face of the Moon ever assembled.",
+  stats:[["Diameter","3,474 km"],["Mass","7.35 × 10²² kg · about 1/81 of Earth"],["Distance from Earth","About 384,400 km, growing by about 3.8 cm a year"],["Orbit","27.3 days, spinning at the same rate, so the same side always faces Earth"],["Surface temp","About −173 °C at night, up to 127 °C at noon near the equator"],["Visited","Luna 2 reached it in 1959 · Apollo 11 landed the first people on July 20, 1969"]],
+  scale:"If Earth were a beach ball, the Moon would be a tennis ball circling about 9 meters away, close enough to haul the oceans of the big ball up and down twice a day.",
+  fact:"The Moon is about 400 times smaller than the Sun but also about 400 times closer to us, so the two disks match almost perfectly in our sky. That sheer coincidence is why total solar eclipses can happen at all.",
+  credit:"Photo: NASA / GSFC / Arizona State University, Lunar Reconnaissance Orbiter WAC near side mosaic. Public domain."
+},
+{
+  id:"europa", name:"Europa", type:"MOON", tier:"APEX", img:"img/europa.jpg", artist:false,
+  quick:[["3,122 km","Diameter"],["3.55 days","One orbit of Jupiter"],["≈ −160 °C","Surface temp"]],
+  story:"A cracked cue ball hiding an ocean. Europa's face is the smoothest in the solar system, a shell of ice scored with rust red fractures thousands of kilometers long, some of them stained by material welling up from below. Under that shell sits a global saltwater ocean, kept liquid by Jupiter's tidal squeezing, and it may hold twice as much water as every ocean on Earth. NASA's Europa Clipper spacecraft is on its way now, due to arrive in 2030, to find out how deep the water goes and whether anything could live in it.",
+  stats:[["Diameter","3,122 km, slightly smaller than Earth's Moon"],["Mass","4.80 × 10²² kg"],["Distance from Jupiter","About 671,000 km"],["Surface temp","About −160 °C"],["The ocean","A global saltwater ocean under an ice shell maybe 15 to 25 km thick (estimates vary), possibly holding about twice the water of Earth's oceans"],["Discovered","January 1610, by Galileo Galilei, one of four moons that proved not everything circles Earth"]],
+  scale:"If Jupiter were a beach ball, Europa would be a marble rolling about 12 meters away, wrapped in an ice shell that is, proportionally, about as thin as the shell of an egg.",
+  fact:"Europa's red brown cracks may be sea salt pushed up from the ocean below and then scorched by Jupiter's radiation. The stains on its face could have been left there by its own hidden sea.",
+  credit:"Photo: NASA / JPL / DLR, Galileo image of Europa in approximate natural color, 1996 (PIA00502). Public domain."
+},
+{
+  id:"enceladus", name:"Enceladus", type:"MOON", tier:"PRIME", img:"img/enceladus.jpg", artist:false,
+  quick:[["504 km","Diameter"],["≈ 200","Ice jets at its south pole"],["−198 °C","Average temp"]],
+  story:"A snowball with a secret, spraying its insides into space. Enceladus is the brightest world in the solar system, coated in fresh ice cleaner than any snow on Earth, and in 2005 NASA's Cassini orbiter watched geysers of water vapor and ice grains blast from cracks near its south pole, the blue tiger stripes in this mosaic. The spray comes from a global ocean under the ice, and it escapes so freely that it builds one of Saturn's rings. Cassini flew straight through the plume and tasted the ocean of a moon it never landed on.",
+  stats:[["Diameter","504 km"],["Mass","1.08 × 10²⁰ kg"],["Distance from Saturn","About 238,000 km, orbiting inside the E ring it creates"],["Orbit","1.37 days"],["Surface","About −198 °C on average, with the most reflective surface in the solar system"],["Discovered","1789, by William Herschel · its geysers were found by Cassini in 2005"]],
+  scale:"If Saturn were a beach ball, Enceladus would be a peppercorn a few meters out. On our scale it would fit across the state of Arizona, yet it is powerful enough to spray an entire planetary ring into existence.",
+  fact:"Enceladus is spraying its ocean into space right now. The ice jets from its south pole feed Saturn's vast, faint E ring, so this little moon is slowly turning its own insides into a ring around its planet.",
+  credit:"Photo: NASA / JPL / Space Science Institute, Cassini mosaic of Enceladus. Public domain."
+},
+{
+  id:"titan", name:"Titan", type:"MOON", tier:"APEX", img:"img/titan.jpg", artist:false,
+  quick:[["5,150 km","Diameter"],["−179 °C","Surface temp"],["1.5 × Earth","Air pressure at the ground"]],
+  story:"A moon wearing a planet's clothes. Titan is larger than Mercury and wrapped in a nitrogen atmosphere thicker than Earth's, dyed orange by hydrocarbon smog that hides the ground completely, which is why this natural color portrait is a featureless golden ball. Beneath the haze runs an Earthlike cycle in deep freeze: methane rain, methane rivers, and lakes and seas of liquid methane near the poles. In 2005 the Huygens probe parachuted through the smog and landed on water ice as hard as rock, still the most distant landing ever made. NASA's Dragonfly rotorcraft is being built to fly there in the 2030s.",
+  stats:[["Diameter","5,150 km, larger than the planet Mercury"],["Mass","1.35 × 10²³ kg"],["Distance from Saturn","About 1.22 million km"],["Orbit","15.9 days"],["Sky","Nitrogen air at about 1.5 times Earth's surface pressure, under orange hydrocarbon haze"],["Discovered","1655, by Christiaan Huygens · landed on by the Huygens probe, January 14, 2005"]],
+  scale:"If Saturn were a beach ball, Titan would be a golf ball about 21 meters away, the only moon in this deck big enough and cold enough to hold onto a sky of its own.",
+  fact:"Titan's largest sea, Kraken Mare, covers more area than the Caspian Sea, the biggest lake on Earth, but it is not made of water. It is liquid methane and ethane at about −179 °C, cold enough that on Titan, water ice is a kind of rock.",
+  credit:"Photo: NASA / JPL-Caltech / Space Science Institute, Cassini natural color view of Titan, 2012 (PIA14602). Public domain."
+},
+{
+  id:"io", name:"Io", type:"MOON", tier:"APEX", img:"img/io.jpg", artist:false,
+  quick:[["3,643 km","Diameter"],["400 +","Active volcanoes"],["1.77 days","One orbit of Jupiter"]],
+  story:"The most volcanic world known, a moon being kneaded to death by its own planet. Jupiter's gravity, tugged unevenly by Europa and Ganymede, flexes Io's rocky body by up to 100 meters with every orbit, and the friction melts rock inside it. The result is a sulfur stained surface that looks like a burnt pizza, pocked with more than 400 active volcanoes whose plumes can fountain 500 kilometers into space. Voyager 1 caught one mid eruption in 1979, the first active volcano ever seen beyond Earth.",
+  stats:[["Diameter","3,643 km"],["Mass","8.93 × 10²² kg, the densest moon in the solar system"],["Distance from Jupiter","About 421,700 km"],["Surface temp","About −130 °C on average, between eruptions"],["Volcanoes","More than 400 active, making Io the most volcanic body known"],["Discovered","January 1610, by Galileo Galilei · its eruptions were first seen by Voyager 1 in 1979"]],
+  scale:"If Jupiter were a beach ball, Io would be a marble about 7 meters away, close enough in that the giant's gravity squeezes it noticeably out of shape with every single orbit.",
+  fact:"Io erases itself. Its volcanoes repave the surface so fast that not one impact crater has ever been found there, on a moon sitting in the middle of the solar system's shooting gallery.",
+  credit:"Photo: NASA / JPL / USGS, Galileo true color mosaic of Io. Public domain."
+},
+{
+  id:"ganymede", name:"Ganymede", type:"MOON", tier:"APEX", img:"img/ganymede.jpg", artist:false,
+  quick:[["5,268 km","Diameter"],["Largest moon","In the solar system"],["Only moon","With its own magnetic field"]],
+  story:"The king of moons, a world that outranks a planet. Ganymede is larger than Mercury, the biggest moon in the solar system, and the only moon known to generate its own magnetic field from a churning iron core. Its face mixes ancient dark terrain, billions of years old, with pale grooved ice that was pulled apart and refrozen. Deep below sits another saltwater ocean, and Hubble's readings of Ganymede's swaying auroras suggest it may hold more water than all of Earth's surface water combined. Europe's JUICE spacecraft is on its way and will become the first probe ever to orbit a moon of another planet.",
+  stats:[["Diameter","5,268 km, larger than the planet Mercury"],["Mass","1.48 × 10²³ kg, the most massive moon known"],["Distance from Jupiter","About 1,070,400 km"],["Orbit","7.15 days"],["Magnetic field","The only one generated inside a moon, discovered by the Galileo spacecraft in 1996"],["Discovered","January 1610, by Galileo Galilei"]],
+  scale:"If Jupiter were a beach ball, Ganymede would be a small plum about 19 meters away: a moon so large that if it orbited the Sun on its own, nobody would hesitate to call it a planet.",
+  fact:"Ganymede hides a saltwater ocean under a crust roughly 150 km thick, and the way its auroras rock back and forth told Hubble astronomers that ocean may hold more water than every ocean, lake and river on Earth's surface put together.",
+  credit:"Photo: NASA / JPL-Caltech / SwRI / MSSS, Juno image of Ganymede from the June 2021 Perijove 34 flyby. Public domain."
+},
+{
+  id:"vy-canis", name:"VY Canis Majoris", type:"STAR", tier:"APEX", img:"img/vy-canis.jpg", artist:false,
+  quick:[["≈ 1,420 × Sun","Radius"],["≈ 3,820 ly","Distance"],["3,490 K","Surface temp"]],
+  story:"A red hypergiant in its final, violent chapter. VY Canis Majoris is buried inside a lopsided nebula of its own cast off gas and dust, and Hubble traced the arcs and knots in that wreckage back to separate massive eruptions in the 1800s and 1900s, each one matching an episode when the star faded from view. The star itself hides behind its own debris. What this Hubble portrait really shows is the fallout of a giant slowly tearing itself apart.",
+  stats:[["Radius","About 1,420 ± 120 × the Sun (older estimates ran from about 600 to over 2,000)"],["Mass","About 17 × the Sun now, perhaps 25 at birth"],["Distance","About 3,820 light years, in Canis Major"],["Surface temp","About 3,490 K, cool and deep red"],["Brightness","About 270,000 × the Sun (some estimates run nearer 178,000)"],["Recorded","1801, by Jérôme Lalande · its nebula mapped by Hubble, 1999 to 2021"]],
+  scale:"Set VY Canis Majoris where the Sun sits and its surface would roll past Jupiter and reach most of the way to Saturn, yet the whole star weighs less than 20 Suns.",
+  fact:"The star has faded so much since the 1800s that it was once far easier to spot, and Hubble dated the knots in its nebula to the very eruptions that dimmed it.",
+  credit:"Photo: NASA, ESA, and R. Humphreys (University of Minnesota), Hubble WFPC2 visible light image of the nebula around VY Canis Majoris. Public domain."
+},
+{
+  id:"pistol", name:"Pistol Star", type:"STAR", tier:"APEX", img:"img/pistol.jpg", artist:false,
+  quick:[["≈ 1.66 million × Sun","Brightness"],["≈ 25,000 ly","Distance"],["11,800 K","Surface temp"]],
+  story:"One of the most luminous stars in the Milky Way, and you cannot see it at all. The Pistol Star sits in the Quintuplet Cluster near the galactic center, behind so much dust that its visible light is dimmed to nothing; only infrared eyes like Hubble's NICMOS can find it, glowing inside a nebula shaped like a pistol that it blew off itself a few thousand years ago. Early estimates made it the brightest star known at up to 10 million Suns. Better models cut that to about 1.66 million, still blinding.",
+  stats:[["Radius","About 308 × the Sun, measured where its dense wind turns opaque"],["Mass","Uncertain: models run from about 27.5 to about 90 × the Sun"],["Distance","About 25,000 light years, in Sagittarius, near the galactic center"],["Surface temp","About 11,800 K, roughly twice the Sun"],["Its nebula","About 9.3 Suns of gas, ejected a few thousand years ago"],["Discovered","Early 1990s, by Don Figer using the Hubble Space Telescope"]],
+  scale:"If the Pistol Star sat at the center of the solar system, its edge would reach nearly to the orbit of Mars, and its light would still have 25,000 light years of dust to fight through to reach us.",
+  fact:"Strip away the dust between us and the galactic center and this single star would shine at about 4th magnitude, visible to the naked eye from 25,000 light years away.",
+  credit:"Photo: NASA and Don Figer (UCLA), Hubble NICMOS false color infrared image of the Pistol Star and Pistol Nebula, 1997. Public domain."
+},
+{
+  id:"r136a1", name:"R136a1", type:"STAR", tier:"OMEGA", img:"img/r136a1.jpg", artist:false,
+  quick:[["≈ 200 × Sun","Mass"],["≈ 5 to 7 million × Sun","Brightness"],["≈ 163,000 ly","Distance"]],
+  story:"The most massive and luminous star known, and it is not even in our galaxy. R136a1 is a Wolf-Rayet furnace at the heart of the R136 cluster in the Tarantula Nebula, in the Large Magellanic Cloud. Astronomers once mistook the whole cluster for one impossible star; Hubble split it into hundreds, and this one still topped the list. In 2010 it was weighed at about 265 Suns, perhaps 320 at birth. Sharper Gemini South imaging in 2022 trimmed it to roughly 200, because some of its light belongs to close neighbours.",
+  stats:[["Mass","About 196 × the Sun in the sharpest 2022 imaging (published estimates run about 170 to 290)"],["Radius","About 35 to 43 × the Sun, small for its mass because it is so hot and dense"],["Brightness","About 4.7 to 7.2 million × the Sun"],["Surface temp","About 46,000 K, roughly eight times the Sun"],["Distance","About 163,000 light years, in the Large Magellanic Cloud"],["Age","Only about 1 million years, and already shedding itself in a fierce wind"]],
+  scale:"R136a1 packs about 200 Suns into a ball only about 40 times the Sun's width, so hot and dense that its own light is blowing its surface away into space.",
+  fact:"R136a1 pours out more energy in under ten seconds than the Sun radiates in a whole year.",
+  credit:"Photo: NASA, ESA, F. Paresce (INAF-IASF, Bologna), R. O'Connell (University of Virginia), and the WFC3 Science Oversight Committee, Hubble image of the R136 cluster, 2009. Public domain. R136a1 sits in the bright core of the cluster."
+},
+{
+  id:"antares", name:"Antares", type:"STAR", tier:"PRIME", img:"img/antares.jpg", artist:false,
+  quick:[["≈ 680 × Sun","Radius"],["≈ 550 ly","Distance"],["3,660 K","Surface temp"]],
+  story:"The rival of Mars, burning red at the heart of Scorpius. Antares is close enough and big enough that telescopes can do something almost impossible: picture its face. In 2017 ESO's Very Large Telescope Interferometer linked four telescopes into one virtual mirror and reconstructed the image on this card, then mapped gas rising and falling across the surface, the first motion map ever made of a star other than the Sun. Its atmosphere boils out to about 1.7 times the star's radius, more turbulent than convection alone can explain.",
+  stats:[["Radius","About 680 × the Sun, and it swells and eases by about 19 percent"],["Mass","About 12 × the Sun now, about 15 at birth (ESO)"],["Distance","About 550 light years, in Scorpius"],["Surface temp","About 3,660 K"],["Brightness","About 75,900 × the Sun, most of it infrared"],["Imaged","VLTI surface reconstruction, 2017 · its atmosphere later mapped by ALMA and the VLA out to about 12 radii"]],
+  scale:"Put Antares in the Sun's place and its face would swallow Mercury, Venus, Earth and Mars whole and reach on into the asteroid belt.",
+  fact:"Antares is one of the only stars whose face you can actually see on its card: four telescopes working as one resolved its boiling surface from 550 light years away.",
+  credit:"Image: ESO and K. Ohnaka, VLTI reconstructed view of the surface of Antares, 2017, CC BY 4.0. A real observation, rebuilt from interferometer data."
+},
+{
+  id:"mu-cephei", name:"Mu Cephei", type:"STAR", tier:"APEX", img:"img/mu-cephei.jpg", artist:false,
+  quick:[["≈ 972 × Sun","Radius"],["3,551 K","Surface temp"],["≈ 2 years","Pulse period"]],
+  story:"Herschel's Garnet Star, the reddest bright star in the northern sky. William Herschel described its very fine deep garnet colour in 1783, and the name proved so perfect that astronomers made it official in 2024. Mu Cephei is a red supergiant in Cepheus, sitting at the edge of the IC 1396 nebula, and it breathes slowly, swelling and fading between magnitudes 3.4 and 5.1 over a cycle of about two years. It has served as the standard example of its spectral class since 1943, even though its distance, and so its true size, is still argued over.",
+  stats:[["Radius","About 972 ± 228 × the Sun (estimates swing with its uncertain distance, roughly 760 to 1,420)"],["Mass","About 19 × the Sun"],["Distance","Poorly known: published estimates run from about 1,400 to over 3,000 light years"],["Surface temp","About 3,551 K (some estimates run to 3,750 K)"],["Brightness","About 269,000 × the Sun in one widely used estimate (others run 110,000 to 340,000)"],["Named","Garnet Star, described by William Herschel, 1783 · made its official IAU name in 2024"]],
+  scale:"Set the Garnet Star where the Sun sits and its surface would reach nearly to Jupiter, and the star would still be visible to the naked eye across thousands of light years.",
+  fact:"Mu Cephei is so red that you can see the colour with the naked eye, no telescope needed: a drop of garnet hanging in Cepheus.",
+  credit:"Photo: Rudy Kokich, telescopic photo of the Garnet Star (HIP 107259) in Cepheus, 2022, via Wikimedia Commons. Public domain. The star is the deep red glow right of center."
+},
+{
+  id:"wr104", name:"WR 104", type:"STAR", tier:"PRIME", img:"img/wr104.jpg", artist:false,
+  quick:[["241.5 days","One pinwheel turn"],["≈ 8,400 ly","Distance"],["45,000 K","Wolf-Rayet temp"]],
+  story:"The pinwheel star, and a scare that science talked itself out of. Two massive stars circle each other every 241.5 days, and where their winds collide, dust condenses and streams outward, wound by their orbit into a perfect spiral that Keck photographed in infrared in 1998 and 1999. The spiral faces us dead on, so astronomers feared the stars' poles, and any future gamma ray burst, were aimed at Earth. It earned the nickname Death Star. Then spectroscopy read the system's true tilt: the orbit is tipped 30 to 40 degrees away, and a burst would most likely miss us.",
+  stats:[["The system","A triple: a Wolf-Rayet star (WC9d) and a close B type companion, plus a third, more distant star"],["Wolf-Rayet star","About 45,000 K, only a few times the Sun's radius, and roughly 120,000 × the Sun's brightness or more"],["Orbit","241.5 days, the two close stars about 2.34 AU apart"],["Distance","About 8,400 light years, in Sagittarius"],["The pinwheel","A dust spiral over 200 AU across, found by the Keck telescope in 1999 (Tuthill and colleagues)"],["The scare, revised","Orbit tilted 30 to 40 degrees from face on (Hill, 2024), so a gamma ray burst would most likely miss Earth"]],
+  scale:"The two stars at its heart would fit inside the orbit of Mars, yet the dust spiral they paint together is wider than the whole solar system out past Neptune.",
+  fact:"WR 104 still looks aimed straight at us. Only the fingerprints in its starlight, read spectroscopically, revealed that the whole system is tipped 30 to 40 degrees away.",
+  credit:"Image: U.C. Berkeley Space Sciences Laboratory and W. M. Keck Observatory, infrared aperture masking image of the WR 104 pinwheel, 1998. A real Keck observation."
+},
+{
+  id:"phoenix-a", name:"Phoenix A*", type:"BLACK HOLE", tier:"OMEGA", img:"img/phoenix-a.jpg", artist:false,
+  quick:[["Up to ~100 billion × Sun","Mass estimate"],["5.7 billion ly","Distance"],["2010","Cluster found"]],
+  story:"The candidate heavyweight champion of black holes, and the least certain number in this deck. Phoenix A* sits in the central galaxy of the Phoenix Cluster, one of the most massive galaxy clusters known, found by the South Pole Telescope in 2010. Nobody has weighed this black hole directly. Estimates built from its galaxy and its jets run from about 10 to 20 billion Suns, while a 2016 modelling study suggested it might exceed 100 billion, which would make it the most massive black hole ever described. All the while, its host galaxy is forming stars at a furious rate, hundreds of Suns a year, in a cluster core the black hole was supposed to keep quiet.",
+  stats:[["Mass","Estimates range from about 10 billion to possibly over 100 billion × the Sun, none directly measured"],["Event horizon","About 3,950 AU across if the 100 billion figure holds"],["Home","Central galaxy of the Phoenix Cluster, catalogued SPT-CLJ2344-4243"],["Distance","About 5.7 billion light years, in the constellation Phoenix"],["Cluster mass","About 2 × 10¹⁵ × the Sun, among the most massive clusters known"],["Star birth","The central galaxy builds roughly 740 Suns' worth of new stars a year"]],
+  scale:"If the Sun were a single grain of sand, the top estimate for Phoenix A* would be a pile of 100 billion grains, and its event horizon would span about 65 solar systems laid edge to edge.",
+  fact:"Every mass ever quoted for Phoenix A* is an inference from models, not a measurement, and honest estimates disagree by a factor of ten. Its record is a maybe.",
+  credit:"Photo: NASA / CXC / MIT and partners, a composite of Chandra X-ray (purple), optical and ultraviolet images of the Phoenix Cluster. Public domain. The picture shows the whole cluster: the black hole itself is an invisible point at its center and has never been photographed."
+},
+{
+  id:"cygnus-x1", name:"Cygnus X-1", type:"BLACK HOLE", tier:"APEX", img:"img/cygnus-x1.jpg", artist:true,
+  quick:[["21.2 × Sun","Black hole mass"],["7,200 ly","Distance"],["5.6 days","One orbit"]],
+  story:"The first black hole the world believed in. Cygnus X-1 turned up in 1964 as a fierce X-ray source found by a sounding rocket, and by 1972 astronomers had pinned it to a blue supergiant star, HDE 226868, wobbling every 5.6 days around something invisible and far too heavy to be a neutron star. Stephen Hawking bet against it being a black hole and conceded in 1990. In 2021, radio telescopes measured its distance by parallax and pushed it farther away, which made everything bigger: the black hole grew to about 21 Suns, the heaviest known in a Milky Way X-ray binary, spinning close to the maximum physics allows.",
+  stats:[["Mass","21.2 ± 2.2 × the Sun (2021 revision; earlier estimates ran 10 to 15)"],["Companion","HDE 226868, a blue supergiant of about 41 × the Sun"],["Orbit","5.6 days, the pair separated by only about 0.2 AU"],["Distance","About 7,200 light years, in Cygnus"],["Found","X-rays detected 1964 · identified with the supergiant 1971 to 1972"],["Spin","Near the maximum rate a black hole can spin"]],
+  scale:"The black hole and its giant companion circle each other closer in than Mercury orbits the Sun, completing a full lap in less than a week while the black hole feeds on the star's wind.",
+  fact:"Stephen Hawking bet Kip Thorne a magazine subscription that Cygnus X-1 was not a black hole. He conceded the bet in 1990, signing it with his thumbprint while Thorne was out of town.",
+  credit:"Image: artist impression by ESA and Hubble, public domain, via Wikimedia Commons. No photograph of Cygnus X-1 exists. The black hole is invisible: only the X-rays from gas falling in, and the wobble of its companion star, have ever been measured."
+},
+{
+  id:"bootes-void", name:"The Boötes Void", type:"PHENOMENON", tier:"APEX", img:"img/bootes-void.jpg", artist:false,
+  quick:[["≈ 330 million ly","Across"],["≈ 60","Galaxies inside"],["1981","Discovered"]],
+  story:"The Great Nothing. In 1981 Robert Kirshner and his colleagues were mapping the universe by measuring galaxy redshifts when a whole region of sky came back empty. The Boötes Void is a roughly spherical bubble about 330 million light years across holding only about 60 known galaxies, where a typical patch that size should hold around 2,000. The few residents huddle in a loose tube running through the middle. Astronomers think it grew the way soap bubbles merge, smaller voids swelling into one another until they made the largest famous emptiness in the universe.",
+  stats:[["Diameter","About 330 million light years (some measures run larger; a void has no hard wall)"],["Contents","About 60 known galaxies, against roughly 2,000 expected"],["Distance","Its center sits about 700 million light years from Earth"],["Location","In the direction of Boötes, the Herdsman"],["Discovered","1981, by Robert Kirshner, Augustus Oemler Jr., Paul Schechter and Stephen Shectman"],["Nickname","The Great Nothing"]],
+  scale:"Light needs 330 million years to cross it. About 3,300 Milky Ways could line up side by side across the void, and nearly all of that line would be darkness with no galaxy in it.",
+  fact:"If the Milky Way sat at the center of the Boötes Void, no telescope on Earth would have found another galaxy until the 1960s. For almost all of history, we would have believed the universe was one galaxy alone in the dark.",
+  credit:"Map: Richard Powell, Atlas of the Universe, CC BY-SA 2.5, via Wikimedia Commons. A real map of measured galaxy positions, each dot a galaxy, with the void circled in green. The void is an absence, so a survey map is the only honest way to picture it."
+},
+{
+  id:"magnetar", name:"Magnetar (SGR 1935+2154)", type:"PHENOMENON", tier:"APEX", img:"img/magnetar.jpg", artist:true,
+  quick:[["2.2 × 10¹⁴ gauss","Magnetic field"],["Apr 28, 2020","Galactic FRB"],["3.24 s","One spin"]],
+  story:"A dead star with the strongest magnetic field known, and the one that solved a mystery. SGR 1935+2154 is a magnetar, a neutron star only about 20 kilometers wide, discovered by NASA's Swift satellite in 2014 inside the wreckage of a supernova in Vulpecula. On April 28, 2020, after a storm of X-ray bursts, it fired a millisecond flash of radio waves, caught by the CHIME and STARE2 telescopes at the same moment satellites saw its X-ray burst. It was the first fast radio burst ever traced to a known object, and it went off inside our own galaxy.",
+  stats:[["Kind","Magnetar, a neutron star about 20 km across"],["Magnetic field","About 2.2 × 10¹⁴ gauss, hundreds of trillions of times stronger than Earth's"],["Spin","One turn every 3.24 seconds"],["Age","About 3,600 years, reckoned from its slowing spin"],["Distance","Uncertain: estimates run from about 14,000 to 41,000 light years"],["The burst","FRB 200428, April 28, 2020, the first FRB traced to a known source"]],
+  scale:"The whole star would fit inside a city, yet it packs more mass than the Sun, and a magnetar's field is so strong it could wipe the magnetic stripe of a credit card from halfway to the Moon.",
+  fact:"Its 2020 flash lasted about a millisecond and was roughly a thousand times brighter than any radio burst ever seen from inside our galaxy. One dead star, one millisecond, and a decade old mystery had an answer.",
+  credit:"Image: artist impression of a magnetar by ESA and Hubble (heic2504a), CC BY 4.0, via Wikimedia Commons. No photograph of SGR 1935+2154 exists. It is a city sized neutron star tens of thousands of light years away, known only by the bursts it fires."
+},
+{
+  id:"great-attractor", name:"The Great Attractor", type:"PHENOMENON", tier:"APEX", img:"img/great-attractor.jpg", artist:false,
+  quick:[["≈ 250 million ly","Distance"],["≈ 600 km/s","Our fall toward it"],["1987 to 1988","Flow mapped"]],
+  story:"Something enormous is pulling our galaxy, and for decades nobody could see it. In the 1980s a group nicknamed the Seven Samurai found galaxies across a huge stretch of sky, the Milky Way included, streaming toward one spot near the constellation Norma at about 600 kilometers per second. The culprit is a vast concentration of mass centered near the Norma Cluster, and it hides behind our own galaxy's dust, in the band astronomers call the Zone of Avoidance, so infrared and X-ray surveys had to do the looking. Later work showed the even larger Shapley Supercluster, farther out in the same direction, shares the pull, and in 2014 the whole basin of falling galaxies was given a name: Laniakea.",
+  stats:[["Distance","About 150 to 250 million light years, toward Norma and Centaurus"],["The pull","The Local Group moves about 600 km per second in its direction"],["Mass","Early estimates for the region ran to about 5 × 10¹⁶ × the Sun; later surveys cut the Attractor's own share sharply"],["At its heart","The Norma Cluster, ACO 3627, about 10¹⁵ × the Sun at roughly 220 million light years"],["Hidden by","The Zone of Avoidance, the dust and stars of the Milky Way's own disk"],["Bigger picture","The flow basin it belongs to, Laniakea, spans about 520 million light years"]],
+  scale:"Right now you are falling toward the Great Attractor at about 600 kilometers every second, fast enough to cross the Atlantic Ocean in about ten seconds, and the fall will go on for billions of years.",
+  fact:"Astronomers found the Great Attractor without ever seeing it. They watched thousands of galaxies falling toward a patch of sky hidden behind our own galaxy's dust, and weighed the invisible thing by the falling.",
+  credit:"Map: 2MASS infrared survey, IPAC and Caltech, by Thomas Jarrett, public domain, via Wikimedia Commons. A real survey map of about 1.5 million galaxies, color coded by distance, with the Milky Way's dusty band across the middle. The arrow at lower right marks Norma and the Great Attractor. The Attractor is a flow toward hidden mass, not an object that can be photographed."
+},
+{
+  id:"hoags-object", name:"Hoag's Object", type:"GALAXY", tier:"APEX", img:"img/hoags-object.jpg", artist:false,
+  quick:[["120,000 ly","Across"],["600 million ly","Distance"],["1950","Discovered"]],
+  story:"A galaxy built like a target, and still unexplained. Arthur Hoag spotted this tiny ring in 1950 and reasonably guessed it was a nearby planetary nebula. It is a galaxy 600 million light years away: an old yellow core of stars, a nearly empty gap, and around it a flawless ring of young blue stars about 120,000 light years wide. The favorite story is a head on collision with another galaxy billions of years ago, but no culprit has ever been found, and the core spins too calmly for a recent crash. Hubble's 2001 portrait made it the most famous ring galaxy in the sky.",
+  stats:[["Diameter","About 120,000 light years, slightly wider than the Milky Way"],["Core","About 17,000 light years across, made of older yellow stars"],["Ring","Inner edge about 75,000 light years across, outer edge about 121,000"],["Stars","About 8 billion"],["Distance","About 600 million light years, in Serpens (some sources give about 550 million)"],["Discovered","1950, by Arthur Hoag, who first took it for a planetary nebula"]],
+  scale:"Shrink the Milky Way to a dinner plate and Hoag's Object is a slightly larger plate with the middle scooped away: a ring of blue fire around a golden heart, with almost nothing in between.",
+  fact:"Peer through the empty gap in this Hubble photo, at about one o'clock from the core, and a second ring galaxy shines through from billions of light years farther away. A wheel within a wheel, caught by pure chance.",
+  credit:"Photo: NASA and the Hubble Heritage Team (STScI/AURA), Hubble Space Telescope, July 9, 2001. Public domain. A real photograph."
+},
+{
+  id:"orion", name:"Orion Nebula", type:"NEBULA", tier:"PRIME", img:"img/orion.jpg", artist:false,
+  quick:[["24 ly","Across"],["1,344 ly","Distance"],["3,000+","Stars revealed"]],
+  story:"The nearest massive star factory to Earth, close enough to see with the naked eye as the fuzzy middle point in Orion's Sword. At its heart the Trapezium, four hot young stars, floods the cloud with ultraviolet light and makes the gas glow, while hundreds of newborn stars inside wear disks of dust where planets may be forming. This Hubble portrait, one of the most detailed astronomical images ever made, counted more than 3,000 stars in a cloud just 24 light years wide.",
+  stats:[["Diameter","About 24 light years"],["Distance","About 1,344 light years, in Orion (NASA often rounds this to 1,500)"],["Mass","About 2,000 times the Sun"],["Heart","The Trapezium cluster, four massive young stars whose ultraviolet light lights the whole nebula"],["Young stars","More than 3,000 counted in Hubble's 2006 mosaic, many with planet forming disks"],["First described","1610, by Nicolas-Claude Fabri de Peiresc, through an early telescope"]],
+  scale:"The Orion Nebula is about six times wider than the gap between the Sun and Proxima Centauri, our nearest stellar neighbor, so a whole crowd of star systems could fit inside this one nursery.",
+  fact:"Webb has spotted dozens of free floating objects about the mass of Jupiter drifting through Orion in pairs, worlds with no star of their own, and astronomers are still arguing about how they formed.",
+  credit:"Photo: NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, Hubble 2006 mosaic. Public domain."
+},
+{
+  id:"crab", name:"Crab Nebula", type:"NEBULA", tier:"PRIME", img:"img/crab.jpg", artist:false,
+  quick:[["11 ly","Across and growing"],["6,500 ly","Distance"],["1054","Supernova seen"]],
+  story:"A star's death, witnessed and dated. In July 1054 astronomers in China and Japan recorded a guest star so bright it showed in daylight, and this tangled cloud is what it left behind: the shredded remains of a massive star, still flying apart almost a thousand years later. At the center sits the Crab Pulsar, the crushed core of the dead star, a neutron star about 20 kilometers wide spinning 30 times a second and pumping the energy that keeps the whole wreck glowing.",
+  stats:[["Width","About 11 light years across, still expanding at about 1,500 km per second (older Hubble text quoted about 6 light years for the bright core)"],["Distance","About 6,500 light years, in Taurus"],["Age","The explosion was seen in 1054, about 970 years ago"],["Heart","The Crab Pulsar, a neutron star about 20 km wide and heavier than the Sun, spinning about 30 times per second"],["Catalogued","Messier 1, the first entry in Messier's list, 1758"],["Photo","Hubble mosaic assembled from 24 exposures taken in 1999 and 2000"]],
+  scale:"Its edge is still flying outward at 1,500 kilometers per second, fast enough to cover the distance from Earth to the Sun in a little over a day.",
+  fact:"For 23 days in 1054 this explosion shone bright enough to see in broad daylight, and it stayed visible in the night sky for almost two years.",
+  credit:"Photo: NASA, ESA, J. Hester and A. Loll (Arizona State University), Hubble mosaic. Public domain."
+},
+{
+  id:"carina", name:"Carina Nebula", type:"NEBULA", tier:"APEX", img:"img/carina.jpg", artist:false,
+  quick:[["≈ 300 ly","Across"],["≈ 8,500 ly","Distance"],["Eta Carinae","Monster star inside"]],
+  story:"A southern sky giant, one of the largest and brightest star forming clouds in the Milky Way, and home to some of the most extreme stars known. Deep inside it, the unstable giant Eta Carinae erupted in the 1840s, briefly became the second brightest star in Earth's sky, and threw off a twin lobed cloud that is still expanding. This photo shows one edge of the complex: the Cosmic Cliffs of NGC 3324, a rim of gas and dust about 7 light years tall, photographed by the James Webb Space Telescope as one of its first images in 2022.",
+  stats:[["Width","About 300 light years including faint outskirts, by NASA's reckoning (the bright core alone is smaller, and some sources quote about 100)"],["Distance","About 8,500 light years, in Carina (some NASA pages give about 7,500)"],["Monster star","Eta Carinae, a pair of giants of roughly 100 and 30 solar masses, shining millions of times brighter than the Sun"],["The photo","The Cosmic Cliffs in NGC 3324, at the nebula's northwest corner, about 7,600 light years away, with peaks about 7 light years tall"],["Clusters inside","Several young open clusters, including Trumpler 14 and Trumpler 16"],["First catalogued","1752, by Nicolas-Louis de Lacaille, from the Cape of Good Hope"]],
+  scale:"Carina is more than twelve Orion Nebulae laid side by side: light itself needs about three centuries to cross it, longer than the United States has existed.",
+  fact:"Eta Carinae's 1840s eruption threw off more than ten Suns' worth of gas into a twin lobed cloud called the Homunculus, and the star is expected to end as a supernova, though nobody knows when.",
+  credit:"Photo: NASA, ESA, CSA, and STScI, James Webb Space Telescope NIRCam image of the Cosmic Cliffs in NGC 3324, 2022. Public domain."
+},
+{
+  id:"helix", name:"Helix Nebula", type:"NEBULA", tier:"PRIME", img:"img/helix.jpg", artist:false,
+  quick:[["≈ 655 ly","Distance"],["≈ 5.7 ly","Full width"],["≈ 10,600 yrs","Age"]],
+  story:"The Sun's future, on display. The Helix is a planetary nebula, the glowing shell a dying, Sun-like star breathed out as it ran out of fuel, lit from inside by the exposed core it left behind, a white dwarf hotter than 100,000 degrees. It looks like an eye because we are staring down a vast tunnel of gas pointed almost straight at Earth. Along its inner rim hang thousands of comet shaped knots of cold gas, each one larger than our whole solar system.",
+  stats:[["Distance","About 655 light years, in Aquarius, one of the closest bright planetary nebulae to Earth"],["Main ring","About 2.5 light years across, with the full structure reaching about 5.7 light years"],["Central star","A white dwarf, the dead core of a Sun like star, at over 100,000 K"],["Age","About 10,600 years since the gas was shed"],["Sky size","Nearly half the width of the full Moon in our sky, huge because it is so close"],["Discovered","Before 1824, by Karl Ludwig Harding"]],
+  scale:"The Helix spans about 5.7 light years, wider than the gap between the Sun and Proxima Centauri, and all of it is gas breathed out by a single dying star.",
+  fact:"In about 5 billion years the Sun should do exactly this: swell, shed a glowing shell like the Helix, and settle down as a white dwarf at its center.",
+  credit:"Photo: NASA, ESA, C. R. O'Dell (Vanderbilt University), M. Meixner and P. McCullough (STScI), Hubble Helix mosaic, 2004. Public domain."
+},
+{
+  id:"eagle", name:"Eagle Nebula", type:"NEBULA", tier:"PRIME", img:"img/eagle.jpg", artist:false,
+  quick:[["70 × 55 ly","Whole nebula"],["≈ 5,700 ly","Distance"],["8,100","Stars in its cluster"]],
+  story:"The whole bird, not just the famous feathers. This wide view shows the full Eagle Nebula, a glowing cloud of hydrogen about 70 light years across in Serpens, lit and slowly eroded by its young star cluster NGC 6611. Near its center sit the Pillars of Creation, three cold columns of gas and dust that Hubble made into the most famous nebula photograph ever taken in 1995. The Pillars are only one feature inside this much larger nursery, a single dark knot in a cloud where thousands of stars are being born at once.",
+  stats:[["Size","About 70 by 55 light years for the whole nebula"],["Distance","About 5,700 light years, in Serpens, by Gaia era measurements (older sources, and this deck's Pillars card, quote 6,500 to 7,000)"],["Cluster","NGC 6611, about 8,100 stars, only a few million years old"],["Inside it","The Pillars of Creation, columns of cold gas and dust about 4 to 5 light years tall"],["Longest spire","One spire of gas jutting from the nebula runs about 9.5 light years"],["Discovered","1745 to 1746, by Jean-Philippe de Cheseaux · catalogued as Messier 16 in 1764"]],
+  scale:"The Pillars fill a postcard, but the whole Eagle needs a panorama: at 70 light years wide it could hold the Orion Nebula almost three times across.",
+  fact:"One spire of gas jutting from the Eagle is about 9.5 light years long, more than twice the distance from the Sun to Proxima Centauri, and it is just one feather of the bird.",
+  credit:"Photo: T. A. Rector (NRAO/AUI/NSF and NOAO/AURA/NSF) and B. A. Wolpa (NOAO/AURA/NSF), Kitt Peak 0.9 meter telescope wide field image. CC BY 4.0."
+},
+{
+  id:"omega-centauri", name:"Omega Centauri", type:"STAR CLUSTER", tier:"APEX", img:"img/omega-centauri.jpg", artist:false,
+  quick:[["≈ 10 million","Stars"],["≈ 150 ly","Across"],["≈ 17,000 ly","Distance"]],
+  story:"The king of star clusters, and possibly not a cluster at all. Omega Centauri is the largest and most massive globular cluster in the Milky Way, a ball of about 10 million ancient stars. Unlike ordinary globulars, its stars come in several generations with different ages and chemistries, the fingerprint of a dwarf galaxy that formed stars for billions of years before the Milky Way tore it apart and kept only its dense core. In 2024, Hubble data revealed stars whipping around its center so fast that astronomers read it as evidence for a black hole of at least 8,200 Suns hiding inside.",
+  stats:[["Diameter","About 150 light years"],["Stars","About 10 million"],["Mass","About 4 million times the Sun, roughly ten times a typical large globular cluster"],["Distance","About 17,000 light years, in Centaurus (published values run from about 15,800 to 17,700)"],["Age","About 12 billion years, with several distinct generations of stars"],["First noted","Listed as a star in ancient catalogs · recognized as non-stellar by Edmond Halley in 1677"]],
+  scale:"Near its center the stars average only about a tenth of a light year apart, about 250 times closer together than the stars around the Sun, so a planet there would have a night sky blazing with thousands of bright suns.",
+  fact:"Ancient astronomers catalogued Omega Centauri as an ordinary single star. It took a telescope to reveal that the one faint point is a swarm of millions of stars, possibly the surviving heart of a dead galaxy.",
+  credit:"Photo: NASA, ESA, and the Hubble Heritage Team (STScI/AURA), Hubble ACS image, 2009. Public domain."
+},
+{
+  id:"hd189733b", name:"HD 189733b", type:"EXOPLANET", tier:"APEX", img:"img/hd189733b.jpg", artist:true,
+  quick:[["2.2 days","One year"],["8,700 km/h","Winds"],["≈ 63 ly","Distance"]],
+  story:"The blue planet where the rain can cut you. HD 189733b is a Jupiter sized gas giant so close to its star that its year lasts 2.2 days, and in 2013 Hubble measured its true colour for the first time on any exoplanet: a deep, cobalt blue. The blue is no ocean. It likely comes from tiny silicate particles, the raw stuff of glass, floating high in a scorching atmosphere, and astronomers think those particles may condense and fall as molten glass, driven sideways by the fastest winds ever measured on a planet.",
+  stats:[["Radius","About 1.14 × Jupiter"],["Mass","About 1.13 × Jupiter"],["Distance","About 63 light years, in Vulpecula"],["Orbit","2.2 days, about one thirtieth of Earth's distance from the Sun"],["Temperature","About 930 °C on the day side, with nights only a little cooler"],["Discovered","2005, by a French team at Haute-Provence Observatory, using the transit method"]],
+  scale:"If Earth were a marble, HD 189733b would be a beach ball, and its glass rain would cross a football field in about a tenth of a second.",
+  fact:"HD 189733b was the first planet beyond our Solar System to have its visible colour measured directly, and the answer was blue, for reasons that have nothing to do with water.",
+  credit:"Image: artist impression by NASA, ESA, and M. Kornmesser, CC BY 4.0. This is an artist impression, not a photograph. No photograph of this planet exists. Its light has only ever been measured, never pictured."
+},
+{
+  id:"55cancri", name:"55 Cancri e", type:"EXOPLANET", tier:"APEX", img:"img/55cancri.jpg", artist:true,
+  quick:[["18 hours","One year"],["≈ 8.8 × Earth","Mass"],["≈ 41 ly","Distance"]],
+  story:"A rocky world that laps its star before your workday ends. 55 Cancri e, also named Janssen, races around a Sun like star in under 18 hours, so close that its day side is thought to be an ocean of molten rock. A famous 2012 study argued its carbon rich interior could hold diamond, but that claim is debated, because later work found the star, and so probably the planet, less carbon rich than first thought. In 2024 the James Webb Space Telescope found evidence for something almost as wild: a real atmosphere, probably rich in carbon dioxide or carbon monoxide, bubbling out of the lava itself.",
+  stats:[["Radius","About 1.95 × Earth"],["Mass","About 8.8 × Earth"],["Distance","About 41 light years, in Cancer"],["Orbit","0.74 days, about 26 times closer to its star than Mercury is to the Sun"],["Temperature","Day side estimates run roughly 1,500 to 2,200 °C, hot enough for a magma ocean"],["Discovered","2004, by radial velocity, the first super Earth found around a Sun like star"]],
+  scale:"Stand on Earth and a year takes 365 sunrises. On 55 Cancri e you would clock up about 490 birthdays in that same Earth year, one every 18 hours.",
+  fact:"If the diamond idea is even partly right, this one planet could hold more diamond than has ever been mined on Earth, locked in a world nobody will ever touch.",
+  credit:"Image: artist impression by NASA, ESA, CSA, and R. Crawford (STScI), CC BY 4.0. This is an artist impression, not a photograph. No photograph of this planet exists. Its light has only ever been measured, never pictured."
+},
+{
+  id:"kelt9b", name:"KELT-9b", type:"EXOPLANET", tier:"APEX", img:"img/kelt9b.jpg", artist:true,
+  quick:[["1.48 days","One year"],["≈ 4,300 °C","Day side"],["≈ 670 ly","Distance"]],
+  story:"A planet hotter than most stars. KELT-9b is a bloated gas giant orbiting a blue white star so hot and bright that ultraviolet light is boiling the planet's atmosphere away into space, trailing behind it like the tail of a comet. On its day side, heat tears molecules apart into single atoms, which only recombine on the cooler night side. It is, as far as anyone has measured, the hottest planet ever found.",
+  stats:[["Radius","About 1.94 × Jupiter"],["Mass","About 2.88 × Jupiter"],["Distance","About 670 light years, in Cygnus"],["Orbit","1.48 days, on a near polar path over its star's poles"],["Temperature","About 4,600 K on the day side, which is about 4,300 °C; sources quote both figures for the same heat"],["Discovered","2017, announced by the KELT survey, using the transit method"]],
+  scale:"Our Sun's surface is about 5,500 °C. KELT-9b's day side, at about 4,300 °C, is a planet running at close to four fifths of the temperature of a star's face.",
+  fact:"Thousands of ordinary red dwarf stars are cooler than this planet. By surface temperature alone, KELT-9b would outshine them all.",
+  credit:"Image: artist impression by NASA/JPL-Caltech, public domain. This is an artist impression, not a photograph. No photograph of this planet exists. Its light has only ever been measured, never pictured."
+},
+{
+  id:"kepler16b", name:"Kepler-16b", type:"EXOPLANET", tier:"PRIME", img:"img/kepler16b.jpg", artist:true,
+  quick:[["229 days","One year"],["Two suns","In its sky"],["≈ 245 ly","Distance"]],
+  story:"The real Tatooine. Kepler-16b does not orbit one star but two, an orange star and a smaller red one that circle each other every 41 days, so its sky holds double sunsets and shadows that come in pairs. Fiction got there first, in Star Wars in 1977, but this was the first planet confirmed to do it for real. Unlike Luke Skywalker's desert home, it is no rocky world at all: it is a cold gas giant about the size and mass of Saturn, with no surface to stand on.",
+  stats:[["Radius","About 0.75 × Jupiter, close to Saturn"],["Mass","About 0.33 × Jupiter, about the mass of Saturn"],["Distance","About 245 light years, in Cygnus"],["Orbit","229 days around both stars, at about 0.70 × Earth's distance from the Sun"],["Temperature","About minus 70 to minus 100 °C, a deep freeze"],["Discovered","2011, by NASA's Kepler mission, using transits across both stars"]],
+  scale:"If you could stand on a solid Kepler-16b, which you cannot, your shadow would stretch in two directions at once, one from each sun.",
+  fact:"The two stars and the planet all move in almost exactly the same flat plane, within about half a degree, a clue that the planet was born in the disk of gas that circled both stars.",
+  credit:"Image: artist impression by NASA/JPL-Caltech/T. Pyle, public domain. This is an artist impression, not a photograph. No photograph of this planet exists. Its light has only ever been measured, never pictured."
+},
+{
+  id:"pulsar-planets", name:"Pulsar Planets (PSR B1257+12)", type:"EXOPLANET", tier:"APEX", img:"img/pulsar-planets.jpg", artist:true,
+  quick:[["1992","First exoplanets found"],["3 planets","Around a dead star"],["≈ 2,300 ly","Distance"]],
+  story:"The first planets ever found beyond our Solar System were in the last place anyone looked: orbiting a corpse. PSR B1257+12, now named Lich, is a pulsar, the spinning city sized core left after a massive star exploded, flashing beams of radiation as it turns about 161 times a second. In 1992 Aleksander Wolszczan and Dale Frail announced two planets around it from tiny wobbles in its clockwork pulses, with a third found in 1994, three years before the first planet around a Sun like star. Their official names fit the place: Draugr, Poltergeist and Phobetor, all things that haunt.",
+  stats:[["The planets","Draugr, Poltergeist and Phobetor, named in 2015"],["Draugr","About 0.02 × Earth, about twice the Moon, the least massive planet known"],["Poltergeist","About 4.3 × Earth, one of the first two exoplanets ever confirmed"],["Phobetor","About 3.9 × Earth, the second of the 1992 pair"],["Distance","About 2,300 light years, in Virgo"],["Discovered","1992, by Wolszczan and Frail at Arecibo, using pulsar timing; Draugr followed in 1994"]],
+  scale:"The star these planets orbit would fit inside a city, yet it outweighs our Sun, and its planets were found by timing its flashes like a lighthouse clock.",
+  fact:"Draugr weighs about twice as much as our Moon. It is the lightest planet ever measured, and it was found around a dead star before any planet was found around a living one like the Sun.",
+  credit:"Image: artist impression by NASA/JPL-Caltech, public domain. This is an artist impression, not a photograph. No photograph of these planets exists. Their presence has only ever been measured in the pulsar's timing, never pictured."
+},
+{
+  id:"gj1214b", name:"GJ 1214b", type:"EXOPLANET", tier:"PRIME", img:"img/gj1214b.jpg", artist:true,
+  quick:[["1.58 days","One year"],["≈ 2.7 × Earth","Radius"],["≈ 48 ly","Distance"]],
+  story:"The water world that will not show its face. GJ 1214b, also named Enaiposha, is a world between Earth and Neptune in size, orbiting a small red dwarf, and its low density made it the leading candidate for a planet covered in a deep global ocean under a thick steamy sky. Every attempt to read its atmosphere came back flat and featureless, hidden by haze or cloud. The James Webb Space Telescope watched it for a full orbit in 2023 and found a bright, reflective, metal rich atmosphere, with hints that water may be part of the mix, but whether a true ocean world hides underneath is still honestly debated.",
+  stats:[["Radius","About 2.7 × Earth"],["Mass","About 8 × Earth (published values run roughly 6.5 to 8.4)"],["Distance","About 48 light years, in Ophiuchus"],["Orbit","1.58 days, about 38 hours, around a red dwarf star"],["Temperature","About 280 °C on the day side and about 165 °C at night, from the JWST phase curve"],["Discovered","2009, by the MEarth Project, using the transit method"]],
+  scale:"If Earth were a basketball, GJ 1214b would be a beach ball, and most of what we know about it fits in the thin haze wrapped around the outside.",
+  fact:"GJ 1214b reflects about half the starlight that hits it, far more than Earth reflects, which is one reason astronomers now think bright clouds or haze cover the whole planet.",
+  credit:"Image: artist impression by ESO/L. Calçada, CC BY 4.0. This is an artist impression, not a photograph. No photograph of this planet exists. Its light has only ever been measured, never pictured."
+},
+{
+  id:"oumuamua", name:"'Oumuamua", type:"PHENOMENON", tier:"APEX", img:"img/oumuamua.jpg", artist:true,
+  quick:[["87.3 km/s","Speed at closest to the Sun"],["2017","The year it visited"],["About 400 m","Long, at most"]],
+  story:"The first confirmed visitor from another star system, caught leaving. 'Oumuamua, a Hawaiian name often rendered as scout or messenger, was spotted by the Pan-STARRS1 telescope on October 19, 2017, already past the Sun and heading out on a hyperbolic path no solar system object follows. Its brightness swung tenfold as it tumbled, hinting at a body far longer than it is wide, and it sped up by a tiny extra amount that gravity alone cannot explain. Whether that push came from faint outgassing, sunlight pressure, or something stranger is still argued, because no telescope ever resolved its shape and it is now too far away to study.",
+  stats:[["Discovered","October 19, 2017, by Robert Weryk with Pan-STARRS1 in Hawaii"],["Closest to the Sun","September 9, 2017, at 0.256 AU, inside Mercury's orbit"],["Speed","87.3 km per second at perihelion, about 26.3 km per second in interstellar space"],["Size","Debated. Estimates run from about 100 to 1,000 m long, with about 400 m the most quoted figure"],["Tumble","Brightness varied by a factor of about 10, with a main period near 7.3 hours"],["Closest to Earth","October 14, 2017, about 24 million km away, roughly 60 times the Moon's distance"]],
+  scale:"If 'Oumuamua is near the 400 meter estimate, it would fit inside about four soccer fields laid end to end, a sliver of rock or ice that crossed between stars for millions of years to pass us once.",
+  fact:"It accelerated slightly as it left, by an amount no gravity can explain. Something pushed it, and astronomers still disagree about what, because the object that could settle the argument is gone for good.",
+  credit:"Image: artist impression by ESO and M. Kornmesser, CC BY 4.0, via Wikimedia Commons. No photograph of this object exists. It was only ever seen as a point of light, so its shape here is an informed guess."
+},
+{
+  id:"tabbys-star", name:"Tabby's Star", type:"STAR", tier:"PRIME", img:"img/tabbys-star.jpg", artist:true,
+  quick:[["Up to 22%","Deepest dip in its light"],["About 1,470 ly","Distance"],["KIC 8462852","Catalog name"]],
+  story:"An ordinary looking star that refuses to shine steadily. NASA's Kepler telescope watched KIC 8462852, in Cygnus, fade by as much as about 22 percent in ragged dips lasting days to weeks, with no repeating pattern. A passing Jupiter sized planet blocks about 1 percent, so citizen scientists on the Planet Hunters project and astronomer Tabetha Boyajian, whose name the star now carries, knew something much bigger or messier was crossing it. An alien megastructure was considered in print as one possibility, but later dips dimmed blue light more than red, the fingerprint of fine dust, and dust is now the leading explanation, even if nobody yet agrees where all that dust came from.",
+  stats:[["Catalog name","KIC 8462852, also called Boyajian's Star"],["Type","F3 main sequence star, a little hotter and larger than the Sun"],["Distance","About 1,470 light years, in Cygnus"],["Size and heat","About 1.58 times the Sun's radius, about 1.43 times its mass, surface near 6,750 K"],["Deepest dips","About 15 percent in March 2011 and about 22 percent in early 2013, lasting 5 to 80 days"],["Leading explanation","Uneven clouds of fine dust. The dips are deeper in blue and ultraviolet light than in red, which solid objects do not do"]],
+  scale:"Blocking 22 percent of this star is like holding a dinner plate in front of a searchlight. A giant planet in front of the same star would cover a coin.",
+  fact:"The people who first flagged this star's impossible dips were not professional astronomers. They were volunteers scanning Kepler data at home, and the star is named for the scientist who took their find seriously.",
+  credit:"Image: artist concept by NASA and JPL-Caltech (PIA22081), public domain, via Wikimedia Commons. It shows an uneven ring of dust around the star, the leading idea. The star has never been pictured this close."
+},
+{
+  id:"einstein-cross", name:"The Einstein Cross", type:"PHENOMENON", tier:"PRIME", img:"img/einstein-cross.jpg", artist:false,
+  quick:[["4 images","Of one quasar"],["About 8 billion ly","To the quasar"],["1.6 arcseconds","Across the cross"]],
+  story:"One quasar, seen four times at once. Far behind a spiral galaxy in Pegasus, the quasar Q2237+030 lines up almost perfectly with the galaxy's core, so the galaxy's gravity bends and splits its light into four images arranged in a cross, exactly the kind of mirage Einstein's general relativity predicted. The galaxy doing the lensing, nicknamed Huchra's Lens for discoverer John Huchra, is about 400 million light years away. The quasar behind it is about 8 billion light years away, so its light was already ancient when the lens bent it toward us.",
+  stats:[["Quasar","Q2237+030, also written QSO 2237+0305, redshift 1.695"],["Quasar distance","About 8 billion light years"],["Lensing galaxy","ZW 2237+030, Huchra's Lens, about 400 million light years away, in Pegasus"],["Cross size","About 1.6 arcseconds across, with a fifth central image too faint to see easily"],["Discovered","1985, by a team led by John Huchra"],["Extra effect","Single stars in the lensing galaxy add their own tiny lensing, so the four images flicker independently"]],
+  scale:"The whole cross spans 1.6 arcseconds of sky. You would need to stack about 1,100 crosses side by side to cover the width of the full Moon.",
+  fact:"All four bright points are the same object at the same moment in cosmic history, but because each image's light took a slightly different path, the four views do not arrive in perfect sync.",
+  credit:"Photo: NASA, ESA, and STScI, Hubble Space Telescope image of the gravitational lens G2237+0305, 1990. Public domain, via Wikimedia Commons."
+},
+{
+  id:"sn1987a", name:"SN 1987A", type:"PHENOMENON", tier:"APEX", img:"img/sn1987a.jpg", artist:false,
+  quick:[["February 23, 1987","Light reached Earth"],["168,000 ly","Distance"],["383 years","Since the last closer one"]],
+  story:"The closest supernova of the telescope age, and the only one modern instruments watched from the first hours. On February 23, 1987, light from a blue supergiant called Sanduleak -69 202, in the Large Magellanic Cloud, reached Earth after traveling about 168,000 years, the nearest stellar explosion seen since Kepler's supernova of 1604. Hours before the light arrived, underground detectors on three continents caught a burst of 25 neutrinos from the collapsing core, the first neutrinos ever detected from beyond the solar system. Hubble later revealed three glowing rings around the wreck, gas the star had shed about 20,000 years before it exploded, now being lit up and plowed into by the blast.",
+  stats:[["Date","Light and neutrinos reached Earth on February 23, 1987"],["Distance","About 168,000 light years, in the Large Magellanic Cloud, on the outskirts of the Tarantula Nebula"],["Progenitor","Sanduleak -69 202, a blue supergiant of roughly 18 times the Sun's mass, a surprise because red supergiants were expected"],["Type","Type II core collapse supernova"],["Neutrinos","25 detected in under 13 seconds: 12 by Kamiokande II in Japan, 8 by IMB in the United States, 5 by Baksan"],["Inner ring","About 0.66 light years in radius, shed by the star roughly 20,000 years before the explosion"]],
+  scale:"At its peak SN 1987A shone with roughly 100 million times the power of the Sun, and it did that from another galaxy, yet it was still bright enough to see with the naked eye from the Southern Hemisphere.",
+  fact:"The explosion announced itself in particles before light. Its neutrinos escaped the dying star's core at once, while its light stayed trapped inside until the shock broke out hours later, so Earth heard about the death before it saw it.",
+  credit:"Photo: NASA and ESA, Hubble Space Telescope image of SN 1987A and its glowing ring, via Wikimedia Commons. Public domain."
+},
+{
+  id:"cmb", name:"The Cosmic Microwave Background", type:"PHENOMENON", tier:"OMEGA", img:"img/cmb.jpg", artist:false,
+  quick:[["2.725 K","Its temperature today"],["380,000 years","After the Big Bang"],["13.8 billion years","The light has traveled"]],
+  story:"The oldest light there is, spread across the whole sky. For its first 380,000 years the universe was an opaque fog of hot plasma, too hot for atoms to form and too dense for light to travel far. When it cooled to about 3,000 K, electrons and protons combined into hydrogen, the fog cleared in an instant, and that light has been traveling ever since, stretched by the expansion of space from a visible glow into microwaves at just 2.725 degrees above absolute zero. ESA's Planck satellite mapped its tiny temperature ripples, differences of about one part in 100,000, and those ripples are the seeds from which every galaxy, including ours, eventually grew.",
+  stats:[["Temperature today","2.725 K, about minus 270.4 degrees C"],["Released","About 380,000 years after the Big Bang, when the universe had cooled to roughly 3,000 K"],["Discovered","1964, detected by Arno Penzias and Robert Wilson as an unexplained hiss in a Bell Labs antenna"],["Mapped here","By ESA's Planck satellite, launched 2009, first all-sky CMB map released in 2013"],["Ripples","Temperature differences of about one part in 100,000, the seeds of galaxies"],["Density today","About 410 of these ancient photons in every cubic centimeter of space"]],
+  scale:"Every cubic centimeter of the room you are sitting in holds about 410 photons of this light. You are, right now, wading through the cooled glow of the infant universe.",
+  fact:"About 1 percent of the static on an old untuned television was this signal. Part of that snow was light released before any star, planet, or atom of the modern kind existed.",
+  credit:"Data map: ESA and the Planck Collaboration, CC BY 4.0, via Wikimedia Commons. This is not a photograph of a place. It is an all-sky data map of the oldest light, released 380,000 years after the Big Bang, with tiny temperature differences shown in color."
+},
+{
+  id:"hubble-deep-field", name:"Hubble Ultra Deep Field", type:"PHENOMENON", tier:"APEX", img:"img/hubble-deep-field.jpg", artist:false,
+  quick:[["About 10,000","Galaxies in one image"],["11.3 days","Total exposure"],["1/10","Of the Moon's width"]],
+  story:"Hubble stared at nothing, and nothing turned out to be full. Astronomers pointed the telescope at a patch of sky in Fornax so empty that ground based photos showed almost no stars there, a field one tenth the width of the full Moon, and left it collecting light for 800 exposures over 400 orbits. The Hubble Ultra Deep Field, released in 2004, holds about 10,000 galaxies in that pinprick, spirals and ellipticals that thrived a billion years ago alongside small red smudges seen as they were when the universe was only about 800 million years old. Almost every point of light in this photograph is an entire galaxy.",
+  stats:[["Galaxies","About 10,000 in a single field"],["Field size","About 3 arcminutes across, roughly one tenth the diameter of the full Moon, in the constellation Fornax"],["Exposure","800 exposures over 400 Hubble orbits, totaling 11.3 days, from September 24, 2003 to January 16, 2004"],["Released","March 9, 2004, by NASA, ESA, S. Beckwith (STScI) and the HUDF Team"],["Deepest view","Its smallest, reddest galaxies, about 100 of them, existed when the universe was about 800 million years old"],["Foreground","Only a handful of the points are stars in our own galaxy. Nearly everything else is a galaxy"]],
+  scale:"Hold a grain of sand at arm's length against the night sky. The patch it covers, stared at long enough by Hubble, would contain thousands of galaxies, each with billions of stars.",
+  fact:"This field covers about one thirteen millionth of the whole sky. A count this crowded in a patch this small implies the observable universe holds hundreds of billions of galaxies.",
+  credit:"Photo: NASA, ESA, S. Beckwith (STScI) and the HUDF Team, Hubble Ultra Deep Field, 2004. Public domain, via Wikimedia Commons."
 }
 ];
 
@@ -674,7 +998,43 @@ const THEMES = {
   sgra:       { a:"#ff8c2e", b:"#ffd23e" },
   pillars:    { a:"#e0a458", b:"#3fd8c8" },
   tarantula:  { a:"#ff4fa3", b:"#38b6ff" },
-  andromeda:  { a:"#b79cff", b:"#dfe8ff" }
+  andromeda:  { a:"#b79cff", b:"#dfe8ff" },
+  moon: { a:"#d6dae2", b:"#9aa3b2" },
+  europa: { a:"#f2ede4", b:"#c96f4a" },
+  enceladus: { a:"#7fd8ff", b:"#eafcff" },
+  titan: { a:"#ff9a1f", b:"#ffc46b" },
+  io: { a:"#ffd23e", b:"#ff8c2e" },
+  ganymede: { a:"#cbb59a", b:"#7fb2d9" },
+  antares: { a:"#f96d00", b:"#ffc46b" },
+  "mu-cephei": { a:"#8e1220", b:"#d92638" },
+  pistol: { a:"#ff2e88", b:"#7fe8ff" },
+  r136a1: { a:"#7fb2ff", b:"#eaf4ff" },
+  "vy-canis": { a:"#c22430", b:"#57c8a8" },
+  wr104: { a:"#e83a17", b:"#ffb347" },
+  "phoenix-a": { a:"#9d6bff", b:"#5cc8ff" },
+  "cygnus-x1": { a:"#4fa8ff", b:"#ffb03a" },
+  "bootes-void": { a:"#37e08b", b:"#7fd8ff" },
+  magnetar: { a:"#5c7cff", b:"#c86bff" },
+  "great-attractor": { a:"#ff7847", b:"#ffd23e" },
+  "hoags-object": { a:"#4fa8ff", b:"#ffd23e" },
+  orion: { a:"#4fd8e8", b:"#ff9a5c" },
+  crab: { a:"#e8481f", b:"#57c8ff" },
+  carina: { a:"#e8a33d", b:"#4f7bff" },
+  helix: { a:"#4fc3ff", b:"#ff4f3e" },
+  eagle: { a:"#e83e6b", b:"#6f9bff" },
+  "omega-centauri": { a:"#ffd76a", b:"#8fb8ff" },
+  hd189733b: { a:"#2f6bff", b:"#7fd4ff" },
+  "55cancri": { a:"#ff4a1f", b:"#ffb03a" },
+  kelt9b: { a:"#5f8dff", b:"#eaf2ff" },
+  kepler16b: { a:"#ff8c2e", b:"#e01e3c" },
+  "pulsar-planets": { a:"#3fd8c8", b:"#9d8cff" },
+  gj1214b: { a:"#38b6ff", b:"#ff5a36" },
+  oumuamua: { a:"#c1442e", b:"#ff8a5c" },
+  "tabbys-star": { a:"#ffe9a8", b:"#c98a4b" },
+  "einstein-cross": { a:"#e8b06a", b:"#6ab0ff" },
+  sn1987a: { a:"#ff5a7a", b:"#5ca8ff" },
+  cmb: { a:"#ff7a3c", b:"#3f7bff" },
+  "hubble-deep-field": { a:"#7aa8ff", b:"#ffb03a" }
 };
 function rgbOf(hex){
   const n = parseInt(hex.slice(1), 16);
@@ -688,7 +1048,7 @@ function applyTheme(el, c){
   el.style.setProperty("--tbrgb", rgbOf(t.b));
 }
 
-const TYPES = ["ALL","PLANET","STAR","BLACK HOLE","GALAXY","NEBULA","EXOPLANET"];
+const TYPES = ["ALL","PLANET","MOON","STAR","BLACK HOLE","GALAXY","NEBULA","EXOPLANET","STAR CLUSTER","PHENOMENON"];
 let typeFilter = "ALL", query = "", view = "gallery";
 let list = CARDS.slice();
 let idx = 0, rotY = 0, anim = null;
@@ -809,7 +1169,10 @@ const TYPE_ICONS = {
   "BLACK HOLE": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"></circle><path d="M20 12c0 2.8-3.6 5-8 5-4.7 0-8.5-2.2-8.5-5S7 5.8 10.5 5.2C14 4.6 17 5.8 18.5 8"></path><path d="M4 15c2.5 2 5.4 3 8.5 3 3.8 0 7-1.5 8.5-4"></path></svg>',
   "GALAXY": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"></circle><path d="M12 10.2c.8-2.8 3-4.2 5-3.7 2.2.5 3 3 1.8 5"></path><path d="M13.8 12c2.8.8 4.2 3 3.7 5-.5 2.2-3 3-5 1.8"></path><path d="M12 13.8c-.8 2.8-3 4.2-5 3.7-2.2-.5-3-3-1.8-5"></path><path d="M10.2 12C7.4 11.2 6 9 6.5 7c.5-2.2 3-3 5-1.8"></path></svg>',
   "NEBULA": '<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.2 8.7 4.5 4.5 0 0 0 7 18z"></path><path d="M9 11h.01M15 9h.01M13 14h.01"></path></svg>',
-  "EXOPLANET": '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5"></circle><path d="M14 5.5A7 7 0 1 1 5.5 14"></path><path d="M17 15l4 4M19 13l3 3M15 19l3 3"></path></svg>'
+  "EXOPLANET": '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5"></circle><path d="M14 5.5A7 7 0 1 1 5.5 14"></path><path d="M17 15l4 4M19 13l3 3M15 19l3 3"></path></svg>',
+  "MOON": '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path><circle cx="16.5" cy="5.5" r="1"></circle></svg>',
+  "STAR CLUSTER": '<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="1.4"></circle><circle cx="15" cy="7" r="1"></circle><circle cx="16.5" cy="13" r="1.4"></circle><circle cx="8" cy="15" r="1"></circle><circle cx="12.5" cy="12" r="1.7"></circle><circle cx="6" cy="11" r=".8"></circle><circle cx="14" cy="17.5" r=".9"></circle></svg>',
+  "PHENOMENON": '<svg viewBox="0 0 24 24"><path d="M12 3l2 6.5L20.5 12 14 14.5 12 21l-2-6.5L3.5 12 10 9.5z"></path><circle cx="12" cy="12" r="1.4"></circle></svg>'
 };
 const chipsEl = $("chips");
 chipsEl.innerHTML = TYPES.map(t => `<button class="chip ${t==='ALL'?'on':''}" data-t="${t}" aria-label="Filter by ${t}"><span class="hex"><span class="hexin">${TYPE_ICONS[t] || ''}</span></span><span>${t}</span></button>`).join("");
@@ -1148,21 +1511,18 @@ window.G3D = (() => {
   function buildCard(card){
     if(built[card.id]) return built[card.id];
     const theme = THEMES_REF[card.id] || { a:'#2bffc8', b:'#ff3df0' };
-    const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 717;
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    const rec = { card, theme, canvas, tex, img: null };
-    const img = new Image();
-    img.onload = () => { rec.img = img; drawFace(rec); };
-    img.src = card.img;
-    if(img.complete && img.naturalWidth) rec.img = img;
-    drawFace(rec);
+    const rec = { card, theme, canvas: null, tex: null, img: null, faceApplied: false };
 
     const group = new THREE.Group();
     const aCol = new THREE.Color(theme.a);
     const sideMat = new THREE.MeshBasicMaterial({ color: aCol.clone().multiplyScalar(0.5) });
     const backMat = new THREE.MeshBasicMaterial({ color: 0x0a0f1e });
-    const frontMat = new THREE.MeshBasicMaterial({ map: tex });
+    /* Build 9 lazy faces: the shell ships with a plain dark front. The
+       512x717 canvas texture is only created when the card enters the
+       window around the centered card (applyFace), so a 54 card deck
+       never pays for 54 textures up front. Shells are cheap geometry
+       and shared materials only. */
+    const frontMat = new THREE.MeshBasicMaterial({ color: 0x0d1526 });
     const slab = new THREE.Mesh(slabGeo, [sideMat, sideMat, sideMat, sideMat, frontMat, backMat]);
     slab.position.y = CH/2 + LIFT;
     slab.userData.cardId = card.id;
@@ -1185,20 +1545,54 @@ window.G3D = (() => {
     }));
     pedRing.rotation.x = -Math.PI/2; pedRing.position.y = 0.102;
     group.add(pedRing);
-    const reflMat = new THREE.ShaderMaterial({
+    const refl = new THREE.Mesh(reflGeo, new THREE.MeshBasicMaterial({
+      color: theme.a, transparent: true, opacity: 0.07, depthWrite: false
+    }));
+    refl.position.y = -(CH/2) + LIFT;
+    refl.scale.y = -1;
+    refl.renderOrder = 1;
+    group.add(refl);
+    rec.refl = refl; rec.slab = slab;
+
+    built[card.id] = { group, slab, card, rec };
+    return built[card.id];
+  }
+
+  const TEX_WINDOW = 6; /* cards either side of center get real faces */
+  function applyFace(rec){
+    if(rec.faceApplied) return;
+    rec.faceApplied = true;
+    const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 717;
+    rec.canvas = canvas;
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    rec.tex = tex;
+    const img = new Image();
+    img.onload = () => { rec.img = img; drawFace(rec); };
+    img.src = rec.card.img;
+    if(img.complete && img.naturalWidth) rec.img = img;
+    drawFace(rec);
+    const mats = rec.slab.material.slice();
+    mats[4] = new THREE.MeshBasicMaterial({ map: tex });
+    rec.slab.material = mats;
+    rec.refl.material = new THREE.ShaderMaterial({
       uniforms: { map: { value: tex }, uOp: { value: 0.62 } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: 'uniform sampler2D map; uniform float uOp; varying vec2 vUv; void main(){ vec4 c = texture2D(map, vUv); float a = uOp * pow(1.0 - vUv.y, 1.35); gl_FragColor = vec4(c.rgb, a); }',
       transparent: true, depthWrite: false
     });
-    const refl = new THREE.Mesh(reflGeo, reflMat);
-    refl.position.y = -(CH/2) + LIFT;
-    refl.scale.y = -1;
-    refl.renderOrder = 1;
-    group.add(refl);
-
-    built[card.id] = { group, slab, card };
-    return built[card.id];
+  }
+  function ensureWindow(centerIdx){
+    const n = curCards.length;
+    if(!n) return;
+    for(let o = -TEX_WINDOW; o <= TEX_WINDOW; o++){
+      const c = curCards[((centerIdx + o) % n + n) % n];
+      const b = built[c.id];
+      if(b) applyFace(b.rec);
+    }
+  }
+  function textureCount(){
+    return Object.values(built).filter(b => b.rec.faceApplied).length;
   }
 
   function buildRoom(){
@@ -1301,11 +1695,32 @@ window.G3D = (() => {
     const thT = Math.min(0.68, Math.max(0.36, 0.415 * camera.aspect / (CW / CH)));
     const dH = (CH / 2) / (thT * tanV);
     camDist = Math.max(dW, dH);
-    ceilScale = Math.min(1.15, Math.max(0.75, camDist / 8.4));
-    if(ceilGroup) ceilGroup.scale.set(ceilScale, 1, ceilScale);
     camera.position.set(0, CAM_Y, radius + camDist);
     camera.lookAt(0, LOOK_Y, radius);
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    if(ceilGroup){
+      /* Build 9: with 54 cards the ring radius is ~25 units, so a fixed
+         ceiling over the ring center projects mid-frame or off the top
+         depending on aspect. Instead, place the ceiling over the front
+         arc and calibrate it by projection: iterate until its projected
+         center sits at 10% of stage height and its projected span is
+         ~17% of stage height, at any aspect or radius. */
+      ceilGroup.position.z = radius;
+      const targetY = 0.10, targetSpan = 0.17;
+      for(let it = 0; it < 3; it++){
+        const cy = ceilGroup.position.y;
+        const pC = projectPt(0, cy, radius);
+        const pT = projectPt(0, cy, radius + CEIL_R * ceilScale);
+        const pB = projectPt(0, cy, radius - CEIL_R * ceilScale);
+        const span = Math.abs(pT.fy - pB.fy), mid = (pT.fy + pB.fy) / 2;
+        const d = Math.max(1, camera.position.distanceTo(new THREE.Vector3(0, cy, radius)));
+        const worldPerFy = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d;
+        ceilGroup.position.y = cy + (mid - targetY) * worldPerFy;
+        if(span > 0.001) ceilScale = Math.min(1.8, Math.max(0.25, ceilScale * (targetSpan / span)));
+        ceilGroup.scale.set(ceilScale, 1, ceilScale);
+      }
+    }
     layoutFloor();
   }
 
@@ -1332,6 +1747,7 @@ window.G3D = (() => {
     });
     lastCenter = -1;
     frameCamera();
+    ensureWindow(0);
   }
 
   const _v = new THREE.Vector3();
@@ -1359,8 +1775,10 @@ window.G3D = (() => {
     const reflBot = projectPt(0, LIFT - CH, radius);
     let ceilTop = 1e9, ceilBot = -1e9;
     const csr = CEIL_R * ceilScale;
-    for(const [px, pz] of [[0, csr], [0, -csr], [csr, 0], [-csr, 0], [0, csr * 0.68], [0, -csr * 0.68]]){
-      const p = projectPt(px, CEIL_Y, pz);
+    const cz = ceilGroup ? ceilGroup.position.z : 0;
+    const cyY = ceilGroup ? ceilGroup.position.y : CEIL_Y;
+    for(const [px, pz] of [[0, cz + csr], [0, cz - csr], [csr, cz], [-csr, cz], [0, cz + csr * 0.68], [0, cz - csr * 0.68]]){
+      const p = projectPt(px, cyY, pz);
       ceilTop = Math.min(ceilTop, p.fy); ceilBot = Math.max(ceilBot, p.fy);
     }
     lastMeasure = {
@@ -1412,6 +1830,7 @@ window.G3D = (() => {
       const ci = ((Math.round(-rot / stepDeg) % n) + n) % n;
       if(ci !== lastCenter){
         lastCenter = ci;
+        ensureWindow(ci);
         const th = THEMES_REF[curCards[ci].id];
         if(th){
           poolMat.color.set(th.a);
@@ -1490,6 +1909,7 @@ window.G3D = (() => {
         inited, active, cards: curCards.length, pickMeshes: pickMeshes.length,
         center: lastCenter, radius: +radius.toFixed(2),
         reflections: Object.keys(built).length,
+        textures: textureCount(), shells: Object.keys(built).length,
         composition: measure()
       };
     }
