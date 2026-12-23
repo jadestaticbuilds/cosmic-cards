@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<title>Cosmic Cards · Trading Cards of the Universe</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  :root{
+    --jade:#2bffc8; --cyan:#29c7ff; --mag:#ff3df0; --amber:#ffc35c;
+    --ink:#e8f6ff; --dim:#8fa8bf; --panel:#0a0f1e;
+  }
+  html,body{ height:100%; }
+  body{
+    background:#05070f; color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    min-height:100dvh; overflow-x:hidden;
+    padding-bottom:34px;
+    padding-bottom:max(34px, calc(10px + env(safe-area-inset-bottom)));
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(43,255,200,.10), transparent 60%),
+      radial-gradient(800px 500px at 90% 10%, rgba(255,61,240,.08), transparent 60%),
+      radial-gradient(700px 600px at 50% 110%, rgba(41,199,255,.10), transparent 60%);
+  }
+  .stars{ position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.7;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 68% 8%, #cfe, transparent),
+      radial-gradient(1.5px 1.5px at 84% 34%, #fff, transparent),
+      radial-gradient(1px 1px at 33% 58%, #adf, transparent),
+      radial-gradient(1px 1px at 52% 76%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 6% 84%, #fcf, transparent),
+      radial-gradient(1px 1px at 92% 66%, #fff, transparent),
+      radial-gradient(1px 1px at 44% 14%, #fff, transparent);
+  }
+  .wrap{ position:relative; z-index:1; max-width:520px; margin:0 auto; padding:18px 16px 8px; }
+  header{ text-align:center; margin-bottom:14px; }
+  h1{
+    font-size:30px; letter-spacing:4px; font-weight:800; text-transform:uppercase;
+    background:linear-gradient(90deg, var(--jade), var(--cyan) 45%, var(--mag));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 14px rgba(41,199,255,.35));
+  }
+  .tagline{ color:var(--dim); font-size:12.5px; letter-spacing:2px; text-transform:uppercase; margin-top:5px; }
+  .stamp{ color:#54687e; font-size:10.5px; letter-spacing:1.5px; margin-top:6px; text-transform:uppercase; }
+
+  .controls{ display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
+  .row{ display:flex; gap:8px; }
+  .search{
+    flex:1; background:rgba(10,15,30,.85); border:1px solid rgba(41,199,255,.35); color:var(--ink);
+    border-radius:10px; padding:10px 12px; font-size:15px; outline:none;
+    -webkit-user-select:text; user-select:text;
+  }
+  .search:focus{ border-color:var(--jade); box-shadow:0 0 0 2px rgba(43,255,200,.18); }
+  .btn{
+    background:rgba(10,15,30,.85); border:1px solid rgba(43,255,200,.4); color:var(--jade);
+    border-radius:10px; padding:10px 14px; font-size:14px; font-weight:700; letter-spacing:1px; cursor:pointer;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn.viewbtn{ color:var(--cyan); border-color:rgba(41,199,255,.4); }
+  .chips{ display:flex; gap:7px; flex-wrap:wrap; }
+  .chip{
+    border:1px solid rgba(143,168,191,.35); color:var(--dim); background:rgba(10,15,30,.6);
+    padding:6px 11px; border-radius:999px; font-size:12.5px; letter-spacing:1px; cursor:pointer; text-transform:uppercase;
+  }
+  .chip.on{ color:#04140d; background:var(--jade); border-color:var(--jade); font-weight:800; box-shadow:0 0 12px rgba(43,255,200,.45); }
+
+  /* ---------- DECK ---------- */
+  .deckhead{ display:flex; align-items:center; justify-content:space-between; margin:2px 2px 10px; }
+  .counter{ color:var(--dim); font-size:12.5px; letter-spacing:2px; }
+  .navbtn{
+    width:42px; height:42px; border-radius:50%; border:1px solid rgba(41,199,255,.45);
+    background:rgba(10,15,30,.85); color:var(--cyan); font-size:19px; cursor:pointer;
+  }
+  .navbtn:active{ transform:scale(.94); }
+  .scene{ perspective:1400px; display:flex; justify-content:center; padding:6px 0 2px; }
+  .card3d{
+    position:relative; width:min(86vw, 350px); aspect-ratio:5/7;
+    transform-style:preserve-3d; will-change:transform; cursor:grab; touch-action:pan-y;
+  }
+  .card3d.grabbing{ cursor:grabbing; }
+  .face{
+    position:absolute; inset:0; border-radius:18px; overflow:hidden;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background:linear-gradient(160deg, #0d1526, #070b16 55%, #0a0f1e);
+    border:1px solid rgba(43,255,200,.55);
+    box-shadow:0 0 0 1px rgba(41,199,255,.15), 0 0 26px rgba(43,255,200,.16), 0 24px 50px rgba(0,0,0,.6);
+  }
+  .face.back{ transform:rotateY(180deg); border-color:rgba(255,61,240,.5); box-shadow:0 0 0 1px rgba(255,61,240,.14), 0 0 26px rgba(255,61,240,.13), 0 24px 50px rgba(0,0,0,.6); }
+  .face::after{ /* holographic sheen, position driven by --sheen */
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:5;
+    background:linear-gradient(115deg, transparent calc(var(--sheen,50%) - 32%), rgba(140,255,235,.16) calc(var(--sheen,50%) - 12%), rgba(255,120,250,.13) var(--sheen,50%), rgba(120,200,255,.15) calc(var(--sheen,50%) + 14%), transparent calc(var(--sheen,50%) + 34%));
+    mix-blend-mode:screen; opacity:var(--sheenop,.55);
+  }
+  .art{ position:relative; height:56%; overflow:hidden; background:#000; }
+  .art img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .art::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 -34px 34px -18px rgba(5,7,15,.95), inset 0 0 0 1px rgba(255,255,255,.05); }
+  .ribbon{
+    position:absolute; top:10px; left:10px; z-index:3; background:rgba(5,7,15,.82); color:var(--amber);
+    border:1px solid rgba(255,195,92,.6); font-size:10px; font-weight:800; letter-spacing:1.5px;
+    padding:4px 8px; border-radius:6px; text-transform:uppercase;
+  }
+  .tier{
+    position:absolute; top:10px; right:10px; z-index:3; font-size:10px; font-weight:800; letter-spacing:1.5px;
+    padding:4px 8px; border-radius:6px; text-transform:uppercase; background:rgba(5,7,15,.82);
+  }
+  .tier.OMEGA{ color:var(--mag); border:1px solid rgba(255,61,240,.65); }
+  .tier.APEX{ color:var(--cyan); border:1px solid rgba(41,199,255,.65); }
+  .tier.PRIME{ color:var(--jade); border:1px solid rgba(43,255,200,.65); }
+  .frontbody{ padding:13px 16px 12px; }
+  .cname{ font-size:25px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; line-height:1.08; }
+  .ctype{ color:var(--cyan); font-size:11.5px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-top:5px; }
+  .quick{ display:flex; gap:8px; margin-top:13px; }
+  .qstat{ flex:1; background:rgba(41,199,255,.06); border:1px solid rgba(41,199,255,.18); border-radius:10px; padding:8px 6px; text-align:center; }
+  .qstat b{ display:block; font-size:13.5px; color:#fff; line-height:1.2; }
+  .qstat span{ display:block; font-size:9.5px; color:var(--dim); letter-spacing:1px; text-transform:uppercase; margin-top:3px; }
+  .hint{ text-align:center; color:#54687e; font-size:11.5px; letter-spacing:1.5px; margin-top:12px; text-transform:uppercase; }
+
+  .backscroll{ height:100%; overflow-y:auto; padding:16px 16px 20px; -webkit-user-select:text; user-select:text; }
+  .backscroll *{ -webkit-user-select:text; user-select:text; }
+  .bname{ font-size:20px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
+  .btype{ color:var(--mag); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin:4px 0 10px; }
+  .story{ font-size:13.5px; line-height:1.55; color:#cfe3f2; }
+  .stats{ width:100%; border-collapse:collapse; margin-top:13px; font-size:12.5px; }
+  .stats td{ padding:6px 4px; border-bottom:1px solid rgba(143,168,191,.14); vertical-align:top; }
+  .stats td:first-child{ color:var(--dim); letter-spacing:1px; text-transform:uppercase; font-size:10.5px; width:38%; padding-top:8px; }
+  .stats td:last-child{ color:#fff; }
+  .scalebox, .factbox{ margin-top:13px; border-radius:10px; padding:11px 12px; font-size:13px; line-height:1.5; }
+  .scalebox{ background:rgba(43,255,200,.07); border:1px solid rgba(43,255,200,.3); }
+  .scalebox b{ color:var(--jade); letter-spacing:1.5px; font-size:10.5px; display:block; margin-bottom:4px; }
+  .factbox{ background:rgba(255,61,240,.07); border:1px solid rgba(255,61,240,.32); }
+  .factbox b{ color:var(--mag); letter-spacing:1.5px; font-size:10.5px; display:block; margin-bottom:4px; }
+  .credit{ margin-top:13px; color:#54687e; font-size:10.5px; line-height:1.5; }
+
+  .dots{ display:flex; justify-content:center; gap:6px; margin-top:12px; flex-wrap:wrap; }
+  .dot{ width:8px; height:8px; border-radius:50%; background:rgba(143,168,191,.35); cursor:pointer; }
+  .dot.on{ background:var(--jade); box-shadow:0 0 8px rgba(43,255,200,.8); }
+
+  /* ---------- GRID ---------- */
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .mini{
+    border-radius:14px; overflow:hidden; cursor:pointer; background:linear-gradient(160deg,#0d1526,#070b16);
+    border:1px solid rgba(41,199,255,.3);
+  }
+  .mini:active{ transform:scale(.98); }
+  .mini .mart{ height:110px; background:#000; }
+  .mini .mart img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mini .mbody{ padding:9px 11px 11px; }
+  .mini .mname{ font-size:14.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; line-height:1.15; }
+  .mini .mtype{ color:var(--cyan); font-size:9.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:3px; }
+  .mini .mtier{ font-size:9.5px; letter-spacing:1px; margin-top:5px; text-transform:uppercase; }
+  .empty{ text-align:center; color:var(--dim); padding:34px 10px; font-size:14px; line-height:1.6; }
+  footer{ text-align:center; color:#3d4f63; font-size:10.5px; letter-spacing:1.5px; margin-top:20px; text-transform:uppercase; line-height:1.9; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <header>
+    <h1>Cosmic Cards</h1>
+    <div class="tagline">Trading cards of the universe · Real photography</div>
+    <div class="stamp">Proof deck · 12 cards · Build 1</div>
+  </header>
+
+  <div class="controls">
+    <div class="row">
+      <input class="search" id="search" type="search" placeholder="Search the deck..." autocomplete="off">
+      <button class="btn" id="shuffle">Shuffle</button>
+      <button class="btn viewbtn" id="viewtoggle">Grid</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="deckview">
+    <div class="deckhead">
+      <button class="navbtn" id="prev" aria-label="Previous card">&#8249;</button>
+      <div class="counter" id="counter"></div>
+      <button class="navbtn" id="next" aria-label="Next card">&#8250;</button>
+    </div>
+    <div class="scene">
+      <div class="card3d" id="card3d">
+        <div class="face front" id="facefront"></div>
+        <div class="face back" id="faceback"></div>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="hint">Drag the card to spin it · Tap to flip</div>
+  </div>
+
+  <div id="gridview" class="hidden">
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="gridempty">No cards match. Try another word, or clear the filter.</div>
+  </div>
+
+  <footer>
+    Real data, checked against NASA, ESA and published catalogs<br>
+    Jade Static Builds
+  </footer>
+</div>
+
+<script data-goatcounter="https://georgestriderbuilds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+"use strict";
+const CARDS = [
+{
+  id:"jupiter", name:"Jupiter", type:"PLANET", tier:"APEX", img:"img/jupiter.jpg", artist:false,
+  quick:[["139,820 km","Diameter"],["318 × Earth","Mass"],["9h 56m","One day"]],
+  story:"The king of the planets, a ball of hydrogen and helium so large that every other planet in the solar system could fit inside it. Jupiter formed first, about 4.6 billion years ago, and its gravity has been shepherding the solar system ever since, flinging comets around and shielding the inner planets. Its stripes are rivers of cloud moving in opposite directions, and the Great Red Spot is a storm wider than Earth that has been raging for centuries.",
+  stats:[["Diameter","139,820 km"],["Mass","1.898 × 10²⁷ kg · 318 Earths"],["Distance from Sun","5.2 AU · about 778 million km"],["Moons","95 officially recognized"],["Cloud top temp","About −110 °C"],["Known since","Antiquity · its moons found by Galileo, 1610"]],
+  scale:"If the Sun were a beach ball, Jupiter would be a grapefruit next to it, and Earth would be a peppercorn.",
+  fact:"The Great Red Spot has been shrinking for over a century. A storm that once could have swallowed three Earths is now barely wider than one.",
+  credit:"Photo: NASA / JPL / USGS, from the Cassini flyby. Public domain."
+},
+{
+  id:"saturn", name:"Saturn", type:"PLANET", tier:"PRIME", img:"img/saturn.jpg", artist:false,
+  quick:[["280,000 km","Rings span"],["95 × Earth","Mass"],["10h 33m","One day"]],
+  story:"A pale gold gas giant wearing the most dramatic jewelry in the solar system. The rings are almost pure water ice, countless shards from gravel to house size, probably the wreckage of a moon that wandered too close and was torn apart. They look eternal, but the Cassini mission found they are young, maybe only 100 million years old, and slowly raining down onto the planet. Dinosaurs lived under a ringless Saturn.",
+  stats:[["Diameter","116,460 km"],["Mass","5.68 × 10²⁶ kg · 95 Earths"],["Distance from Sun","9.5 AU · about 1.43 billion km"],["Rings","Up to 280,000 km wide, in places only about 10 m thick"],["Moons","274 confirmed, the most of any planet"],["Known since","Antiquity · rings first seen by Galileo, 1610"]],
+  scale:"Saturn is so light for its size that it would float. Drop it in a big enough ocean and the ringed planet bobs like a beach ball.",
+  fact:"Saturn is losing its rings. Ice is raining into the planet at a rate that could drain the rings away in about 100 million years, a blink in cosmic time.",
+  credit:"Photo: NASA / JPL / Space Science Institute, Cassini equinox mosaic. Public domain."
+},
+{
+  id:"neptune", name:"Neptune", type:"PLANET", tier:"PRIME", img:"img/neptune.jpg", artist:false,
+  quick:[["2,100 km/h","Top winds"],["165 years","One year"],["−200 °C","Average temp"]],
+  story:"The deep blue edge of the Sun's family, found by mathematics before any telescope saw it. Astronomers noticed Uranus being tugged off course, calculated where the culprit had to be, and pointed a telescope at empty sky in 1846. Neptune was there, within a degree of the prediction. It is a world of supersonic storms and methane ice haze, lit by sunlight 900 times fainter than ours, and it has completed exactly one orbit since its discovery.",
+  stats:[["Diameter","49,244 km"],["Mass","1.024 × 10²⁶ kg · 17 Earths"],["Distance from Sun","30 AU · about 4.5 billion km"],["Winds","Up to 2,100 km/h, fastest in the solar system"],["Year","164.8 Earth years · first full orbit finished in 2011"],["Discovered","1846, predicted by Le Verrier and Adams, seen by Galle"]],
+  scale:"If the Sun were a beach ball on a goal line, Neptune would be a blue marble about 800 meters down the field, in the dark and the cold.",
+  fact:"Neptune radiates more than twice as much heat as it receives from the distant Sun. Something inside it is still cooking, 4.5 billion years after it formed.",
+  credit:"Photo: NASA, Voyager 2 flyby, 1989. Public domain."
+},
+{
+  id:"wasp12b", name:"WASP-12b", type:"EXOPLANET", tier:"APEX", img:"img/wasp12b.jpg", artist:true,
+  quick:[["1.09 days","One year"],["≈ 2,210 °C","Surface heat"],["≈ 870 ly","Distance"]],
+  story:"A gas giant on a death sentence. WASP-12b circles its star so closely that a year lasts just over one Earth day, and the star's gravity is stretching the planet into the shape of an egg while pulling its atmosphere away in a stream. Hubble found it is one of the darkest planets known, absorbing 94 percent of the light that hits it, pitch black like fresh asphalt. Astronomers have measured its orbit decaying. In roughly 3 million years, the star will finish eating it.",
+  stats:[["Radius","About 1.74 × Jupiter"],["Mass","About 1.47 × Jupiter"],["Distance","About 870 light years, in Auriga"],["Orbit","1.09 days, closer to its star than Mercury is to the Sun by a factor of 40"],["Temperature","About 2,210 °C on the day side"],["Discovered","2008, by the SuperWASP survey, using the transit method"]],
+  scale:"If its star were a beach ball, WASP-12b would be a grape orbiting about a meter away, close enough to be pulled out of round.",
+  fact:"WASP-12b has more carbon than oxygen in its atmosphere, the first carbon-rich planet ever found. On paper, its deep interior could hold graphite and even diamond.",
+  credit:"Image: artist impression by NASA, ESA, and G. Bacon (STScI), CC BY 4.0. No photograph of this planet exists. Its light has only ever been measured, never pictured."
+},
+{
+  id:"uyscuti", name:"UY Scuti", type:"STAR", tier:"APEX", img:"img/uy-scuti.jpg", artist:false,
+  quick:[["≈ 909 × Sun","Radius"],["≈ 5,900 ly","Distance"],["3,365 K","Surface temp"]],
+  story:"A red hypergiant burning through the last chapter of a massive star's life. UY Scuti was long called the largest star known, and it is still near the top of the list, but its crown comes with an asterisk: it sits in a dense, dusty star field, its distance is hard to pin down, and better measurements shrank it from 1,708 times the Sun's radius to about 909. It also pulses, swelling and easing like a slow heartbeat, so the edge of this star is more of an opinion than a line.",
+  stats:[["Radius","About 909 × the Sun (revised from 1,708)"],["Mass","About 7 to 10 × the Sun"],["Distance","About 5,900 light years, in Scutum"],["Surface temp","About 3,365 K, cool and red for a star"],["Brightness","Roughly 340,000 × the Sun at peak estimates"],["Catalogued","1860, by German astronomers at Bonn Observatory"]],
+  scale:"Set UY Scuti where the Sun sits and its face would swallow Mercury, Venus, Earth and Mars whole, and reach out toward Jupiter.",
+  fact:"The bright orange blaze in this real survey photo is one star. The blue core is the camera sensor saturating, bleeding light because UY Scuti is too bright for the exposure.",
+  credit:"Photo: Pan-STARRS DR1 survey image, CC BY 3.0. The star is the bright object at center."
+},
+{
+  id:"stephenson", name:"Stephenson 2-18", type:"STAR", tier:"OMEGA", img:"img/stephenson.jpg", artist:false,
+  quick:[["≈ 2,150 × Sun","Radius"],["≈ 19,000 ly","Distance"],["≈ 3,200 K","Surface temp"]],
+  story:"The current heavyweight champion of stars, hiding in plain sight. Stephenson 2-18 sits in a crowded cluster of red supergiants near the base of the Scutum constellation, and in visible light it is dimmed by dust. In infrared, the view in this photo, it blazes past everything around it. Published radius estimates run from about 1,840 to 2,150 times the Sun, which keeps its title debated, but by any measure it is one of the largest and most luminous cool stars ever catalogued.",
+  stats:[["Radius","About 2,150 × the Sun (estimates range 1,840 to 2,150)"],["Brightness","About 437,000 × the Sun"],["Distance","About 19,000 light years, in Scutum"],["Surface temp","About 3,200 K"],["Volume","About 10 billion Suns would fit inside"],["Catalogued","Cluster found by C. B. Stephenson, 1990 · star flagged as extreme by Deguchi, 2010"]],
+  scale:"If Stephenson 2-18 replaced the Sun, its surface would reach out to about Saturn's orbit. Every inner planet, Earth included, would be inside the star.",
+  fact:"No telescope can resolve its face. In this genuine 2MASS infrared photo, the largest known star is a single bright point of light, outshining its whole cluster.",
+  credit:"Photo: 2MASS infrared survey, public domain. The star is the bright object at center, with its parent cluster Stephenson 2 nearby."
+},
+{
+  id:"betelgeuse", name:"Betelgeuse", type:"STAR", tier:"PRIME", img:"img/betelgeuse.jpg", artist:false,
+  quick:[["≈ 750 × Sun","Radius"],["≈ 600 ly","Distance"],["≈ 3,600 K","Surface temp"]],
+  story:"The red shoulder of Orion, and a star living dangerously. Betelgeuse is a red supergiant near the end of its life, so unstable that its size and brightness wander. In late 2019 it faded dramatically, sparking supernova watch worldwide, before astronomers traced the dimming to a belch of gas that cooled into a dust cloud in front of it. The photo on this card is a piece of history: in 1995 Hubble made it the first star other than the Sun to have its face directly imaged, hot spot and all.",
+  stats:[["Radius","About 750 × the Sun, and it changes as the star pulses"],["Mass","About 18 × the Sun"],["Distance","About 600 light years (estimates run 550 to 650)"],["Surface temp","About 3,600 K"],["Age","Only about 10 million years, already dying"],["Fate","A supernova, expected sometime in the next 100,000 years"]],
+  scale:"Put Betelgeuse in the Sun's place and it swallows Mercury, Venus, Earth and Mars. We would be inside the star, well past its glowing edge.",
+  fact:"When Betelgeuse finally explodes, it will shine about as bright as a half Moon in our sky for weeks, visible in daylight, and it will not harm Earth at all.",
+  credit:"Photo: Hubble Space Telescope ultraviolet image, Andrea Dupree (CfA), Ronald Gilliland (STScI), NASA and ESA. Public domain. The first direct image ever taken of another star's surface."
+},
+{
+  id:"ton618", name:"TON 618", type:"BLACK HOLE", tier:"OMEGA", img:"img/ton618.jpg", artist:false,
+  quick:[["≈ 66 billion × Sun","Mass"],["10.8 billion ly","Light travel"],["1957","Catalogued"]],
+  story:"The blue-white dot at the center of this photo is the most extreme object in this deck. TON 618 began as entry 618 on a 1957 list of faint blue stars photographed in Tonantzintla, Mexico. Decades later, astronomers realized the dot is a quasar, a galaxy core outshining everything around it, powered by a black hole of about 66 billion solar masses. That figure comes from the speed of gas screaming around it, read from the width of lines in its light. Some later estimates run lower, near 40 billion, which still leaves it at the top of the known universe.",
+  stats:[["Mass","About 66 billion × the Sun (estimates vary, some near 40 billion)"],["Event horizon","About 1,300 AU from center to edge, roughly 40 × Neptune's orbit"],["Distance","Light has traveled 10.8 billion years to reach us"],["Brightness","About 140 trillion × the Sun, among the most luminous objects known"],["Catalogued","1957, Tonantzintla Observatory, Mexico · recognized as a quasar later"]],
+  scale:"If the Sun were a single grain of sand, TON 618 would be a pile of sand weighing as much as a loaded freight train, and its edge would span a small town.",
+  fact:"Its light left when the universe was barely 3 billion years old. Because space expanded during the trip, TON 618 is now about 18 billion light years away, even though its light only traveled 10.8 billion years.",
+  credit:"Photo: Sloan Digital Sky Survey DR9, CC BY 4.0. This is the only kind of real image that exists of TON 618: one brilliant dot."
+},
+{
+  id:"sgra", name:"Sagittarius A*", type:"BLACK HOLE", tier:"APEX", img:"img/sgra.jpg", artist:false,
+  quick:[["4.3 million × Sun","Mass"],["≈ 26,700 ly","Distance"],["2022","First image"]],
+  story:"Our own galaxy's dark heart, photographed. Sagittarius A* is the supermassive black hole at the center of the Milky Way, and for decades it was known only by the stars whipping around an invisible point, work that won the 2020 Nobel Prize in Physics. In May 2022 the Event Horizon Telescope, a planet-wide array of radio dishes acting as one Earth-sized eye, released this image: the glowing ring of superheated gas circling the shadow of the black hole itself. The orange is radio light, colored for the release.",
+  stats:[["Mass","4.3 million × the Sun"],["Event horizon","About 12.7 million km from center to edge"],["Distance","About 26,700 light years, in Sagittarius"],["Ring size","The glowing ring would fit inside Mercury's orbit"],["First image","May 12, 2022, Event Horizon Telescope Collaboration"]],
+  scale:"If the Sun were a beach ball, Sagittarius A* would outweigh 4.3 million beach balls, yet its event horizon would fit inside the orbit of Mercury with room to spare.",
+  fact:"A star called S2 orbits this black hole in just 16 years, hitting 8 percent of the speed of light at its closest pass. Einstein's relativity has been measured in its wobbling orbit.",
+  credit:"Photo: Event Horizon Telescope Collaboration, CC BY 4.0. A real image, built from radio telescope data gathered in April 2017."
+},
+{
+  id:"pillars", name:"Pillars of Creation", type:"NEBULA", tier:"PRIME", img:"img/pillars.jpg", artist:false,
+  quick:[["≈ 5 ly","Tallest pillar"],["≈ 6,500 ly","Distance"],["1995","First imaged"]],
+  story:"The most famous photograph Hubble ever took, shot twice. These are cold towers of hydrogen gas and dust inside the Eagle Nebula, slowly evaporating under ultraviolet fire from young stars nearby, while new stars condense inside the fingertips of the columns. Hubble's 1995 original became an icon. This sharper 2014 version, taken with a newer camera, shows the same pillars in finer detail and revealed a narrow jet from a newborn star that the first photo missed.",
+  stats:[["Height","The tallest pillar runs about 4 to 5 light years"],["Distance","About 6,500 light years, in Serpens"],["Home","The Eagle Nebula, Messier 16"],["Composition","Mostly cold molecular hydrogen and dust"],["First imaged","1995, Hubble · this version 2014, Hubble WFC3"]],
+  scale:"If the Sun were a beach ball, the tallest pillar would stretch about 1,000 kilometers tall, a tower of nursery gas reaching from a beach into deep countryside.",
+  fact:"Spitzer data hinted the pillars may already have been hit by a supernova shock wave about 6,000 years ago. If so, they are already gone, and the light showing their destruction is still on its way to us.",
+  credit:"Photo: NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Public domain."
+},
+{
+  id:"tarantula", name:"Tarantula Nebula", type:"NEBULA", tier:"APEX", img:"img/tarantula.jpg", artist:false,
+  quick:[["≈ 1,000 ly","Across"],["161,000 ly","Distance"],["R136a1","Monster star inside"]],
+  story:"The most violent star factory in our neighborhood of galaxies. The Tarantula sprawls across the Large Magellanic Cloud, a satellite galaxy of the Milky Way, and at its heart sits the cluster R136, home to R136a1, one of the most massive and luminous stars known. This portrait is from the James Webb Space Telescope, whose infrared eyes cut through the dust to reveal thousands of newborn stars never seen before, wrapped in the cavities that earlier generations of stars blew open.",
+  stats:[["Width","About 1,000 light years including its faint outskirts"],["Distance","About 161,000 light years, in the Large Magellanic Cloud"],["Brightest resident","R136a1, roughly 200 × the Sun's mass and millions of times brighter"],["Neighborhood event","Supernova 1987A, the closest of the telescope age, went off on its outskirts"],["First catalogued","1751, by Nicolas-Louis de Lacaille, from the Cape of Good Hope"]],
+  scale:"Move the Tarantula to the distance of the Orion Nebula and it would cover a huge patch of our sky and be bright enough to cast shadows on Earth at night.",
+  fact:"It is the largest and most active star-forming region in the entire Local Group of galaxies. Nothing within millions of light years out-produces it.",
+  credit:"Photo: NASA, ESA, CSA, STScI, Webb ERO Production Team, JWST NIRCam. Public domain."
+},
+{
+  id:"andromeda", name:"Andromeda Galaxy", type:"GALAXY", tier:"PRIME", img:"img/andromeda.jpg", artist:false,
+  quick:[["2.5 million ly","Distance"],["≈ 1 trillion","Stars"],["≈ 220,000 ly","Across"]],
+  story:"Our big sister galaxy, and the farthest thing you can see with your bare eyes. Andromeda is a spiral larger than the Milky Way, holding roughly a trillion stars, and the light reaching you tonight left it 2.5 million years ago, before humans existed. Persian astronomer al-Sufi recorded it as a small cloud in 964 AD. It is also coming straight at us at about 110 kilometers per second. In roughly 4.5 billion years the two galaxies will pass through each other and begin merging into one giant elliptical, already nicknamed Milkomeda.",
+  stats:[["Diameter","About 220,000 light years including faint outer disk"],["Stars","Roughly 1 trillion, about double the Milky Way"],["Mass","About 1.5 trillion × the Sun, dark matter included"],["Distance","About 2.5 million light years"],["Approach speed","About 110 km per second, collision and merger in about 4.5 billion years"],["First recorded","964 AD, by Abd al-Rahman al-Sufi"]],
+  scale:"If the Milky Way were a beach ball, Andromeda would be a slightly bigger beach ball drifting toward it from about 25 meters away, closing in for a slow-motion collision.",
+  fact:"In a dark sky, Andromeda spans about six full Moons side by side. Most people only ever notice its bright core. The rest is there, just too faint for city eyes.",
+  credit:"Photo: Adam Evans, CC BY 2.0, long-exposure astrophotography with hydrogen-alpha data, via Wikimedia Commons."
+}
+];
+
+const TYPES = ["ALL","PLANET","STAR","BLACK HOLE","GALAXY","NEBULA","EXOPLANET"];
+let typeFilter = "ALL", query = "", view = "deck";
+let list = CARDS.slice();
+let idx = 0, rotY = 0, anim = null;
+
+const $ = id => document.getElementById(id);
+const card3d = $("card3d"), faceF = $("facefront"), faceB = $("faceback");
+
+function frontHTML(c){
+  return `<div class="art"><img src="${c.img}" alt="${c.name} photograph" draggable="false">
+    ${c.artist ? '<div class="ribbon">Artist impression</div>' : ''}
+    <div class="tier ${c.tier}">${c.tier} class</div></div>
+    <div class="frontbody"><div class="cname">${c.name}</div>
+    <div class="ctype">${c.type}</div>
+    <div class="quick">${c.quick.map(q=>`<div class="qstat"><b>${q[0]}</b><span>${q[1]}</span></div>`).join("")}</div></div>`;
+}
+function backHTML(c){
+  return `<div class="backscroll"><div class="bname">${c.name}</div>
+    <div class="btype">${c.type} · ${c.tier} class</div>
+    <p class="story">${c.story}</p>
+    <table class="stats">${c.stats.map(s=>`<tr><td>${s[0]}</td><td>${s[1]}</td></tr>`).join("")}</table>
+    <div class="scalebox"><b>Human scale</b>${c.scale}</div>
+    <div class="factbox"><b>Mind-bender</b>${c.fact}</div>
+    <div class="credit">${c.credit}</div></div>`;
+}
+function render(){
+  const c = list[idx];
+  if(!c){ faceF.innerHTML = ""; faceB.innerHTML = ""; $("counter").textContent = "0 / 0"; $("dots").innerHTML=""; return; }
+  faceF.innerHTML = frontHTML(c);
+  faceB.innerHTML = backHTML(c);
+  $("counter").textContent = (idx+1) + " / " + list.length + " · " + c.name.toUpperCase();
+  $("dots").innerHTML = list.map((_,i)=>`<div class="dot ${i===idx?'on':''}" data-i="${i}"></div>`).join("");
+  document.querySelectorAll(".dot").forEach(d => d.addEventListener("click", ()=>{ idx = +d.dataset.i; snapTo(0); render(); }));
+}
+function applyRot(){
+  card3d.style.transform = `rotateY(${rotY}deg)`;
+  const norm = ((rotY % 360) + 360) % 360;
+  const sheen = 50 - Math.sin(norm * Math.PI/180) * 46;
+  card3d.style.setProperty("--sheen", sheen + "%");
+  const edge = Math.abs(Math.sin(norm * Math.PI/180));
+  card3d.style.setProperty("--sheenop", (0.35 + edge*0.5).toFixed(2));
+}
+function animateTo(target, dur){
+  if(anim) cancelAnimationFrame(anim);
+  const from = rotY, start = performance.now(); dur = dur || 380;
+  const step = t => {
+    const p = Math.min(1, (t - start)/dur), e = 1 - Math.pow(1-p, 3);
+    rotY = from + (target - from) * e; applyRot();
+    if(p < 1) anim = requestAnimationFrame(step);
+  };
+  anim = requestAnimationFrame(step);
+}
+function snapTo(base){ animateTo(Math.round((rotY - base)/360)*360 + base); }
+function flip(){ animateTo(Math.round(rotY/180)*180 + 180, 450); }
+
+let drag = null;
+card3d.addEventListener("pointerdown", e => {
+  drag = { x: e.clientX, startRot: rotY, moved: 0, t: performance.now() };
+  card3d.classList.add("grabbing");
+  card3d.setPointerCapture(e.pointerId);
+  if(anim) cancelAnimationFrame(anim);
+});
+card3d.addEventListener("pointermove", e => {
+  if(!drag) return;
+  const dx = e.clientX - drag.x;
+  drag.moved = Math.max(drag.moved, Math.abs(dx));
+  rotY = drag.startRot + dx * 0.55;
+  applyRot();
+});
+card3d.addEventListener("pointerup", e => {
+  if(!drag) return;
+  card3d.classList.remove("grabbing");
+  const wasDrag = drag.moved > 8;
+  drag = null;
+  if(wasDrag){ animateTo(Math.round(rotY/180)*180); }
+  else flip();
+});
+card3d.addEventListener("pointercancel", ()=>{ drag = null; card3d.classList.remove("grabbing"); snapTo(0); });
+
+function goto(i){
+  if(!list.length) return;
+  idx = ((i % list.length) + list.length) % list.length;
+  rotY = 0; applyRot(); render();
+}
+$("prev").addEventListener("click", ()=> goto(idx-1));
+$("next").addEventListener("click", ()=> goto(idx+1));
+document.addEventListener("keydown", e => {
+  if(view !== "deck") return;
+  if(e.key === "ArrowLeft") goto(idx-1);
+  if(e.key === "ArrowRight") goto(idx+1);
+  if(e.key === " "){ e.preventDefault(); flip(); }
+});
+
+function refilter(){
+  const q = query.trim().toLowerCase();
+  list = CARDS.filter(c => (typeFilter === "ALL" || c.type === typeFilter) && (!q || c.name.toLowerCase().includes(q)));
+  idx = 0; rotY = 0; applyRot(); render(); renderGrid();
+}
+$("search").addEventListener("input", e => { query = e.target.value; refilter(); });
+$("shuffle").addEventListener("click", () => {
+  if(!CARDS.length) return;
+  typeFilter = "ALL"; query = ""; $("search").value = "";
+  document.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("on", ch.dataset.t === "ALL"));
+  list = CARDS.slice(); idx = Math.floor(Math.random()*list.length);
+  rotY = 0; applyRot(); render(); renderGrid();
+  if(view !== "deck") setView("deck");
+});
+
+const chipsEl = $("chips");
+chipsEl.innerHTML = TYPES.map(t => `<button class="chip ${t==='ALL'?'on':''}" data-t="${t}">${t}</button>`).join("");
+chipsEl.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
+  typeFilter = ch.dataset.t;
+  chipsEl.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === ch));
+  refilter();
+}));
+
+function renderGrid(){
+  const g = $("grid");
+  g.innerHTML = list.map(c => {
+    const gi = CARDS.indexOf(c);
+    return `<div class="mini" data-id="${c.id}"><div class="mart"><img src="${c.img}" alt="${c.name}" loading="lazy"></div>
+      <div class="mbody"><div class="mname">${c.name}</div><div class="mtype">${c.type}</div>
+      <div class="mtier" style="color:var(--${c.tier==='OMEGA'?'mag':c.tier==='APEX'?'cyan':'jade'})">${c.tier} class</div></div></div>`;
+  }).join("");
+  $("gridempty").classList.toggle("hidden", list.length > 0);
+  g.querySelectorAll(".mini").forEach(m => m.addEventListener("click", () => {
+    idx = list.findIndex(c => c.id === m.dataset.id);
+    rotY = 0; applyRot(); render(); setView("deck");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+}
+function setView(v){
+  view = v;
+  $("deckview").classList.toggle("hidden", v !== "deck");
+  $("gridview").classList.toggle("hidden", v !== "grid");
+  $("viewtoggle").textContent = v === "deck" ? "Grid" : "Deck";
+  if(v === "grid") renderGrid();
+}
+$("viewtoggle").addEventListener("click", () => setView(view === "deck" ? "grid" : "deck"));
+
+applyRot(); render(); renderGrid();
+</script>
+</body>
+</html>
