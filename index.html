@@ -371,6 +371,12 @@
     .gstars{ animation:none; }
     .reticle{ animation:none; }
   }
+  /* ---------- GALLERY 3D (WebGL) ---------- */
+  #g3d{ position:absolute; inset:0; z-index:3; }
+  #g3d canvas{ display:block; }
+  .gstage.webgl .gring, .gstage.webgl .gpool, .gstage.webgl .gfloorring,
+  .gstage.webgl .gfloorfx, .gstage.webgl .gstarwrap, .gstage.webgl .gdeco{ display:none !important; }
+  .gstage.webgl .reticle{ width:196px; height:262px; top:45%; }
   .empty{ text-align:center; color:var(--dim); padding:34px 10px; font-size:14px; line-height:1.6; }
   footer{ text-align:center; color:#3d4f63; font-size:10.5px; letter-spacing:1.5px; margin-top:20px; text-transform:uppercase; line-height:1.9; }
   .hidden{ display:none !important; }
@@ -382,7 +388,7 @@
   <header>
     <h1>Cosmic Cards</h1>
     <div class="tagline">Trading cards of the universe · Real photography</div>
-    <div class="stamp">12 cards · Build 4 · Concept-match Gallery</div>
+    <div class="stamp">12 cards · Build 5 · Real 3D Gallery</div>
   </header>
 
   <div class="controls">
@@ -413,6 +419,7 @@
     <div class="gstage" id="gstage">
       <div class="gstarwrap" id="gstarwrap"><div class="gstars far"></div><div class="gstars"></div><div class="gstars near"></div></div>
       <div class="gdeco" aria-hidden="true"></div>
+      <div id="g3d" aria-hidden="true"></div>
       <div class="gpool" aria-hidden="true"></div>
       <div class="gfloorring r1" aria-hidden="true"></div><div class="gfloorring r2" aria-hidden="true"></div><div class="gfloorring r3" aria-hidden="true"></div>
       <div class="gring" id="gring"></div>
@@ -739,13 +746,27 @@ function setView(v){
   $("galleryview").classList.toggle("hidden", v !== "gallery");
   document.querySelectorAll("#viewseg button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   if(v === "grid") renderGrid();
-  if(v === "gallery"){ renderGallery(); snapRing(false); }
+  if(v === "gallery"){ tryInit3D(); renderGallery(); snapRing(false); }
+  if(window.G3D) window.G3D.setActive(v === "gallery" && use3D);
 }
 document.querySelectorAll("#viewseg button").forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
 
 /* ---------- GALLERY ---------- */
 const gring = $("gring"), gstage = $("gstage");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let use3D = false;
+function tryInit3D(){
+  if(use3D || !window.G3D) return;
+  let okInit = false;
+  try{ okInit = window.G3D.init(gstage, () => ringRot); }catch(e){ okInit = false; }
+  if(okInit){
+    use3D = true;
+    gstage.classList.add("webgl");
+    renderGallery();
+    if(view === "gallery") window.G3D.setActive(true);
+  }
+}
+window.addEventListener("three-ready", tryInit3D);
 let ringRot = 0, ringAnim = null, ringVel = 0, lastCenter = -2;
 
 function ringStep(){ return list.length > 1 ? 360 / list.length : 0; }
@@ -797,6 +818,7 @@ function layoutRing(){
 function renderGallery(){
   if(ringAnim) cancelAnimationFrame(ringAnim);
   ringRot = 0; ringVel = 0; lastCenter = -2;
+  if(use3D && window.G3D){ window.G3D.setCards(list); layoutRing(); return; }
   gring.innerHTML = list.map(c => {
     const card = `<div class="excard">
       <div class="art"><img src="${c.img}" alt="${c.name} photograph" draggable="false">
@@ -866,11 +888,17 @@ gstage.addEventListener("pointerup", e => {
     ringAnim = requestAnimationFrame(glide);
     return;
   }
-  const hit = document.elementFromPoint(e.clientX, e.clientY);
-  const ex = hit && hit.closest(".exhibit");
-  if(!ex) return;
-  const i = list.findIndex(c => c.id === ex.dataset.id);
-  if(i < 0) return;
+  let i = -1;
+  if(use3D && window.G3D){
+    i = window.G3D.pick(e.clientX, e.clientY);
+    if(i < 0) return;
+  } else {
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    const ex = hit && hit.closest(".exhibit");
+    if(!ex) return;
+    i = list.findIndex(c => c.id === ex.dataset.id);
+    if(i < 0) return;
+  }
   if(i === centerIndex()) openFromGallery(i);
   else ringAnimateTo(-i * ringStep());
 });
@@ -879,5 +907,391 @@ window.addEventListener("resize", () => { if(view === "gallery") layoutRing(); }
 
 applyRot(); render(); renderGrid(); renderGallery();
 </script>
+<script type="module">
+import * as THREE from './three.module.js';
+window.__THREE = THREE;
+
+/* ---------- GALLERY 3D: a real rendered room (Build 5) ----------
+   Cards are 3D slabs with canvas-generated faces in a dark circular room:
+   glossy floor with mirrored card reflections, theme glow pool, overhead
+   ring lights, starfield dome. Bloom is faked with additive glow sprites
+   and bright emissive-style materials (no postprocessing chain, for phone
+   performance). If anything here fails, window.G3D stays unset and the
+   Build 4 CSS gallery remains the live path. */
+const THEMES_REF = (typeof THEMES !== 'undefined') ? THEMES : {};
+
+window.G3D = (() => {
+  const CW = 2.5, CH = 3.5, LIFT = 0.10;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let inited = false, active = false;
+  let stage = null, getRot = null;
+  let renderer, scene, camera, raycaster;
+  let ringGroup, ceilGroup, stars, poolMat, ceilThemeMat;
+  let floorMats = [], floorScales = [];
+  const built = {};
+  let pickMeshes = [], curCards = [], radius = 5.4, stepDeg = 30, lastCenter = -1;
+  let glowTex = null, slabGeo, rimGeo, reflGeo, pedGeo, pedRingGeo;
+
+  function radialGlowTex(){
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const x = c.getContext('2d');
+    const g = x.createRadialGradient(128,128,0,128,128,128);
+    g.addColorStop(0, 'rgba(255,255,255,0.85)');
+    g.addColorStop(0.35, 'rgba(255,255,255,0.32)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    x.fillStyle = g; x.fillRect(0,0,256,256);
+    return new THREE.CanvasTexture(c);
+  }
+  function floorTexMake(){
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const x = c.getContext('2d');
+    const g = x.createRadialGradient(256,256,0,256,256,256);
+    g.addColorStop(0, '#0a1322'); g.addColorStop(0.55, '#060a14'); g.addColorStop(1, '#02030a');
+    x.fillStyle = g; x.fillRect(0,0,512,512);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  function domeTexMake(){
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0,0,0,512);
+    g.addColorStop(0, '#0a1128'); g.addColorStop(0.5, '#05070f'); g.addColorStop(1, '#02030a');
+    x.fillStyle = g; x.fillRect(0,0,1024,512);
+    const blob = (bx, by, r, col) => {
+      const rg = x.createRadialGradient(bx,by,0,bx,by,r);
+      rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = rg; x.fillRect(bx-r, by-r, r*2, r*2);
+    };
+    blob(512, 60, 340, 'rgba(124,77,255,0.20)');
+    blob(120, 210, 260, 'rgba(255,61,240,0.10)');
+    blob(910, 230, 280, 'rgba(41,199,255,0.12)');
+    blob(700, 120, 200, 'rgba(43,255,200,0.07)');
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+
+  function drawFace(rec){
+    const { canvas, card, theme } = rec;
+    const x = canvas.getContext('2d');
+    const W = 512, H = 717;
+    const bg = x.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0, '#0d1526'); bg.addColorStop(0.55, '#070b16'); bg.addColorStop(1, '#0a0f1e');
+    x.fillStyle = bg; x.fillRect(0,0,W,H);
+    /* photo, cover-cropped into the art window */
+    const px = 30, py = 30, pw = W - 60, ph = 398;
+    x.save(); x.beginPath(); x.rect(px, py, pw, ph); x.clip();
+    if(rec.img && rec.img.naturalWidth){
+      const ir = rec.img.naturalWidth / rec.img.naturalHeight, r = pw / ph;
+      let dw, dh;
+      if(ir > r){ dh = ph; dw = ph * ir; } else { dw = pw; dh = pw / ir; }
+      x.drawImage(rec.img, px + (pw - dw)/2, py + (ph - dh)/2, dw, dh);
+    } else {
+      x.fillStyle = '#0a1220'; x.fillRect(px, py, pw, ph);
+    }
+    const fade = x.createLinearGradient(0, py + ph - 70, 0, py + ph);
+    fade.addColorStop(0, 'rgba(5,7,15,0)'); fade.addColorStop(1, 'rgba(5,7,15,0.9)');
+    x.fillStyle = fade; x.fillRect(px, py, pw, ph);
+    x.restore();
+    if(card.artist){
+      x.fillStyle = 'rgba(5,7,15,0.85)'; x.fillRect(px + 10, py + 10, 168, 30);
+      x.strokeStyle = 'rgba(255,195,92,0.7)'; x.lineWidth = 1.5; x.strokeRect(px + 10, py + 10, 168, 30);
+      x.fillStyle = '#ffc35c'; x.font = '800 15px "Segoe UI", system-ui, sans-serif';
+      x.fillText('ARTIST IMPRESSION', px + 19, py + 30);
+    }
+    /* frame */
+    x.strokeStyle = theme.a; x.lineWidth = 10; x.strokeRect(9, 9, W - 18, H - 18);
+    x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2; x.strokeRect(25, 25, W - 50, H - 50);
+    /* tier badge */
+    const tierTxt = card.tier + ' CLASS';
+    x.font = '800 19px "Segoe UI", system-ui, sans-serif';
+    const tw = x.measureText(tierTxt).width + 30;
+    x.fillStyle = 'rgba(5,7,15,0.88)'; x.fillRect(W - 30 - tw, py + 10, tw, 32);
+    x.strokeStyle = theme.a; x.lineWidth = 1.5; x.strokeRect(W - 30 - tw, py + 10, tw, 32);
+    x.fillStyle = theme.a; x.fillText(tierTxt, W - 30 - tw + 15, py + 32);
+    /* name */
+    const name = card.name.toUpperCase();
+    let fs = 54;
+    x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif';
+    while(x.measureText(name).width > W - 68 && fs > 24){ fs -= 3; x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif'; }
+    x.fillStyle = '#eef7ff'; x.fillText(name, 34, 506);
+    /* type */
+    try{ x.letterSpacing = '7px'; }catch(e){}
+    x.font = '700 24px "Segoe UI", system-ui, sans-serif';
+    x.fillStyle = theme.a; x.fillText(card.type, 34, 548);
+    try{ x.letterSpacing = '0px'; }catch(e){}
+    /* tier pips */
+    const filled = card.tier === 'OMEGA' ? 5 : card.tier === 'APEX' ? 4 : 3;
+    for(let i = 0; i < 5; i++){
+      x.fillStyle = i < filled ? theme.a : 'rgba(143,168,191,0.25)';
+      x.fillRect(34 + i * 38, 566, 28, 9);
+    }
+    x.font = '800 13px "Segoe UI", system-ui, sans-serif';
+    x.fillStyle = '#8fa8bf'; x.fillText('TIER SIGNAL', 34 + 5 * 38 + 6, 576);
+    /* quick stats */
+    const colW = (W - 68) / 3;
+    card.quick.forEach((q, i) => {
+      const cx = 34 + i * colW;
+      let vf = 23;
+      x.font = '800 ' + vf + 'px "Segoe UI", system-ui, sans-serif';
+      while(x.measureText(q[0]).width > colW - 10 && vf > 13){ vf -= 1; x.font = '800 ' + vf + 'px "Segoe UI", system-ui, sans-serif'; }
+      x.fillStyle = '#ffffff'; x.fillText(q[0], cx, 636);
+      x.font = '700 14px "Segoe UI", system-ui, sans-serif';
+      x.fillStyle = '#8fa8bf';
+      const lab = q[1].toUpperCase();
+      let lf = 14;
+      while(x.measureText(lab).width > colW - 8 && lf > 9){ lf -= 1; x.font = '700 ' + lf + 'px "Segoe UI", system-ui, sans-serif'; }
+      x.fillText(lab, cx, 662);
+    });
+    rec.tex.needsUpdate = true;
+  }
+
+  function buildCard(card){
+    if(built[card.id]) return built[card.id];
+    const theme = THEMES_REF[card.id] || { a:'#2bffc8', b:'#ff3df0' };
+    const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 717;
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    const rec = { card, theme, canvas, tex, img: null };
+    const img = new Image();
+    img.onload = () => { rec.img = img; drawFace(rec); };
+    img.src = card.img;
+    if(img.complete && img.naturalWidth) rec.img = img;
+    drawFace(rec);
+
+    const group = new THREE.Group();
+    const aCol = new THREE.Color(theme.a);
+    const sideMat = new THREE.MeshBasicMaterial({ color: aCol.clone().multiplyScalar(0.5) });
+    const backMat = new THREE.MeshBasicMaterial({ color: 0x0a0f1e });
+    const frontMat = new THREE.MeshBasicMaterial({ map: tex });
+    const slab = new THREE.Mesh(slabGeo, [sideMat, sideMat, sideMat, sideMat, frontMat, backMat]);
+    slab.position.y = CH/2 + LIFT;
+    slab.userData.cardId = card.id;
+    group.add(slab);
+    const rim = new THREE.Mesh(rimGeo, new THREE.MeshBasicMaterial({ color: theme.a }));
+    rim.position.set(0, CH/2 + LIFT, -0.058);
+    group.add(rim);
+    const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, color: theme.a, transparent: true, opacity: 0.30,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    }));
+    glow.scale.set(6.6, 7.8, 1);
+    glow.position.set(0, CH/2 + LIFT, -0.55);
+    group.add(glow);
+    const ped = new THREE.Mesh(pedGeo, new THREE.MeshBasicMaterial({ color: 0x0c1322 }));
+    ped.position.y = 0.05;
+    group.add(ped);
+    const pedRing = new THREE.Mesh(pedRingGeo, new THREE.MeshBasicMaterial({
+      color: theme.a, transparent: true, opacity: 0.85, side: THREE.DoubleSide
+    }));
+    pedRing.rotation.x = -Math.PI/2; pedRing.position.y = 0.102;
+    group.add(pedRing);
+    const reflMat = new THREE.ShaderMaterial({
+      uniforms: { map: { value: tex }, uOp: { value: 0.62 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform sampler2D map; uniform float uOp; varying vec2 vUv; void main(){ vec4 c = texture2D(map, vUv); float a = uOp * pow(1.0 - vUv.y, 1.35); gl_FragColor = vec4(c.rgb, a); }',
+      transparent: true, depthWrite: false
+    });
+    const refl = new THREE.Mesh(reflGeo, reflMat);
+    refl.position.y = -(CH/2) + LIFT;
+    refl.scale.y = -1;
+    refl.renderOrder = 1;
+    group.add(refl);
+
+    built[card.id] = { group, slab, card };
+    return built[card.id];
+  }
+
+  function buildRoom(){
+    scene.fog = new THREE.FogExp2(0x05070f, 0.014);
+    const dome = new THREE.Mesh(
+      new THREE.CylinderGeometry(30, 30, 42, 40, 1, true),
+      new THREE.MeshBasicMaterial({ map: domeTexMake(), side: THREE.BackSide, fog: false })
+    );
+    dome.position.y = 9;
+    scene.add(dome);
+    /* starfield */
+    const N = 900, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    const tints = [[1,1,1],[0.75,0.95,1],[1,0.85,0.95],[0.8,1,0.92]];
+    for(let i = 0; i < N; i++){
+      const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+      const r = 20 + Math.random() * 7;
+      pos[i*3] = r * Math.sin(ph) * Math.cos(th);
+      pos[i*3+1] = Math.abs(r * Math.cos(ph)) * 0.8 - 1.5;
+      pos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
+      const t = tints[(Math.random() * tints.length) | 0], b = 0.45 + Math.random() * 0.55;
+      col[i*3] = t[0]*b; col[i*3+1] = t[1]*b; col[i*3+2] = t[2]*b;
+    }
+    const sg = new THREE.BufferGeometry();
+    sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    sg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    stars = new THREE.Points(sg, new THREE.PointsMaterial({
+      size: 0.085, vertexColors: true, fog: false, transparent: true, opacity: 0.9, depthWrite: false
+    }));
+    scene.add(stars);
+    /* floor: base, gloss over reflections, glow pool, rings */
+    const base = new THREE.Mesh(new THREE.CircleGeometry(1, 56),
+      new THREE.MeshBasicMaterial({ map: floorTexMake(), transparent: true, opacity: 0.92, depthWrite: false }));
+    base.rotation.x = -Math.PI/2; base.position.y = -0.02; base.renderOrder = 0;
+    scene.add(base); floorScales.push([base, 1]);
+    const gloss = new THREE.Mesh(new THREE.CircleGeometry(1, 56),
+      new THREE.MeshBasicMaterial({ color: 0x04060d, transparent: true, opacity: 0.72, depthWrite: false }));
+    gloss.rotation.x = -Math.PI/2; gloss.position.y = 0.0; gloss.renderOrder = 2;
+    scene.add(gloss); floorScales.push([gloss, 1]);
+    poolMat = new THREE.MeshBasicMaterial({
+      map: glowTex, color: 0x29c7ff, transparent: true, opacity: 0.34,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const pool = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), poolMat);
+    pool.rotation.x = -Math.PI/2; pool.position.y = 0.012; pool.renderOrder = 3;
+    scene.add(pool); floorScales.push([pool, 0.62]);
+    [[0.985, 1.0, 0.30], [0.70, 0.715, 0.20], [0.42, 0.435, 0.26]].forEach(([a, b, op]) => {
+      const m = new THREE.MeshBasicMaterial({
+        color: 0x29c7ff, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide
+      });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(a, b, 72), m);
+      ring.rotation.x = -Math.PI/2; ring.position.y = 0.014; ring.renderOrder = 3;
+      scene.add(ring); floorMats.push(m); floorScales.push([ring, 1]);
+    });
+    /* overhead ring lights */
+    ceilGroup = new THREE.Group();
+    ceilGroup.position.y = CH + 1.15;
+    const t1 = new THREE.Mesh(new THREE.TorusGeometry(5.8, 0.035, 10, 140),
+      new THREE.MeshBasicMaterial({ color: 0x8a6cff, fog: false }));
+    t1.rotation.x = Math.PI/2; ceilGroup.add(t1);
+    ceilThemeMat = new THREE.MeshBasicMaterial({ color: 0xe07b39, fog: false });
+    const t2 = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.022, 10, 120), ceilThemeMat);
+    t2.rotation.x = Math.PI/2; t2.position.y = -0.16; ceilGroup.add(t2);
+    const t3 = new THREE.Mesh(new THREE.TorusGeometry(5.8, 0.013, 8, 140),
+      new THREE.MeshBasicMaterial({ color: 0x2bffc8, fog: false }));
+    t3.rotation.x = Math.PI/2; t3.position.y = 0.18; ceilGroup.add(t3);
+    scene.add(ceilGroup);
+    ringGroup = new THREE.Group();
+    scene.add(ringGroup);
+  }
+
+  function layoutFloor(){
+    const R = radius + 3.6;
+    floorScales.forEach(([m, f]) => {
+      if(m.geometry.type === 'PlaneGeometry') m.scale.set(radius * 2.3, radius * 1.5, 1);
+      else m.scale.set(R * f, R * f, 1);
+    });
+    if(ceilGroup) ceilGroup.scale.setScalar(radius / 5.4);
+  }
+
+  function setCards(list){
+    if(!inited) return;
+    curCards = list.slice();
+    stepDeg = curCards.length > 1 ? 360 / curCards.length : 0;
+    radius = curCards.length <= 1 ? 4.6
+      : curCards.length === 2 ? 3.8
+      : Math.max(4.4, (CW/2 + 0.24) / Math.tan(Math.PI / curCards.length));
+    while(ringGroup.children.length) ringGroup.remove(ringGroup.children[0]);
+    pickMeshes = [];
+    curCards.forEach((card, i) => {
+      const b = buildCard(card);
+      const a = i * stepDeg * Math.PI / 180;
+      b.group.position.set(radius * Math.sin(a), 0, -radius * Math.cos(a));
+      b.group.lookAt(0, 0, 0);
+      b.slab.userData.listIndex = i;
+      ringGroup.add(b.group);
+      pickMeshes.push(b.slab);
+    });
+    lastCenter = -1;
+    layoutFloor();
+  }
+
+  function tick(){
+    requestAnimationFrame(tick);
+    if(!active || document.hidden || !inited) return;
+    const rot = getRot ? getRot() : 0;
+    ringGroup.rotation.y = -rot * Math.PI / 180;
+    if(curCards.length && stepDeg){
+      const n = curCards.length;
+      const ci = ((Math.round(-rot / stepDeg) % n) + n) % n;
+      if(ci !== lastCenter){
+        lastCenter = ci;
+        const th = THEMES_REF[curCards[ci].id];
+        if(th){
+          poolMat.color.set(th.a);
+          floorMats.forEach(m => m.color.set(th.a));
+          ceilThemeMat.color.set(th.a);
+        }
+      }
+    }
+    if(!reduceMotion){
+      ceilGroup.rotation.y += 0.0009;
+      stars.rotation.y += 0.00012;
+    }
+    renderer.render(scene, camera);
+  }
+
+  function resize(){
+    if(!inited || !stage) return;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if(!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+
+  return {
+    init(stageEl, getRotFn){
+      if(inited) return true;
+      try{
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        if(!renderer || !renderer.getContext()) return false;
+      }catch(e){ return false; }
+      stage = stageEl; getRot = getRotFn;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(0x05070f, 1);
+      const holder = stage.querySelector('#g3d');
+      if(!holder) return false;
+      holder.appendChild(renderer.domElement);
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(64, 1, 0.1, 120);
+      camera.position.set(0, 2.0, 1.6);
+      camera.lookAt(0, 1.58, -5);
+      raycaster = new THREE.Raycaster();
+      glowTex = radialGlowTex();
+      slabGeo = new THREE.BoxGeometry(CW, CH, 0.09);
+      rimGeo = new THREE.PlaneGeometry(CW + 0.16, CH + 0.16);
+      reflGeo = new THREE.PlaneGeometry(CW, CH);
+      pedGeo = new THREE.CylinderGeometry(0.95, 1.1, 0.10, 28);
+      pedRingGeo = new THREE.RingGeometry(0.84, 0.95, 28);
+      buildRoom();
+      inited = true;
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(tick);
+      return true;
+    },
+    setCards,
+    setActive(b){
+      active = !!b;
+      if(active) resize();
+    },
+    pick(x, y){
+      if(!inited || !pickMeshes.length) return -1;
+      const rect = renderer.domElement.getBoundingClientRect();
+      if(!rect.width || !rect.height) return -1;
+      const v = new THREE.Vector2(
+        ((x - rect.left) / rect.width) * 2 - 1,
+        -((y - rect.top) / rect.height) * 2 + 1
+      );
+      raycaster.setFromCamera(v, camera);
+      const hits = raycaster.intersectObjects(pickMeshes, false);
+      return hits.length ? hits[0].object.userData.listIndex : -1;
+    },
+    debug(){
+      return {
+        inited, active, cards: curCards.length, pickMeshes: pickMeshes.length,
+        center: lastCenter, radius: +radius.toFixed(2),
+        reflections: Object.keys(built).length
+      };
+    }
+  };
+})();
+
+window.dispatchEvent(new Event('three-ready'));
+</script>
+
 </body>
 </html>
