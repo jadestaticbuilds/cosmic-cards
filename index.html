@@ -104,7 +104,7 @@
   /* Chunky fixed game nav */
   .bottomnav{
     position:fixed; left:50%; transform:translateX(-50%); bottom:0; z-index:60;
-    width:min(520px, 100%); display:grid; grid-template-columns:1fr 1fr 1fr; gap:9px;
+    width:min(520px, 100%); display:grid; grid-template-columns:1fr 1fr auto 1fr 1fr; gap:7px;
     padding:9px 12px 34px; padding-bottom:max(34px, calc(10px + env(safe-area-inset-bottom)));
     background:linear-gradient(180deg, rgba(5,7,15,0), rgba(5,7,15,.92) 24%, rgba(5,7,15,.98));
   }
@@ -151,8 +151,8 @@
     clip-path:polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
     backface-visibility:hidden; -webkit-backface-visibility:hidden;
     background:linear-gradient(160deg, #0d1526, #070b16 55%, #0a0f1e);
-    border:1px solid rgba(var(--targb,43,255,200),.6);
-    box-shadow:0 0 0 1px rgba(var(--targb,43,255,200),.18), 0 0 30px rgba(var(--targb,43,255,200),.28), 0 24px 50px rgba(0,0,0,.6);
+    border:3px solid rgba(var(--targb,43,255,200),.75);
+    box-shadow:inset 0 0 0 5px rgba(3,5,10,.92), inset 0 0 0 8px rgba(var(--targb,43,255,200),.5), inset 0 0 26px rgba(0,0,0,.6), 0 0 0 1px rgba(var(--targb,43,255,200),.18), 0 0 30px rgba(var(--targb,43,255,200),.28), 0 24px 50px rgba(0,0,0,.6);
   }
   .face.back{ transform:rotateY(180deg); border-color:rgba(var(--tbrgb,255,61,240),.55); box-shadow:0 0 0 1px rgba(var(--tbrgb,255,61,240),.16), 0 0 30px rgba(var(--tbrgb,255,61,240),.22), 0 24px 50px rgba(0,0,0,.6); }
   .face::after{ /* holographic sheen, position driven by --sheen */
@@ -160,7 +160,7 @@
     background:linear-gradient(115deg, transparent calc(var(--sheen,50%) - 32%), rgba(140,255,235,.16) calc(var(--sheen,50%) - 12%), rgba(255,120,250,.13) var(--sheen,50%), rgba(120,200,255,.15) calc(var(--sheen,50%) + 14%), transparent calc(var(--sheen,50%) + 34%));
     mix-blend-mode:screen; opacity:var(--sheenop,.55);
   }
-  .art{ position:relative; height:56%; overflow:hidden; background:#000; }
+  .art{ position:relative; height:53%; overflow:hidden; background:#000; margin:12px 12px 0; border:2px solid rgba(var(--targb,43,255,200),.65); box-shadow:0 0 14px rgba(var(--targb,43,255,200),.25), inset 0 0 18px rgba(0,0,0,.5); }
   .art img{ width:100%; height:100%; object-fit:cover; display:block; }
   .art::after{ content:""; position:absolute; inset:0; box-shadow:inset 0 -34px 34px -18px rgba(5,7,15,.95), inset 0 0 0 1px rgba(255,255,255,.05); }
   .ribbon{
@@ -233,7 +233,7 @@
     /* fallback (CSS ring) exhibit width also capped by the stage height
        the one-screen layout leaves, so exhibits never crop vertically */
     --exw:min(64vw, 252px, calc((100dvh - 355px) * 0.50));
-    --floor:72%;
+    --floor:76%;
     position:relative; flex:1; min-height:0; perspective:950px; overflow:hidden;
     border-radius:18px; touch-action:pan-y;
     background:#05070f;
@@ -414,8 +414,78 @@
     .chip{ width:62px; }
     .chip .hex{ width:38px; height:42px; }
     .chip .hexin svg{ width:19px; height:19px; }
+    .tagline, .stamp{ display:none; }
+    .gpstats{ margin-top:5px; }
+    .gpstat{ padding:3px 3px; }
+    .gpsub{ margin-top:2px; }
     .glabel{ margin-top:6px; min-height:18px; font-size:12px; }
     .hint{ font-size:9.5px; letter-spacing:1px; white-space:nowrap; margin-top:6px; }
+  }
+/* ---------- BUILD 10: SCREENSHOT MATCH ---------- */
+  .groom{ position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:url("img/room.jpg") center 40% / cover no-repeat #05070f; }
+  .hudbar{ flex:none; display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-bottom:7px; padding:5px 9px;
+    background:linear-gradient(160deg, rgba(18,29,52,.92), rgba(6,10,20,.92));
+    border:1px solid rgba(41,199,255,.35);
+    clip-path:polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
+  .hudmark{ display:flex; align-items:center; gap:7px; color:var(--ink);
+    font-size:10.5px; font-weight:900; letter-spacing:2.2px; text-transform:uppercase; white-space:nowrap; }
+  .hudmark i{ width:10px; height:10px; display:block; transform:rotate(45deg); flex:none;
+    background:var(--jade); box-shadow:0 0 9px rgba(43,255,200,.8); }
+  .hudmark span b{ color:var(--jade); font-weight:900; }
+  .hudpills{ display:flex; gap:6px; }
+  .hudpill{ color:var(--dim); font-size:10px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase;
+    border:1px solid rgba(43,255,200,.45); padding:3px 8px; white-space:nowrap;
+    clip-path:polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+    background:rgba(43,255,200,.07); }
+  .hudpill b{ color:var(--jade); }
+  .hudpill.alt{ border-color:rgba(157,140,255,.55); background:rgba(124,77,255,.10); color:#cfc6ff; }
+  .gpanel{ flex:none; display:flex; gap:10px; align-items:stretch; margin-top:8px; padding:10px 12px;
+    background:linear-gradient(165deg, rgba(20,16,44,.94), rgba(7,10,22,.96));
+    border:1px solid rgba(124,77,255,.5);
+    clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    box-shadow:0 0 22px rgba(124,77,255,.20), inset 0 0 0 1px rgba(255,255,255,.04); }
+  .gpmain{ flex:1; min-width:0; }
+  .gpname{ display:flex; align-items:center; gap:8px; font-size:17px; font-weight:900;
+    letter-spacing:1.2px; text-transform:uppercase; line-height:1.1; white-space:nowrap; overflow:hidden; }
+  .gpname #gpname{ overflow:hidden; text-overflow:ellipsis; }
+  .gptier{ flex:none; font-size:8.5px; font-weight:900; letter-spacing:1.4px; text-transform:uppercase;
+    color:var(--ta,#2bffc8); border:1px solid rgba(var(--targb,43,255,200),.7); padding:3px 8px;
+    background:rgba(5,7,15,.8); clip-path:polygon(7px 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 7px 100%, 0 50%); }
+  .gpsub{ color:var(--ta,#29c7ff); font-size:9.5px; font-weight:800; letter-spacing:2px;
+    text-transform:uppercase; margin-top:4px; }
+  .gpdesc{ color:#b9cbdd; font-size:11px; line-height:1.4; margin-top:5px;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .gpstats{ display:flex; gap:6px; margin-top:8px; }
+  .gpstat{ flex:1; min-width:0; text-align:center; padding:5px 3px;
+    background:rgba(var(--targb,41,199,255),.07); border:1px solid rgba(var(--targb,41,199,255),.28);
+    clip-path:polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); }
+  .gpstat b{ display:block; font-size:11.5px; color:#fff; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gpstat span{ display:block; font-size:8px; color:var(--dim); letter-spacing:1px; text-transform:uppercase; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gpview{ flex:none; width:104px; cursor:pointer; color:#06130d; border:1px solid rgba(43,255,200,.85);
+    background:linear-gradient(160deg, var(--jade), rgba(24,160,120,.95));
+    font-size:12.5px; font-weight:900; letter-spacing:1.2px; text-transform:uppercase;
+    clip-path:polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px);
+    filter:drop-shadow(0 0 10px rgba(43,255,200,.35));
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:8px 6px; }
+  .gpview span{ font-size:8px; font-weight:800; letter-spacing:1px; opacity:.75; text-transform:uppercase; }
+  .gpview:active{ transform:scale(.96); }
+  .bottomnav button.navcenter{
+    width:62px; min-height:62px; align-self:center; transform:rotate(45deg) translateY(-6px);
+    border:2px solid rgba(157,140,255,.85); color:#d9d2ff; border-radius:12px;
+    background:linear-gradient(150deg, rgba(66,44,140,.97), rgba(16,10,36,.97));
+    clip-path:none; box-shadow:0 0 18px rgba(124,77,255,.5), inset 0 0 12px rgba(124,77,255,.35); }
+  .bottomnav button.navcenter svg{ transform:rotate(-45deg); width:24px; height:24px; }
+  .bottomnav button.navcenter span{ transform:rotate(-45deg); font-size:8px; letter-spacing:1px; margin-top:-4px; }
+  .bottomnav button.navcenter:active{ transform:rotate(45deg) translateY(-6px) scale(.94); }
+  .bottomnav button{ padding-left:2px; padding-right:2px; }
+  @media (max-height: 760px){
+    .hudbar{ margin-bottom:5px; padding:4px 8px; }
+    .gpanel{ padding:8px 10px; margin-top:6px; }
+    .gpdesc{ display:none; }
+    .gpname{ font-size:15px; }
+    .gpview{ width:92px; font-size:11.5px; }
   }
   .hidden{ display:none !important; }
 </style>
@@ -426,7 +496,7 @@
   <header>
     <h1>Cosmic Cards</h1>
     <div class="tagline">Trading cards of the universe · Real photography</div>
-    <div class="stamp">54 cards · Build 9 · Mega Expansion</div>
+    <div class="stamp">54 cards · Build 10 · Screenshot Match</div>
   </header>
 
   <div class="controls">
@@ -454,7 +524,12 @@
   </div>
 
   <div id="galleryview">
+    <div class="hudbar">
+      <div class="hudmark"><i></i><span>Cosmic <b>Vault</b></span></div>
+      <div class="hudpills"><span class="hudpill" id="hudtotal"><b>54</b> cards</span><span class="hudpill alt" id="hudpos">01 / 54</span></div>
+    </div>
     <div class="gstage" id="gstage">
+      <div class="groom" aria-hidden="true"></div>
       <div class="gstarwrap" id="gstarwrap"><div class="gstars far"></div><div class="gstars"></div><div class="gstars near"></div></div>
       <div class="gdeco" aria-hidden="true"></div>
       <div id="g3d" aria-hidden="true"></div>
@@ -469,8 +544,15 @@
       <button class="garrow prev" id="gprev" aria-label="Previous card">&#8249;</button>
       <button class="garrow next" id="gnext" aria-label="Next card">&#8250;</button>
     </div>
-    <div class="glabel" id="glabel"></div>
-    <div class="hint">Drag to turn the gallery · Tap the center card to open it</div>
+    <div class="gpanel" id="gpanel">
+      <div class="gpmain">
+        <div class="gpname"><span id="gpname"></span><span class="gptier" id="gptier"></span></div>
+        <div class="gpsub" id="gpsub"></div>
+        <div class="gpdesc" id="gpdesc"></div>
+        <div class="gpstats" id="gpstats"></div>
+      </div>
+      <button class="gpview" id="gpview">View card<span>Opens in deck</span></button>
+    </div>
     <div class="empty hidden" id="galempty">No cards match. Try another word, or clear the filter.</div>
   </div>
 
@@ -484,7 +566,9 @@
 <nav class="bottomnav" id="viewseg" aria-label="Cosmic Cards views">
   <button data-v="gallery" class="on" aria-label="Gallery view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"></circle><ellipse cx="12" cy="12" rx="9" ry="4.2"></ellipse><path d="M3.5 15.5c2.8 2.2 5.6 3.3 8.5 3.3s5.7-1.1 8.5-3.3"></path></svg><span>Gallery</span></button>
   <button data-v="deck" aria-label="Deck view"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2"></rect><path d="M9 4H6a2 2 0 0 0-2 2v12"></path><path d="M18 4h1a2 2 0 0 1 2 2v12"></path></svg><span>Deck</span></button>
+  <button class="navcenter" id="navshuffle" aria-label="Shuffle, deal a random card"><svg viewBox="0 0 24 24"><path d="M3 7h4l10 10h4m0 0-3-3m3 3-3 3M3 17h4l2.6-2.6M13.4 9.4L17 6h4m0 0-3-3m3 3-3 3"></path></svg><span>Shuffle</span></button>
   <button data-v="grid" aria-label="Grid view"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg><span>Grid</span></button>
+  <button class="navsearch" id="navsearch" aria-label="Search the deck"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg><span>Search</span></button>
 </nav>
 <script data-goatcounter="https://georgestriderbuilds.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
@@ -1153,14 +1237,16 @@ function refilter(){
   idx = 0; rotY = 0; applyRot(); render(); renderGrid(); renderGallery();
 }
 $("search").addEventListener("input", e => { query = e.target.value; refilter(); });
-$("shuffle").addEventListener("click", () => {
+function doShuffle(){
   if(!CARDS.length) return;
   typeFilter = "ALL"; query = ""; $("search").value = "";
   document.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("on", ch.dataset.t === "ALL"));
   list = CARDS.slice(); idx = Math.floor(Math.random()*list.length);
   rotY = 0; applyRot(); render(); renderGrid(); renderGallery();
   if(view !== "deck") setView("deck");
-});
+}
+$("shuffle").addEventListener("click", doShuffle);
+$("navshuffle").addEventListener("click", doShuffle);
 
 const TYPE_ICONS = {
   "ALL": '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"></path><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"></path></svg>',
@@ -1201,12 +1287,13 @@ function setView(v){
   $("deckview").classList.toggle("hidden", v !== "deck");
   $("gridview").classList.toggle("hidden", v !== "grid");
   $("galleryview").classList.toggle("hidden", v !== "gallery");
-  document.querySelectorAll("#viewseg button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll("#viewseg button[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   if(v === "grid") renderGrid();
   if(v === "gallery"){ tryInit3D(); renderGallery(); snapRing(false); }
   if(window.G3D) window.G3D.setActive(v === "gallery" && use3D);
 }
-document.querySelectorAll("#viewseg button").forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
+document.querySelectorAll("#viewseg button[data-v]").forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
+$("navsearch").addEventListener("click", () => { const inp = $("search"); inp.focus(); inp.scrollIntoView({ block: "nearest" }); });
 
 /* ---------- GALLERY ---------- */
 const gring = $("gring"), gstage = $("gstage");
@@ -1264,12 +1351,12 @@ function layoutRing(){
   if(ci >= 0 && list[ci]){
     applyTheme(gstage, list[ci]); applyTheme(reticle, list[ci]); applyTheme(document.documentElement, list[ci]);
     reticle.classList.remove("hidden");
-    $("glabel").innerHTML = list[ci].name + " <span>· " + list[ci].type + " · tap to open</span>";
     if(ci !== lastCenter){
       lastCenter = ci;
       $("greadout").innerHTML = "<span>Target //</span> " + list[ci].name + " · " + list[ci].type + " · " + String(ci + 1).padStart(2, "0") + " / " + list.length;
+      updatePanel(ci);
     }
-  } else { reticle.classList.add("hidden"); $("glabel").textContent = ""; if(lastCenter !== -1){ lastCenter = -1; $("greadout").textContent = ""; } }
+  } else { reticle.classList.add("hidden"); $("gpanel").classList.add("hidden"); if(lastCenter !== -1){ lastCenter = -1; $("greadout").textContent = ""; } }
   $("galempty").classList.toggle("hidden", list.length > 0);
 }
 function renderGallery(){
@@ -1288,6 +1375,24 @@ function renderGallery(){
   }).join("");
   gring.querySelectorAll(".exhibit").forEach(ex => applyTheme(ex, CARDS.find(c => c.id === ex.dataset.id)));
   layoutRing();
+}
+function updatePanel(i){
+  const c = list[i]; if(!c) return;
+  const panel = $("gpanel");
+  panel.classList.remove("hidden");
+  applyTheme(panel, c);
+  $("gpname").textContent = c.name;
+  $("gptier").textContent = c.tier + " class";
+  const deckNo = CARDS.indexOf(c) + 1;
+  $("gpsub").textContent = c.type + " // Card " + String(deckNo).padStart(2, "0") + " of " + CARDS.length;
+  const dot = c.story.indexOf(". ");
+  let desc = dot > 40 ? c.story.slice(0, dot + 1) : c.scale;
+  if(desc.length > 118) desc = desc.slice(0, 115).trim() + "...";
+  $("gpdesc").textContent = desc;
+  $("gpstats").innerHTML = c.quick.map(q=>`<div class="gpstat"><b>${q[0]}</b><span>${q[1]}</span></div>`).join("");
+  $("hudtotal").innerHTML = "<b>" + CARDS.length + "</b> cards";
+  $("hudpos").textContent = String(i + 1).padStart(2, "0") + " / " + list.length;
+  $("gpview").onclick = () => openFromGallery(i);
 }
 function ringAnimateTo(target, dur){
   if(ringAnim) cancelAnimationFrame(ringAnim);
@@ -1440,8 +1545,17 @@ window.G3D = (() => {
     const bg = x.createLinearGradient(0,0,W,H);
     bg.addColorStop(0, '#0d1526'); bg.addColorStop(0.55, '#070b16'); bg.addColorStop(1, '#0a0f1e');
     x.fillStyle = bg; x.fillRect(0,0,W,H);
+    /* top strip: machined band that carries the tier pill */
+    const stripG = x.createLinearGradient(0, 0, 0, 84);
+    stripG.addColorStop(0, '#16203a'); stripG.addColorStop(1, '#070b16');
+    x.fillStyle = stripG; x.fillRect(20, 20, W - 40, 64);
+    x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2; x.strokeRect(21, 21, W - 42, 62);
+    x.save(); x.translate(52, 52); x.rotate(Math.PI / 4);
+    x.fillStyle = theme.b; x.fillRect(-8, -8, 16, 16); x.restore();
+    x.save(); x.translate(W - 52, 52); x.rotate(Math.PI / 4);
+    x.fillStyle = theme.b; x.fillRect(-8, -8, 16, 16); x.restore();
     /* photo, cover-cropped into the art window */
-    const px = 30, py = 30, pw = W - 60, ph = 398;
+    const px = 46, py = 98, pw = W - 92, ph = 316;
     x.save(); x.beginPath(); x.rect(px, py, pw, ph); x.clip();
     if(rec.img && rec.img.naturalWidth){
       const ir = rec.img.naturalWidth / rec.img.naturalHeight, r = pw / ph;
@@ -1461,49 +1575,62 @@ window.G3D = (() => {
       x.fillStyle = '#ffc35c'; x.font = '800 15px "Segoe UI", system-ui, sans-serif';
       x.fillText('ARTIST IMPRESSION', px + 19, py + 30);
     }
-    /* frame */
-    x.strokeStyle = theme.a; x.lineWidth = 10; x.strokeRect(9, 9, W - 18, H - 18);
-    x.strokeStyle = 'rgba(255,255,255,0.10)'; x.lineWidth = 2; x.strokeRect(25, 25, W - 50, H - 50);
+    /* machined bezel: dark metal band, metallic edge light, theme neon
+       lines inside and out, a framed photo window, corner plates, rivets */
+    x.strokeStyle = '#04060c'; x.lineWidth = 24; x.strokeRect(12, 12, W - 24, H - 24);
+    const bezG = x.createLinearGradient(0, 0, W, H);
+    bezG.addColorStop(0, 'rgba(255,255,255,0.30)'); bezG.addColorStop(0.5, 'rgba(130,150,180,0.10)'); bezG.addColorStop(1, 'rgba(255,255,255,0.24)');
+    x.strokeStyle = bezG; x.lineWidth = 3; x.strokeRect(22, 22, W - 44, H - 44);
+    x.strokeStyle = theme.a; x.lineWidth = 4; x.strokeRect(4, 4, W - 8, H - 8);
+    x.strokeStyle = theme.a; x.lineWidth = 3; x.strokeRect(31, 31, W - 62, H - 62);
+    x.strokeStyle = theme.a; x.lineWidth = 5; x.strokeRect(px - 4, py - 4, pw + 8, ph + 8);
+    x.strokeStyle = 'rgba(255,255,255,0.14)'; x.lineWidth = 2; x.strokeRect(px + 5, py + 5, pw - 10, ph - 10);
+    x.strokeStyle = theme.b; x.lineWidth = 7;
+    [[14,14,1,1],[W-14,14,-1,1],[14,H-14,1,-1],[W-14,H-14,-1,-1]].forEach(([cx, cy, sx, sy]) => {
+      x.beginPath(); x.moveTo(cx + sx * 54, cy); x.lineTo(cx, cy); x.lineTo(cx, cy + sy * 54); x.stroke();
+    });
+    x.fillStyle = 'rgba(230,242,255,0.8)';
+    [[27,27],[W-27,27],[27,H-27],[W-27,H-27]].forEach(([rx, ry]) => { x.beginPath(); x.arc(rx, ry, 4, 0, 7); x.fill(); });
     /* tier badge */
     const tierTxt = card.tier + ' CLASS';
     x.font = '800 19px "Segoe UI", system-ui, sans-serif';
     const tw = x.measureText(tierTxt).width + 30;
-    x.fillStyle = 'rgba(5,7,15,0.88)'; x.fillRect(W - 30 - tw, py + 10, tw, 32);
-    x.strokeStyle = theme.a; x.lineWidth = 1.5; x.strokeRect(W - 30 - tw, py + 10, tw, 32);
-    x.fillStyle = theme.a; x.fillText(tierTxt, W - 30 - tw + 15, py + 32);
+    x.fillStyle = 'rgba(5,7,15,0.88)'; x.fillRect((W - tw) / 2, 36, tw, 32);
+    x.strokeStyle = theme.a; x.lineWidth = 1.5; x.strokeRect((W - tw) / 2, 36, tw, 32);
+    x.fillStyle = theme.a; x.fillText(tierTxt, (W - tw) / 2 + 15, 58);
     /* name */
     const name = card.name.toUpperCase();
     let fs = 54;
     x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif';
     while(x.measureText(name).width > W - 68 && fs > 24){ fs -= 3; x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif'; }
-    x.fillStyle = '#eef7ff'; x.fillText(name, 34, 506);
+    x.fillStyle = '#eef7ff'; x.fillText(name, 36, 486);
     /* type */
     try{ x.letterSpacing = '7px'; }catch(e){}
     x.font = '700 24px "Segoe UI", system-ui, sans-serif';
-    x.fillStyle = theme.a; x.fillText(card.type, 34, 548);
+    x.fillStyle = theme.a; x.fillText(card.type, 36, 526);
     try{ x.letterSpacing = '0px'; }catch(e){}
     /* tier pips */
     const filled = card.tier === 'OMEGA' ? 5 : card.tier === 'APEX' ? 4 : 3;
     for(let i = 0; i < 5; i++){
       x.fillStyle = i < filled ? theme.a : 'rgba(143,168,191,0.25)';
-      x.fillRect(34 + i * 38, 566, 28, 9);
+      x.fillRect(36 + i * 38, 544, 28, 9);
     }
     x.font = '800 13px "Segoe UI", system-ui, sans-serif';
-    x.fillStyle = '#8fa8bf'; x.fillText('TIER SIGNAL', 34 + 5 * 38 + 6, 576);
+    x.fillStyle = '#8fa8bf'; x.fillText('TIER SIGNAL', 36 + 5 * 38 + 6, 554);
     /* quick stats */
     const colW = (W - 68) / 3;
     card.quick.forEach((q, i) => {
-      const cx = 34 + i * colW;
+      const cx = 36 + i * colW;
       let vf = 23;
       x.font = '800 ' + vf + 'px "Segoe UI", system-ui, sans-serif';
       while(x.measureText(q[0]).width > colW - 10 && vf > 13){ vf -= 1; x.font = '800 ' + vf + 'px "Segoe UI", system-ui, sans-serif'; }
-      x.fillStyle = '#ffffff'; x.fillText(q[0], cx, 636);
+      x.fillStyle = '#ffffff'; x.fillText(q[0], cx, 616);
       x.font = '700 14px "Segoe UI", system-ui, sans-serif';
       x.fillStyle = '#8fa8bf';
       const lab = q[1].toUpperCase();
       let lf = 14;
       while(x.measureText(lab).width > colW - 8 && lf > 9){ lf -= 1; x.font = '700 ' + lf + 'px "Segoe UI", system-ui, sans-serif'; }
-      x.fillText(lab, cx, 662);
+      x.fillText(lab, cx, 644);
     });
     rec.tex.needsUpdate = true;
   }
@@ -1602,7 +1729,12 @@ window.G3D = (() => {
       new THREE.MeshBasicMaterial({ map: domeTexMake(), side: THREE.BackSide, fog: false })
     );
     dome.position.y = 9;
+    dome.visible = false; /* Build 10: painted room backdrop replaces the dome */
     scene.add(dome);
+    new THREE.TextureLoader().load('img/room.jpg', t => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      scene.background = t;
+    }, undefined, () => {});
     /* starfield */
     const N = 900, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
     const tints = [[1,1,1],[0.75,0.95,1],[1,0.85,0.95],[0.8,1,0.92]];
@@ -1621,15 +1753,16 @@ window.G3D = (() => {
     stars = new THREE.Points(sg, new THREE.PointsMaterial({
       size: 0.085, vertexColors: true, fog: false, transparent: true, opacity: 0.9, depthWrite: false
     }));
+    stars.visible = false; /* painted backdrop carries the starfield */
     scene.add(stars);
     /* floor: base, gloss over reflections, glow pool, rings */
     const base = new THREE.Mesh(new THREE.CircleGeometry(1, 56),
       new THREE.MeshBasicMaterial({ map: floorTexMake(), transparent: true, opacity: 0.92, depthWrite: false }));
-    base.rotation.x = -Math.PI/2; base.position.y = -0.02; base.renderOrder = 0;
+    base.rotation.x = -Math.PI/2; base.position.y = -0.02; base.renderOrder = 0; base.visible = false; /* painted floor */
     scene.add(base); floorScales.push([base, 1]);
     const gloss = new THREE.Mesh(new THREE.CircleGeometry(1, 56),
       new THREE.MeshBasicMaterial({ color: 0x04060d, transparent: true, opacity: 0.72, depthWrite: false }));
-    gloss.rotation.x = -Math.PI/2; gloss.position.y = 0.0; gloss.renderOrder = 2;
+    gloss.rotation.x = -Math.PI/2; gloss.position.y = 0.0; gloss.renderOrder = 2; gloss.visible = false; /* painted floor */
     scene.add(gloss); floorScales.push([gloss, 1]);
     poolMat = new THREE.MeshBasicMaterial({
       map: glowTex, color: 0x29c7ff, transparent: true, opacity: 0.34,
@@ -1643,7 +1776,7 @@ window.G3D = (() => {
         color: 0x29c7ff, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide
       });
       const ring = new THREE.Mesh(new THREE.RingGeometry(a, b, 72), m);
-      ring.rotation.x = -Math.PI/2; ring.position.y = 0.014; ring.renderOrder = 3;
+      ring.rotation.x = -Math.PI/2; ring.position.y = 0.014; ring.renderOrder = 3; ring.visible = false; /* painted floor rings */
       scene.add(ring); floorMats.push(m); floorScales.push([ring, 1]);
     });
     /* overhead ring lights: blueprint scale, a modest structure over the
@@ -1659,6 +1792,7 @@ window.G3D = (() => {
     const t3 = new THREE.Mesh(new THREE.TorusGeometry(CEIL_R, 0.011, 8, 120),
       new THREE.MeshBasicMaterial({ color: 0x2bffc8, fog: false }));
     t3.rotation.x = Math.PI/2; t3.position.y = 0.16; ceilGroup.add(t3);
+    ceilGroup.visible = false; /* the backdrop's ceiling machine replaces the ring lights */
     scene.add(ceilGroup);
     ringGroup = new THREE.Group();
     scene.add(ringGroup);
@@ -1692,14 +1826,19 @@ window.G3D = (() => {
     const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const tanH = tanV * camera.aspect;
     const dW = (CW / 2) / (0.415 * tanH);
-    const thT = Math.min(0.68, Math.max(0.36, 0.415 * camera.aspect / (CW / CH)));
+    const thT = Math.min(0.72, Math.max(0.36, 0.415 * camera.aspect / (CW / CH)));
     const dH = (CH / 2) / (thT * tanV);
     camDist = Math.max(dW, dH);
     camera.position.set(0, CAM_Y, radius + camDist);
-    camera.lookAt(0, LOOK_Y, radius);
+    /* Build 10: on short wide stages (the info panel and HUD bar earn
+       their room from stage height) the card grows tall in frame and its
+       base plane sinks past the dais; easing the look target down lifts
+       the whole composition back onto the pedestal. */
+    const lookY = LOOK_Y - Math.max(0, camera.aspect - 1.1) * 1.1;
+    camera.lookAt(0, lookY, radius);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
-    if(ceilGroup){
+    if(ceilGroup && ceilGroup.visible){
       /* Build 9: with 54 cards the ring radius is ~25 units, so a fixed
          ceiling over the ring center projects mid-frame or off the top
          depending on aspect. Instead, place the ceiling over the front
@@ -1781,12 +1920,13 @@ window.G3D = (() => {
       const p = projectPt(px, cyY, pz);
       ceilTop = Math.min(ceilTop, p.fy); ceilBot = Math.max(ceilBot, p.fy);
     }
+    const ceilHidden = !ceilGroup || !ceilGroup.visible;
     lastMeasure = {
       centerIndex: ci,
       cardW: +(maxFx - minFx).toFixed(3), cardH: +(maxFy - minFy).toFixed(3),
       cardLeft: +minFx.toFixed(3), cardTop: +minFy.toFixed(3),
       floorY: +floor.fy.toFixed(3), reflBottom: +reflBot.fy.toFixed(3),
-      ceilTop: +ceilTop.toFixed(3), ceilBot: +ceilBot.toFixed(3),
+      ceilTop: ceilHidden ? null : +ceilTop.toFixed(3), ceilBot: ceilHidden ? null : +ceilBot.toFixed(3),
       camDist: +camDist.toFixed(2), radius: +radius.toFixed(2),
       aspect: +camera.aspect.toFixed(3),
       rectPx: null
@@ -1859,12 +1999,12 @@ window.G3D = (() => {
     init(stageEl, getRotFn, reticle){
       if(inited) return true;
       try{
-        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
         if(!renderer || !renderer.getContext()) return false;
       }catch(e){ return false; }
       stage = stageEl; getRot = getRotFn; reticleEl = reticle || null;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setClearColor(0x05070f, 1);
+      renderer.setClearColor(0x05070f, 0);
       const holder = stage.querySelector('#g3d');
       if(!holder) return false;
       holder.appendChild(renderer.domElement);
