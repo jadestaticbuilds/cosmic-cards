@@ -62,6 +62,13 @@
   }
   .btn:active{ transform:scale(.97); }
   .btn.viewbtn{ color:var(--cyan); border-color:rgba(41,199,255,.4); }
+  .seg{ display:flex; border:1px solid rgba(41,199,255,.4); border-radius:10px; overflow:hidden; }
+  .seg button{
+    background:rgba(10,15,30,.85); color:var(--cyan); border:0; padding:10px 12px;
+    font-size:13.5px; font-weight:700; letter-spacing:1px; cursor:pointer;
+  }
+  .seg button + button{ border-left:1px solid rgba(41,199,255,.25); }
+  .seg button.on{ background:var(--cyan); color:#04121f; }
   .chips{ display:flex; gap:7px; flex-wrap:wrap; }
   .chip{
     border:1px solid rgba(143,168,191,.35); color:var(--dim); background:rgba(10,15,30,.6);
@@ -87,10 +94,10 @@
     position:absolute; inset:0; border-radius:18px; overflow:hidden;
     backface-visibility:hidden; -webkit-backface-visibility:hidden;
     background:linear-gradient(160deg, #0d1526, #070b16 55%, #0a0f1e);
-    border:1px solid rgba(43,255,200,.55);
-    box-shadow:0 0 0 1px rgba(41,199,255,.15), 0 0 26px rgba(43,255,200,.16), 0 24px 50px rgba(0,0,0,.6);
+    border:1px solid rgba(var(--targb,43,255,200),.6);
+    box-shadow:0 0 0 1px rgba(var(--targb,43,255,200),.18), 0 0 30px rgba(var(--targb,43,255,200),.28), 0 24px 50px rgba(0,0,0,.6);
   }
-  .face.back{ transform:rotateY(180deg); border-color:rgba(255,61,240,.5); box-shadow:0 0 0 1px rgba(255,61,240,.14), 0 0 26px rgba(255,61,240,.13), 0 24px 50px rgba(0,0,0,.6); }
+  .face.back{ transform:rotateY(180deg); border-color:rgba(var(--tbrgb,255,61,240),.55); box-shadow:0 0 0 1px rgba(var(--tbrgb,255,61,240),.16), 0 0 30px rgba(var(--tbrgb,255,61,240),.22), 0 24px 50px rgba(0,0,0,.6); }
   .face::after{ /* holographic sheen, position driven by --sheen */
     content:""; position:absolute; inset:0; pointer-events:none; z-index:5;
     background:linear-gradient(115deg, transparent calc(var(--sheen,50%) - 32%), rgba(140,255,235,.16) calc(var(--sheen,50%) - 12%), rgba(255,120,250,.13) var(--sheen,50%), rgba(120,200,255,.15) calc(var(--sheen,50%) + 14%), transparent calc(var(--sheen,50%) + 34%));
@@ -108,14 +115,12 @@
     position:absolute; top:10px; right:10px; z-index:3; font-size:10px; font-weight:800; letter-spacing:1.5px;
     padding:4px 8px; border-radius:6px; text-transform:uppercase; background:rgba(5,7,15,.82);
   }
-  .tier.OMEGA{ color:var(--mag); border:1px solid rgba(255,61,240,.65); }
-  .tier.APEX{ color:var(--cyan); border:1px solid rgba(41,199,255,.65); }
-  .tier.PRIME{ color:var(--jade); border:1px solid rgba(43,255,200,.65); }
+  .tier{ color:var(--ta,#2bffc8); border:1px solid rgba(var(--targb,43,255,200),.7); box-shadow:0 0 10px rgba(var(--targb,43,255,200),.35); }
   .frontbody{ padding:13px 16px 12px; }
   .cname{ font-size:25px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; line-height:1.08; }
-  .ctype{ color:var(--cyan); font-size:11.5px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-top:5px; }
+  .ctype{ color:var(--ta,#29c7ff); font-size:11.5px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-top:5px; }
   .quick{ display:flex; gap:8px; margin-top:13px; }
-  .qstat{ flex:1; background:rgba(41,199,255,.06); border:1px solid rgba(41,199,255,.18); border-radius:10px; padding:8px 6px; text-align:center; }
+  .qstat{ flex:1; background:rgba(var(--targb,41,199,255),.07); border:1px solid rgba(var(--targb,41,199,255),.22); border-radius:10px; padding:8px 6px; text-align:center; }
   .qstat b{ display:block; font-size:13.5px; color:#fff; line-height:1.2; }
   .qstat span{ display:block; font-size:9.5px; color:var(--dim); letter-spacing:1px; text-transform:uppercase; margin-top:3px; }
   .hint{ text-align:center; color:#54687e; font-size:11.5px; letter-spacing:1.5px; margin-top:12px; text-transform:uppercase; }
@@ -123,17 +128,17 @@
   .backscroll{ height:100%; overflow-y:auto; padding:16px 16px 20px; -webkit-user-select:text; user-select:text; }
   .backscroll *{ -webkit-user-select:text; user-select:text; }
   .bname{ font-size:20px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
-  .btype{ color:var(--mag); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin:4px 0 10px; }
+  .btype{ color:var(--tb,#ff3df0); font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin:4px 0 10px; }
   .story{ font-size:13.5px; line-height:1.55; color:#cfe3f2; }
   .stats{ width:100%; border-collapse:collapse; margin-top:13px; font-size:12.5px; }
   .stats td{ padding:6px 4px; border-bottom:1px solid rgba(143,168,191,.14); vertical-align:top; }
   .stats td:first-child{ color:var(--dim); letter-spacing:1px; text-transform:uppercase; font-size:10.5px; width:38%; padding-top:8px; }
   .stats td:last-child{ color:#fff; }
   .scalebox, .factbox{ margin-top:13px; border-radius:10px; padding:11px 12px; font-size:13px; line-height:1.5; }
-  .scalebox{ background:rgba(43,255,200,.07); border:1px solid rgba(43,255,200,.3); }
-  .scalebox b{ color:var(--jade); letter-spacing:1.5px; font-size:10.5px; display:block; margin-bottom:4px; }
-  .factbox{ background:rgba(255,61,240,.07); border:1px solid rgba(255,61,240,.32); }
-  .factbox b{ color:var(--mag); letter-spacing:1.5px; font-size:10.5px; display:block; margin-bottom:4px; }
+  .scalebox{ background:rgba(var(--targb,43,255,200),.07); border:1px solid rgba(var(--targb,43,255,200),.32); }
+  .scalebox b{ color:var(--ta,#2bffc8); letter-spacing:1.5px; font-size:10.5px; display:block; margin-bottom:4px; }
+  .factbox{ background:rgba(var(--tbrgb,255,61,240),.07); border:1px solid rgba(var(--tbrgb,255,61,240),.34); }
+  .factbox b{ color:var(--tb,#ff3df0); letter-spacing:1.5px; font-size:10.5px; display:block; margin-bottom:4px; }
   .credit{ margin-top:13px; color:#54687e; font-size:10.5px; line-height:1.5; }
 
   .dots{ display:flex; justify-content:center; gap:6px; margin-top:12px; flex-wrap:wrap; }
@@ -144,15 +149,64 @@
   .grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .mini{
     border-radius:14px; overflow:hidden; cursor:pointer; background:linear-gradient(160deg,#0d1526,#070b16);
-    border:1px solid rgba(41,199,255,.3);
+    border:1px solid rgba(var(--targb,41,199,255),.5);
+    box-shadow:0 0 14px rgba(var(--targb,41,199,255),.16);
   }
   .mini:active{ transform:scale(.98); }
   .mini .mart{ height:110px; background:#000; }
   .mini .mart img{ width:100%; height:100%; object-fit:cover; display:block; }
   .mini .mbody{ padding:9px 11px 11px; }
   .mini .mname{ font-size:14.5px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; line-height:1.15; }
-  .mini .mtype{ color:var(--cyan); font-size:9.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:3px; }
-  .mini .mtier{ font-size:9.5px; letter-spacing:1px; margin-top:5px; text-transform:uppercase; }
+  .mini .mtype{ color:var(--ta,#29c7ff); font-size:9.5px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-top:3px; }
+  .mini .mtier{ color:var(--tb,#8fa8bf); font-size:9.5px; letter-spacing:1px; margin-top:5px; text-transform:uppercase; }
+
+  /* ---------- GALLERY ---------- */
+  .gstage{
+    position:relative; height:min(128vw, 540px); perspective:1250px; overflow:hidden;
+    border-radius:18px; touch-action:pan-y;
+    background:radial-gradient(120% 90% at 50% 0%, #0a1122 0%, #05070f 62%);
+    border:1px solid rgba(41,199,255,.16);
+  }
+  .gstars{ position:absolute; inset:-12%; pointer-events:none; opacity:.75;
+    background-image:
+      radial-gradient(1px 1px at 14% 26%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 71% 12%, #dff, transparent),
+      radial-gradient(1px 1px at 86% 41%, #fff, transparent),
+      radial-gradient(1px 1px at 38% 63%, #adf, transparent),
+      radial-gradient(1.5px 1.5px at 55% 82%, #fff, transparent),
+      radial-gradient(1px 1px at 8% 78%, #fcf, transparent),
+      radial-gradient(1px 1px at 93% 70%, #fff, transparent),
+      radial-gradient(1px 1px at 47% 18%, #fff, transparent),
+      radial-gradient(1px 1px at 25% 90%, #cfe, transparent),
+      radial-gradient(1.5px 1.5px at 63% 52%, #fff, transparent);
+    animation:gdrift 90s ease-in-out infinite alternate;
+  }
+  .gstars.far{ opacity:.4; animation-duration:140s; animation-direction:alternate-reverse; transform:scale(1.35); }
+  @keyframes gdrift{ from{ transform:translate3d(-1.6%, -1%, 0); } to{ transform:translate3d(1.6%, 1.2%, 0); } }
+  .gring{ position:absolute; inset:0; transform-style:preserve-3d; }
+  .exhibit{
+    position:absolute; left:50%; top:50%; width:min(52vw, 205px); aspect-ratio:5/7;
+    margin-left:calc(min(52vw, 205px) / -2); margin-top:calc(min(52vw, 205px) * -0.7);
+    transform-style:preserve-3d; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    cursor:pointer; will-change:transform, opacity;
+  }
+  .excard{
+    position:absolute; inset:0; border-radius:14px; overflow:hidden;
+    background:linear-gradient(160deg, #0d1526, #070b16 55%, #0a0f1e);
+    border:1px solid rgba(var(--targb,43,255,200),.6);
+    box-shadow:0 0 22px rgba(var(--targb,43,255,200),.30), 0 18px 36px rgba(0,0,0,.6);
+  }
+  .excard .art{ height:62%; }
+  .exbody{ padding:9px 12px 10px; }
+  .exname{ font-size:16.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase; line-height:1.1; }
+  .extype{ color:var(--ta,#29c7ff); font-size:9.5px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; margin-top:4px; }
+  .extier{ display:inline-block; margin-top:7px; font-size:9px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--ta,#2bffc8); border:1px solid rgba(var(--targb,43,255,200),.7); border-radius:5px; padding:3px 6px; background:rgba(5,7,15,.8); }
+  .glabel{ text-align:center; margin-top:12px; min-height:20px; color:var(--ink); font-size:13.5px; letter-spacing:2px; text-transform:uppercase; }
+  .glabel span{ color:var(--dim); }
+  @media (prefers-reduced-motion: reduce){
+    .gstars{ animation:none; }
+  }
   .empty{ text-align:center; color:var(--dim); padding:34px 10px; font-size:14px; line-height:1.6; }
   footer{ text-align:center; color:#3d4f63; font-size:10.5px; letter-spacing:1.5px; margin-top:20px; text-transform:uppercase; line-height:1.9; }
   .hidden{ display:none !important; }
@@ -164,14 +218,16 @@
   <header>
     <h1>Cosmic Cards</h1>
     <div class="tagline">Trading cards of the universe · Real photography</div>
-    <div class="stamp">Proof deck · 12 cards · Build 1</div>
+    <div class="stamp">12 cards · Build 2 · Per-card themes + 3D Gallery</div>
   </header>
 
   <div class="controls">
     <div class="row">
       <input class="search" id="search" type="search" placeholder="Search the deck..." autocomplete="off">
       <button class="btn" id="shuffle">Shuffle</button>
-      <button class="btn viewbtn" id="viewtoggle">Grid</button>
+      <div class="seg" id="viewseg">
+        <button data-v="deck" class="on">Deck</button><button data-v="gallery">Gallery</button><button data-v="grid">Grid</button>
+      </div>
     </div>
     <div class="chips" id="chips"></div>
   </div>
@@ -190,6 +246,17 @@
     </div>
     <div class="dots" id="dots"></div>
     <div class="hint">Drag the card to spin it · Tap to flip</div>
+  </div>
+
+  <div id="galleryview" class="hidden">
+    <div class="gstage" id="gstage">
+      <div class="gstars far"></div>
+      <div class="gstars"></div>
+      <div class="gring" id="gring"></div>
+    </div>
+    <div class="glabel" id="glabel"></div>
+    <div class="hint">Drag to turn the gallery · Tap the center card to open it</div>
+    <div class="empty hidden" id="galempty">No cards match. Try another word, or clear the filter.</div>
   </div>
 
   <div id="gridview" class="hidden">
@@ -317,6 +384,34 @@ const CARDS = [
 }
 ];
 
+/* Per-card color themes, drawn from the object itself (George, Dec 22, 2026).
+   a = primary accent (frame edge, type line, scale box), b = secondary (back accents, tier text). */
+const THEMES = {
+  jupiter:    { a:"#e07b39", b:"#f2d5a0" },
+  saturn:     { a:"#e8c87a", b:"#f7ead0" },
+  neptune:    { a:"#3f7bff", b:"#39d5ff" },
+  wasp12b:    { a:"#ff6a00", b:"#ffb03a" },
+  uyscuti:    { a:"#ffe9a8", b:"#fff6dd" },
+  stephenson: { a:"#e01e3c", b:"#ff7a5c" },
+  betelgeuse: { a:"#ff5a36", b:"#ffb03a" },
+  ton618:     { a:"#9d8cff", b:"#d9ecff" },
+  sgra:       { a:"#ff8c2e", b:"#ffd23e" },
+  pillars:    { a:"#e0a458", b:"#3fd8c8" },
+  tarantula:  { a:"#ff4fa3", b:"#38b6ff" },
+  andromeda:  { a:"#b79cff", b:"#dfe8ff" }
+};
+function rgbOf(hex){
+  const n = parseInt(hex.slice(1), 16);
+  return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255);
+}
+function applyTheme(el, c){
+  const t = THEMES[c.id] || { a:"#2bffc8", b:"#ff3df0" };
+  el.style.setProperty("--ta", t.a);
+  el.style.setProperty("--tb", t.b);
+  el.style.setProperty("--targb", rgbOf(t.a));
+  el.style.setProperty("--tbrgb", rgbOf(t.b));
+}
+
 const TYPES = ["ALL","PLANET","STAR","BLACK HOLE","GALAXY","NEBULA","EXOPLANET"];
 let typeFilter = "ALL", query = "", view = "deck";
 let list = CARDS.slice();
@@ -347,6 +442,7 @@ function render(){
   if(!c){ faceF.innerHTML = ""; faceB.innerHTML = ""; $("counter").textContent = "0 / 0"; $("dots").innerHTML=""; return; }
   faceF.innerHTML = frontHTML(c);
   faceB.innerHTML = backHTML(c);
+  applyTheme(faceF, c); applyTheme(faceB, c); applyTheme(card3d, c);
   $("counter").textContent = (idx+1) + " / " + list.length + " · " + c.name.toUpperCase();
   $("dots").innerHTML = list.map((_,i)=>`<div class="dot ${i===idx?'on':''}" data-i="${i}"></div>`).join("");
   document.querySelectorAll(".dot").forEach(d => d.addEventListener("click", ()=>{ idx = +d.dataset.i; snapTo(0); render(); }));
@@ -413,7 +509,7 @@ document.addEventListener("keydown", e => {
 function refilter(){
   const q = query.trim().toLowerCase();
   list = CARDS.filter(c => (typeFilter === "ALL" || c.type === typeFilter) && (!q || c.name.toLowerCase().includes(q)));
-  idx = 0; rotY = 0; applyRot(); render(); renderGrid();
+  idx = 0; rotY = 0; applyRot(); render(); renderGrid(); renderGallery();
 }
 $("search").addEventListener("input", e => { query = e.target.value; refilter(); });
 $("shuffle").addEventListener("click", () => {
@@ -421,7 +517,7 @@ $("shuffle").addEventListener("click", () => {
   typeFilter = "ALL"; query = ""; $("search").value = "";
   document.querySelectorAll(".chip").forEach(ch => ch.classList.toggle("on", ch.dataset.t === "ALL"));
   list = CARDS.slice(); idx = Math.floor(Math.random()*list.length);
-  rotY = 0; applyRot(); render(); renderGrid();
+  rotY = 0; applyRot(); render(); renderGrid(); renderGallery();
   if(view !== "deck") setView("deck");
 });
 
@@ -436,28 +532,146 @@ chipsEl.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () 
 function renderGrid(){
   const g = $("grid");
   g.innerHTML = list.map(c => {
-    const gi = CARDS.indexOf(c);
     return `<div class="mini" data-id="${c.id}"><div class="mart"><img src="${c.img}" alt="${c.name}" loading="lazy"></div>
       <div class="mbody"><div class="mname">${c.name}</div><div class="mtype">${c.type}</div>
-      <div class="mtier" style="color:var(--${c.tier==='OMEGA'?'mag':c.tier==='APEX'?'cyan':'jade'})">${c.tier} class</div></div></div>`;
+      <div class="mtier">${c.tier} class</div></div></div>`;
   }).join("");
   $("gridempty").classList.toggle("hidden", list.length > 0);
-  g.querySelectorAll(".mini").forEach(m => m.addEventListener("click", () => {
+  g.querySelectorAll(".mini").forEach(m => { applyTheme(m, CARDS.find(c => c.id === m.dataset.id)); m.addEventListener("click", () => {
     idx = list.findIndex(c => c.id === m.dataset.id);
     rotY = 0; applyRot(); render(); setView("deck");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }));
+  }); });
 }
 function setView(v){
   view = v;
   $("deckview").classList.toggle("hidden", v !== "deck");
   $("gridview").classList.toggle("hidden", v !== "grid");
-  $("viewtoggle").textContent = v === "deck" ? "Grid" : "Deck";
+  $("galleryview").classList.toggle("hidden", v !== "gallery");
+  document.querySelectorAll("#viewseg button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   if(v === "grid") renderGrid();
+  if(v === "gallery"){ renderGallery(); snapRing(false); }
 }
-$("viewtoggle").addEventListener("click", () => setView(view === "deck" ? "grid" : "deck"));
+document.querySelectorAll("#viewseg button").forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
 
-applyRot(); render(); renderGrid();
+/* ---------- GALLERY ---------- */
+const gring = $("gring"), gstage = $("gstage");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ringRot = 0, ringAnim = null, ringVel = 0;
+
+function ringStep(){ return list.length > 1 ? 360 / list.length : 0; }
+function ringRadius(){
+  const n = list.length;
+  if(n <= 1) return 0;
+  if(n === 2) return 190;
+  const w = Math.min(window.innerWidth * 0.52, 205);
+  return Math.round(Math.max(215, (w / 2 + 26) / Math.tan(Math.PI / n)));
+}
+function centerIndex(){
+  if(!list.length) return -1;
+  const step = ringStep();
+  if(!step) return 0;
+  const k = Math.round(-ringRot / step);
+  return ((k % list.length) + list.length) % list.length;
+}
+function layoutRing(){
+  const n = list.length, step = ringStep(), R = ringRadius();
+  gring.style.transform = `translateZ(${-R}px)`;
+  gring.querySelectorAll(".exhibit").forEach((ex, i) => {
+    const a = i * step + ringRot;
+    const rad = a * Math.PI / 180;
+    const facing = Math.cos(rad);
+    ex.style.transform = `rotateY(${a}deg) translateZ(${R}px)`;
+    const vis = Math.max(0, facing);
+    ex.style.opacity = (0.25 + 0.75 * vis).toFixed(2);
+    ex.style.filter = `brightness(${(0.35 + 0.75 * vis).toFixed(2)})`;
+    ex.dataset.center = (i === centerIndex()) ? "1" : "";
+  });
+  const ci = centerIndex();
+  if(ci >= 0 && list[ci]){
+    $("glabel").innerHTML = list[ci].name + " <span>· " + list[ci].type + " · tap to open</span>";
+  } else $("glabel").textContent = "";
+  $("galempty").classList.toggle("hidden", list.length > 0);
+}
+function renderGallery(){
+  if(ringAnim) cancelAnimationFrame(ringAnim);
+  ringRot = 0; ringVel = 0;
+  gring.innerHTML = list.map(c => `
+    <div class="exhibit" data-id="${c.id}"><div class="excard">
+      <div class="art"><img src="${c.img}" alt="${c.name} photograph" draggable="false">
+      ${c.artist ? '<div class="ribbon">Artist impression</div>' : ''}</div>
+      <div class="exbody"><div class="exname">${c.name}</div>
+      <div class="extype">${c.type}</div>
+      <div class="extier">${c.tier} class</div></div>
+    </div></div>`).join("");
+  gring.querySelectorAll(".exhibit").forEach(ex => applyTheme(ex.querySelector(".excard"), CARDS.find(c => c.id === ex.dataset.id)));
+  layoutRing();
+}
+function ringAnimateTo(target, dur){
+  if(ringAnim) cancelAnimationFrame(ringAnim);
+  if(reduceMotion){ ringRot = target; layoutRing(); return; }
+  const from = ringRot, start = performance.now(); dur = dur || 420;
+  const stepFn = t => {
+    const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
+    ringRot = from + (target - from) * e; layoutRing();
+    if(p < 1) ringAnim = requestAnimationFrame(stepFn);
+  };
+  ringAnim = requestAnimationFrame(stepFn);
+}
+function snapRing(animate = true){
+  const step = ringStep();
+  if(!step){ ringRot = 0; layoutRing(); return; }
+  const target = Math.round(ringRot / step) * step;
+  if(animate) ringAnimateTo(target); else { ringRot = target; layoutRing(); }
+}
+function openFromGallery(i){
+  idx = i; rotY = 0; applyRot(); render(); setView("deck");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+let gdrag = null;
+gstage.addEventListener("pointerdown", e => {
+  if(view !== "gallery") return;
+  gdrag = { x: e.clientX, startRot: ringRot, moved: 0, lastX: e.clientX, lastT: performance.now(), vel: 0 };
+  ringVel = 0;
+  if(ringAnim) cancelAnimationFrame(ringAnim);
+  gstage.setPointerCapture(e.pointerId);
+});
+gstage.addEventListener("pointermove", e => {
+  if(!gdrag) return;
+  const dx = e.clientX - gdrag.x;
+  gdrag.moved = Math.max(gdrag.moved, Math.abs(dx));
+  ringRot = gdrag.startRot + dx * 0.32;
+  const now = performance.now(), dt = now - gdrag.lastT;
+  if(dt > 0){ gdrag.vel = (e.clientX - gdrag.lastX) / dt * 16 * 0.32; gdrag.lastX = e.clientX; gdrag.lastT = now; }
+  layoutRing();
+});
+gstage.addEventListener("pointerup", e => {
+  if(!gdrag) return;
+  const wasDrag = gdrag.moved > 8, vel = gdrag.vel;
+  gdrag = null;
+  if(wasDrag){
+    if(reduceMotion || Math.abs(vel) < 0.4){ snapRing(); return; }
+    ringVel = vel;
+    const glide = () => {
+      ringRot += ringVel; ringVel *= 0.94; layoutRing();
+      if(Math.abs(ringVel) > 0.35) ringAnim = requestAnimationFrame(glide);
+      else snapRing();
+    };
+    ringAnim = requestAnimationFrame(glide);
+    return;
+  }
+  const hit = document.elementFromPoint(e.clientX, e.clientY);
+  const ex = hit && hit.closest(".exhibit");
+  if(!ex) return;
+  const i = list.findIndex(c => c.id === ex.dataset.id);
+  if(i < 0) return;
+  if(i === centerIndex()) openFromGallery(i);
+  else ringAnimateTo(-i * ringStep());
+});
+gstage.addEventListener("pointercancel", () => { gdrag = null; snapRing(); });
+window.addEventListener("resize", () => { if(view === "gallery") layoutRing(); });
+
+applyRot(); render(); renderGrid(); renderGallery();
 </script>
 </body>
 </html>
