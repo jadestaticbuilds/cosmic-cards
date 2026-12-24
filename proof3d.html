@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Cosmic Vault · 3D Proof</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  html, body { height:100%; }
+  body {
+    font-family: "Chakra Petch", system-ui, sans-serif;
+    background:#05060f url('img/room.jpg') center/cover no-repeat fixed;
+    color:#e8ecff; overflow:hidden; height:100dvh;
+    display:flex; flex-direction:column;
+  }
+  .veil { position:fixed; inset:0; background:radial-gradient(ellipse at 50% 42%, rgba(5,6,20,.05), rgba(3,4,12,.55) 78%); pointer-events:none; }
+  header { position:relative; z-index:3; text-align:center; padding:18px 16px 4px; }
+  header h1 { font-size:19px; letter-spacing:.28em; font-weight:700; }
+  header h1 span { color:#39e6c3; }
+  header p { font-size:10px; letter-spacing:.34em; color:#9aa5d9; margin-top:3px; }
+  #stage { position:relative; z-index:2; flex:1 1 auto; min-height:0; touch-action:none; cursor:grab; }
+  #stage:active { cursor:grabbing; }
+  #stage canvas { display:block; position:relative; z-index:1; }
+  #pedestal {
+    position:absolute; z-index:0; left:50%; top:76%; width:min(64vw,300px); height:56px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse at center, rgba(120,220,255,.34) 0%, rgba(90,140,255,.16) 42%, rgba(60,80,220,0) 70%);
+    border-radius:50%; pointer-events:none; filter:blur(2px);
+  }
+  #pedestal::after {
+    content:""; position:absolute; left:16%; right:16%; top:38%; height:22%;
+    background:radial-gradient(ellipse at center, rgba(200,240,255,.5), rgba(200,240,255,0) 70%);
+    border-radius:50%;
+  }
+  #toggle { position:relative; z-index:3; display:flex; gap:10px; justify-content:center; padding:6px 0 2px; }
+  #toggle button {
+    font:inherit; font-size:13px; letter-spacing:.22em; font-weight:700;
+    color:#aeb9ec; background:rgba(16,20,48,.72); border:1px solid rgba(110,130,255,.4);
+    padding:10px 22px; border-radius:8px; cursor:pointer;
+  }
+  #toggle button.on { color:#06121f; background:#39e6c3; border-color:#39e6c3; box-shadow:0 0 18px rgba(57,230,195,.45); }
+  footer { position:relative; z-index:3; text-align:center; padding:10px 26px max(34px, calc(10px + env(safe-area-inset-bottom))); }
+  footer .cap { font-size:12.5px; line-height:1.55; color:#c6cdf5; }
+  footer .sub { font-size:11px; color:#8b96c9; margin-top:3px; }
+  footer .stamp { font-size:10px; letter-spacing:.18em; color:#5f6ca3; margin-top:8px; }
+  #err { color:#ff8f8f; font-size:12px; min-height:14px; }
+</style>
+</head>
+<body>
+<div class="veil"></div>
+<header>
+  <h1>COSMIC <span>VAULT</span></h1>
+  <p>REAL 3D PROOF</p>
+</header>
+
+<div id="stage"><div id="pedestal"></div></div>
+
+<div id="toggle">
+  <button id="btnSaturn" class="on" type="button">SATURN</button>
+  <button id="btnEarth" type="button">EARTH</button>
+</div>
+
+<footer>
+  <div id="err"></div>
+  <div class="cap">Real 3D. Surface maps built from NASA imagery (Solar System Scope, CC BY 4.0).</div>
+  <div class="sub">Drag sideways to spin it yourself. Proof page, not part of the app yet.</div>
+  <div class="stamp">3D PROOF 1</div>
+</footer>
+
+<script type="importmap">{ "imports": { "three": "./three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+
+const stage = document.getElementById('stage');
+const errBox = document.getElementById('err');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+camera.position.set(0, 0.55, 5.4);
+camera.lookAt(0, 0, 0);
+
+const key = new THREE.DirectionalLight(0xfff2df, 2.6);
+key.position.set(3.2, 1.6, 2.6);
+scene.add(key);
+scene.add(new THREE.AmbientLight(0x8899ff, 0.38));
+const rim = new THREE.DirectionalLight(0x6fb7ff, 0.55);
+rim.position.set(-3.4, 0.6, -2.2);
+scene.add(rim);
+
+const loader = new THREE.TextureLoader();
+function loadTex(path) {
+  const t = loader.load(path, undefined, undefined,
+    () => { errBox.textContent = 'A texture failed to load: ' + path; });
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+let hero = null;          // current planet group
+let heroSpin = null;      // inner group that actually rotates on Y
+let current = '';
+
+function disposeGroup(g) {
+  g.traverse(o => {
+    if (o.geometry) o.geometry.dispose();
+    if (o.material) {
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      ms.forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
+    }
+  });
+  scene.remove(g);
+}
+
+function buildSaturn() {
+  const g = new THREE.Group();
+  const spin = new THREE.Group();
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 64, 48),
+    new THREE.MeshStandardMaterial({ map: loadTex('proof/saturn.jpg'), roughness: 1, metalness: 0 })
+  );
+  spin.add(ball);
+
+  const inner = 1.24, outer = 2.28;
+  const ringGeo = new THREE.RingGeometry(inner, outer, 128, 1);
+  const pos = ringGeo.attributes.position, uv = ringGeo.attributes.uv;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    uv.setXY(i, (v.length() - inner) / (outer - inner), 1);
+  }
+  const ring = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({
+    map: loadTex('proof/saturn-ring.png'), transparent: true,
+    side: THREE.DoubleSide, depthWrite: false
+  }));
+  ring.rotation.x = -Math.PI / 2;
+  spin.add(ring);
+
+  spin.rotation.z = 0.10;
+  g.add(spin);
+  g.rotation.set(0.22, 0, 0.14);
+  g.scale.setScalar(0.52);
+  return { g, spin };
+}
+
+function buildEarth() {
+  const g = new THREE.Group();
+  const spin = new THREE.Group();
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(1, 64, 48),
+    new THREE.MeshStandardMaterial({ map: loadTex('proof/earth.jpg'), roughness: 0.92, metalness: 0 })
+  );
+  spin.add(ball);
+
+  const atmo = new THREE.Mesh(
+    new THREE.SphereGeometry(1.16, 64, 48),
+    new THREE.ShaderMaterial({
+      vertexShader: `
+        varying vec3 vN; varying vec3 vW;
+        void main(){ vN = normalize(normalMatrix * normal);
+          vec4 wp = modelMatrix * vec4(position,1.0); vW = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `
+        varying vec3 vN; varying vec3 vW;
+        void main(){
+          vec3 V = normalize(cameraPosition - vW);
+          float f = pow(1.0 - abs(dot(V, normalize(vN))), 3.0);
+          gl_FragColor = vec4(vec3(0.32, 0.56, 1.0) * f * 1.15, f * 0.9);
+        }`,
+      blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, side: THREE.FrontSide
+    })
+  );
+  g.add(atmo);
+  spin.rotation.z = 0.0;
+  g.add(spin);
+  g.rotation.set(0.14, 0, 0.20);
+  return { g, spin };
+}
+
+function setHero(name) {
+  if (hero) disposeGroup(hero);
+  const built = name === 'earth' ? buildEarth() : buildSaturn();
+  hero = built.g; heroSpin = built.spin; current = name;
+  scene.add(hero);
+  document.getElementById('btnSaturn').classList.toggle('on', name === 'saturn');
+  document.getElementById('btnEarth').classList.toggle('on', name === 'earth');
+  userVel = 0;
+}
+document.getElementById('btnSaturn').addEventListener('click', () => setHero('saturn'));
+document.getElementById('btnEarth').addEventListener('click', () => setHero('earth'));
+
+// Drag to spin: horizontal drag adds velocity, eases back to auto-rotation.
+let dragging = false, lastX = 0, userVel = 0;
+const AUTO = 0.09; // rad/s
+stage.addEventListener('pointerdown', e => {
+  dragging = true; lastX = e.clientX; stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e => {
+  if (!dragging || !heroSpin) return;
+  const dx = e.clientX - lastX; lastX = e.clientX;
+  heroSpin.rotation.y += dx * 0.008;
+  userVel = dx * 0.008 * 60;
+});
+function endDrag() { dragging = false; }
+stage.addEventListener('pointerup', endDrag);
+stage.addEventListener('pointercancel', endDrag);
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  renderer.domElement.style.width = '100%';
+  renderer.domElement.style.height = '100%';
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
+
+setHero('saturn');
+resize();
+
+const clock = new THREE.Clock();
+function tick() {
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+  if (hero) {
+    if (!reduced) hero.position.y = Math.sin(t * 0.55) * 0.045;
+    if (heroSpin) {
+      if (!dragging) {
+        userVel *= Math.pow(0.12, dt); // inertia decay
+        if (!reduced || Math.abs(userVel) > 0.02) heroSpin.rotation.y += userVel * dt;
+        if (!reduced) heroSpin.rotation.y += AUTO * dt;
+      }
+    }
+  }
+  renderer.render(scene, camera);
+}
+tick();
+
+window.PROOF = {
+  get name() { return current; },
+  get rotY() { return heroSpin ? heroSpin.rotation.y : 0; },
+  setHero
+};
+</script>
+</body>
+</html>
