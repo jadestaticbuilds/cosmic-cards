@@ -565,6 +565,72 @@
     .gpcta{ width:92px; }
     .gplab{ flex-basis:70px; }
   }
+
+/* ---------- BUILD 12: DOM FAN GALLERY ----------
+   The Three.js ring is retired. The Gallery is now a DOM fan carousel
+   modeled on the techniques in Claude's Cosmic Vault prototype (brought
+   by George, Dec 23, 2026): five cards fanned from a keyframe table,
+   plasma frames as a theme gradient border plus layered drop-shadow
+   glow, elliptical pedestal discs and floor reflections faked in 2D,
+   and a tap-to-inspect tilt overlay. Adapted to a fluid layout (the
+   prototype's fixed scaled stage letterboxes) and the real deck. */
+  .gstage{ touch-action:none; --floor:80%; }
+  #gfan{ position:absolute; inset:0; z-index:3; }
+  .fslot{ position:absolute; left:50%; top:0; transform-origin:50% 100%;
+    will-change:transform, opacity; cursor:pointer; }
+  .fglow{ position:relative; z-index:2; width:100%; height:100%; }
+  .fcard{ position:relative; width:100%; height:100%; overflow:hidden;
+    clip-path:polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+    background:linear-gradient(150deg, var(--ta,#2bffc8) 0%, #150a2e 30%, #0a0618 62%, var(--tb,#ff3df0) 125%);
+    box-shadow:inset 0 0 18px rgba(0,0,0,.55); }
+  .fimgwrap{ position:absolute; inset:7px; overflow:hidden; background:#000;
+    box-shadow:inset 0 0 0 1px rgba(var(--targb,43,255,200),.55), inset 0 0 22px rgba(0,0,0,.55); }
+  .fimgwrap > img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .fimgwrap::after{ content:""; position:absolute; inset:0; pointer-events:none;
+    box-shadow:inset 0 -40px 38px -16px rgba(4,5,14,.92), inset 0 0 0 1px rgba(255,255,255,.05); }
+  .fplate{ position:absolute; left:9px; right:9px; bottom:9px; z-index:3; text-align:center;
+    background:rgba(7,5,22,.88); border:1px solid rgba(var(--targb,43,255,200),.65);
+    padding:7px 6px 8px; box-shadow:0 0 12px rgba(var(--targb,43,255,200),.25), inset 0 0 12px rgba(var(--targb,43,255,200),.12); }
+  .fname{ font-size:16.5px; font-weight:800; letter-spacing:1px; text-transform:uppercase;
+    line-height:1.12; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fname.long{ font-size:13px; }
+  .ftype{ color:var(--ta,#29c7ff); font-size:8.5px; font-weight:700; letter-spacing:2px;
+    text-transform:uppercase; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fpips{ color:var(--ta,#2bffc8); font-size:10px; letter-spacing:3px; margin-top:3px;
+    text-shadow:0 0 6px rgba(var(--targb,43,255,200),.8); }
+  .fped{ position:absolute; z-index:1; left:-7%; right:-7%; top:calc(100% + 1px); height:15%;
+    border-radius:50%; pointer-events:none;
+    background:radial-gradient(closest-side, rgba(255,255,255,.50), rgba(var(--targb,43,255,200),.85) 30%, rgba(10,6,30,.92) 55%, rgba(var(--targb,43,255,200),.70) 72%, rgba(10,6,30,.85) 78%, transparent 84%); }
+  .frefl{ position:absolute; z-index:0; left:5%; right:5%; top:calc(100% + 13%); height:40%;
+    overflow:hidden; pointer-events:none; opacity:.32;
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 92%);
+    mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), transparent 92%); }
+  .freflIn{ position:absolute; left:0; right:0; top:0; height:250%; transform:scaleY(-1);
+    background-size:cover; background-position:center 28%; }
+  /* tap-to-inspect tilt overlay, prototype style */
+  #tilt{ position:fixed; inset:0; z-index:90; background:rgba(4,2,14,.94);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+    perspective:1000px; touch-action:none; padding:20px 16px calc(20px + max(34px, calc(10px + env(safe-area-inset-bottom)))); }
+  #tilt.hidden{ display:none !important; }
+  .tcard{ position:relative; width:min(80vw, 330px, 52dvh); aspect-ratio:5/7; flex:none;
+    transform-style:preserve-3d; will-change:transform;
+    filter:drop-shadow(0 0 26px rgba(var(--targb,43,255,200),.5)) drop-shadow(0 24px 34px rgba(0,0,0,.6)); }
+  .tcard .fcard{ position:absolute; inset:0; }
+  .tface::after{ content:""; position:absolute; inset:0; z-index:6; pointer-events:none;
+    background:linear-gradient(115deg, transparent 35%, rgba(255,255,255,.20) 50%, transparent 65%) var(--x,50%) 0 / 250% 100% no-repeat; }
+  .tcard .fname{ font-size:21px; } .tcard .fname.long{ font-size:16.5px; }
+  .tcard .ftype{ font-size:10.5px; } .tcard .fpips{ font-size:12px; }
+  .thint{ color:var(--dim); font-size:11px; letter-spacing:2px; text-transform:uppercase; flex:none; }
+  .tactions{ display:flex; gap:10px; flex:none; }
+  .tactions .btn{ font-size:14.5px; padding:11px 20px; }
+  @keyframes tpop{ from{ transform:rotateY(320deg) scale(.3); filter:brightness(3.2); } }
+  .tcard.tpop{ animation:tpop .8s cubic-bezier(.2,.8,.2,1); }
+  @media (prefers-reduced-motion: reduce){ .tcard.tpop{ animation:none; } }
+  /* Build 12 trim: 10px of panel/brand/chip spacing returns to the stage
+     so the scene share holds >= 0.56 at 892 as well as 915 */
+  .brandrow{ margin-bottom:4px; }
+  .chips{ margin-bottom:4px; }
+  .gpanel{ margin-top:6px; padding-top:8px; padding-bottom:8px; }
 </style>
 </head>
 <body>
@@ -574,7 +640,7 @@
     <div class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path><circle cx="12" cy="12" r="2.6"></circle></svg></div>
     <div class="brandtxt">
       <div class="brandname">Cosmic <b>Vault</b></div>
-      <div class="brandsub stamp">Build 11 · Reference UI</div>
+      <div class="brandsub stamp">Build 12 · Fan Gallery</div>
     </div>
     <div class="hudpills"><span class="hudpill" id="hudtotal"><b>54</b> cards</span><span class="hudpill alt" id="hudpos">01 / 54</span></div>
     <button class="gearbtn" id="gearbtn" aria-label="Deck tools, search and shuffle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"></path></svg></button>
@@ -607,10 +673,9 @@
       <div class="groom" aria-hidden="true"></div>
       <div class="gstarwrap" id="gstarwrap"><div class="gstars far"></div><div class="gstars"></div><div class="gstars near"></div></div>
       <div class="gdeco" aria-hidden="true"></div>
-      <div id="g3d" aria-hidden="true"></div>
       <div class="gpool" aria-hidden="true"></div>
       <div class="gfloorring r1" aria-hidden="true"></div><div class="gfloorring r2" aria-hidden="true"></div><div class="gfloorring r3" aria-hidden="true"></div>
-      <div class="gring" id="gring"></div>
+      <div id="gfan"></div>
       <div class="gfloorfx" aria-hidden="true"></div>
       <span class="hudc tl"></span><span class="hudc tr"></span><span class="hudc bl"></span><span class="hudc br"></span>
       <span class="hudtick tc"></span><span class="hudtick bc"></span><span class="hudtick lc"></span><span class="hudtick rc"></span>
@@ -637,6 +702,21 @@
     <div class="empty hidden" id="gridempty">No cards match. Try another word, or clear the filter.</div>
   </div>
 
+</div>
+
+
+<div id="tilt" class="hidden" role="dialog" aria-modal="true" aria-label="Inspect card">
+  <div class="tcard" id="tcard">
+    <div class="fcard tface">
+      <div class="fimgwrap"><img id="timg" alt="" draggable="false">
+        <div class="ribbon hidden" id="tribbon">Artist impression</div>
+        <div class="tier" id="ttier"></div>
+        <div class="fplate"><div class="fname" id="tname"></div><div class="ftype" id="ttype"></div><div class="fpips" id="tpips"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="thint">Drag to tilt the card</div>
+  <div class="tactions"><button class="btn" id="tdeck">Open in Deck</button><button class="btn viewbtn" id="tclose">Close</button></div>
 </div>
 
 <nav class="bottomnav" id="viewseg" aria-label="Cosmic Cards views">
@@ -1381,8 +1461,7 @@ function setView(v){
   $("galleryview").classList.toggle("hidden", v !== "gallery");
   document.querySelectorAll("#viewseg button[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   if(v === "grid") renderGrid();
-  if(v === "gallery"){ tryInit3D(); renderGallery(); snapRing(false); }
-  if(window.G3D) window.G3D.setActive(v === "gallery" && use3D);
+  if(v === "gallery"){ renderGallery(); }
 }
 document.querySelectorAll("#viewseg button[data-v]").forEach(b => b.addEventListener("click", () => setView(b.dataset.v)));
 function toggleSearch(focusIt){
@@ -1390,92 +1469,166 @@ function toggleSearch(focusIt){
   const show = row.classList.contains("hidden");
   row.classList.toggle("hidden", !show);
   if(show && focusIt) $("search").focus();
-  if(window.G3D) window.G3D.setActive(view === "gallery" && use3D);
+  if(view === "gallery") requestAnimationFrame(() => renderFan());
 }
 $("navsearch").addEventListener("click", () => toggleSearch(true));
 $("gearbtn").addEventListener("click", () => toggleSearch(false));
 
-/* ---------- GALLERY ---------- */
-const gring = $("gring"), gstage = $("gstage");
+/* ---------- GALLERY: DOM FAN (Build 12) ----------
+   The Three.js ring is retired. This fan carousel is modeled on the
+   techniques in Claude's Cosmic Vault prototype that George brought on
+   Dec 23, 2026: cards positioned from a keyframe table (offset, drop,
+   scale, rotateY), plasma frames as a theme gradient border with
+   layered drop-shadow glow on a wrapper (so the glow follows the
+   chamfered clip shape), elliptical pedestal discs and floor
+   reflections faked in 2D, and a tap-to-inspect tilt overlay.
+   Adapted, not copied: the prototype's fixed 896x1855 stage scaled to
+   fit letterboxes on real phones, so this fan is fluid, measured from
+   the stage itself; and where the prototype ran 8 demo cards with
+   invented game numbers, this runs the real 54-card deck, real photos
+   and real stats, with a recycled pool of 9 DOM slots (offsets -4..+4)
+   so the full deck is never heavy DOM at once. */
+const gfan = $("gfan"), gstage = $("gstage");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let use3D = false;
-function tryInit3D(){
-  if(use3D || !window.G3D) return;
-  let okInit = false;
-  try{ okInit = window.G3D.init(gstage, () => ringRot, $("reticle"), $("hudarc")); }catch(e){ okInit = false; }
-  if(okInit){
-    use3D = true;
-    gstage.classList.add("webgl");
-    renderGallery();
-    if(view === "gallery") window.G3D.setActive(true);
-  }
-}
-window.addEventListener("three-ready", tryInit3D);
-let ringRot = 0, ringAnim = null, ringVel = 0, lastCenter = -2;
+let fanPos = 0, fanAnim = null, fanCenter = -2;
+let fanGeom = { W: 160, H: 224, floorY: 380, cx: 190 };
+const FAN_SLOTS = 9;
+let fanEls = [];
 
-function ringStep(){ return list.length > 1 ? 360 / list.length : 0; }
-function ringRadius(){
-  const n = list.length;
-  if(n <= 1) return 0;
-  if(n === 2) return 205;
-  const w = Math.min(window.innerWidth * 0.64, 252);
-  return Math.round(Math.max(300, (w / 2 - 10) / Math.tan(Math.PI / n)));
-}
-function centerIndex(){
-  if(!list.length) return -1;
-  const step = ringStep();
-  if(!step) return 0;
-  const k = Math.round(-ringRot / step);
-  return ((k % list.length) + list.length) % list.length;
-}
-function layoutRing(){
-  const n = list.length, step = ringStep(), R = ringRadius();
-  gring.style.transform = `translateZ(${-R}px)`;
-  gring.querySelectorAll(".exhibit").forEach((ex, i) => {
-    const a = i * step + ringRot;
-    const rad = a * Math.PI / 180;
-    const facing = Math.cos(rad);
-    const vis = Math.max(0, facing);
-    const sc = 0.93 + 0.13 * vis * vis;
-    ex.style.transform = `rotateY(${a}deg) translateZ(${R}px) scale(${sc.toFixed(3)})`;
-    ex.style.opacity = (0.25 + 0.75 * vis).toFixed(2);
-    ex.style.filter = `brightness(${(0.35 + 0.75 * vis).toFixed(2)})`;
-    ex.dataset.center = (i === centerIndex()) ? "1" : "";
-  });
-  if(!reduceMotion){
-    const wrap = $("gstarwrap");
-    if(wrap) wrap.style.transform = `translate3d(${(((ringRot % 360) + 360) % 360 * -0.03).toFixed(1)}px, 0, 0)`;
+/* keyframes: [|offset|, dx in card widths, dy in card heights, scale,
+   rotateY deg, opacity, brightness] — interpolated piecewise-linearly */
+const FAN_KEYS = [
+  [0, 0, 0, 1, 0, 1, 1],
+  [1, 0.84, 0.06, 0.74, 18, 1, 0.80],
+  [2, 1.34, 0.13, 0.56, 30, 0.92, 0.58],
+  [3, 1.74, 0.20, 0.44, 38, 0, 0.40]
+];
+function fanKey(o){
+  const a = Math.abs(o), sgn = o < 0 ? -1 : 1;
+  let k0 = FAN_KEYS[FAN_KEYS.length - 1], k1 = k0;
+  for(let i = 0; i < FAN_KEYS.length - 1; i++){
+    if(a >= FAN_KEYS[i][0] && a <= FAN_KEYS[i + 1][0]){ k0 = FAN_KEYS[i]; k1 = FAN_KEYS[i + 1]; break; }
   }
-  const ci = centerIndex();
-  const reticle = $("reticle");
+  const span = (k1[0] - k0[0]) || 1, f = Math.min(1, Math.max(0, (a - k0[0]) / span));
+  const L = j => k0[j] + (k1[j] - k0[j]) * f;
+  return { dx: sgn * L(1), dy: L(2), s: L(3), ry: -sgn * L(4), op: L(5), br: L(6) };
+}
+function fanMeasure(){
+  const r = gstage.getBoundingClientRect();
+  if(r.width < 40 || r.height < 40) return;
+  let W = Math.min(r.width * 0.42, r.height * 0.60 / 1.4);
+  let H = W * 1.4;
+  fanGeom = { W, H, floorY: r.height * 0.80, cx: r.width / 2 };
+}
+function fanPips(c){
+  const filled = c.tier === "OMEGA" ? 5 : c.tier === "APEX" ? 4 : 3;
+  return "◆".repeat(filled) + "◇".repeat(5 - filled);
+}
+function fillFanEl(el, c){
+  applyTheme(el, c);
+  el.querySelector("img").src = c.img;
+  el.querySelector("img").alt = c.name + " photograph";
+  el.querySelector(".fribbon").classList.toggle("hidden", !c.artist);
+  el.querySelector(".ftier").textContent = c.tier + " class";
+  const nm = el.querySelector(".fname");
+  nm.textContent = c.name;
+  nm.classList.toggle("long", c.name.length > 13);
+  el.querySelector(".ftype").textContent = c.type + " // " + c.tier + " class";
+  el.querySelector(".fpips").textContent = fanPips(c);
+  el.querySelector(".freflIn").style.backgroundImage = `url("${c.img}")`;
+}
+function fanBuild(){
+  gfan.innerHTML = "";
+  fanEls = [];
+  for(let s = 0; s < FAN_SLOTS; s++){
+    const el = document.createElement("div");
+    el.className = "fslot";
+    el.innerHTML = `<div class="frefl" aria-hidden="true"><div class="freflIn"></div></div>
+      <div class="fped" aria-hidden="true"></div>
+      <div class="fglow"><div class="fcard">
+        <div class="fimgwrap"><img alt="" draggable="false">
+          <div class="ribbon fribbon hidden">Artist impression</div>
+          <div class="tier ftier"></div>
+          <div class="fplate"><div class="fname"></div>
+          <div class="ftype"></div>
+          <div class="fpips"></div></div>
+        </div>
+      </div></div>`;
+    el._wi = -1;
+    gfan.appendChild(el);
+    fanEls.push(el);
+  }
+}
+function renderFan(){
+  const n = list.length;
+  fanMeasure();
+  const { W, H, floorY } = fanGeom;
+  const cIdx = Math.round(fanPos);
+  fanEls.forEach((el, s) => {
+    const slotOff = s - (FAN_SLOTS - 1) / 2;
+    const ci = cIdx + slotOff;
+    const o = ci - fanPos;
+    let wi = -1;
+    if(n > 0){
+      if(ci >= 0 && ci < n) wi = ci;
+      else if(n > FAN_SLOTS) wi = ((ci % n) + n) % n;
+    }
+    if(wi < 0 || Math.abs(o) > 3.05){
+      el.style.opacity = "0";
+      el.style.pointerEvents = "none";
+      el._wi = -1;
+      return;
+    }
+    if(el._wi !== wi){ fillFanEl(el, list[wi]); el._wi = wi; el.dataset.wi = wi; }
+    const k = fanKey(o);
+    const rgb = el.style.getPropertyValue("--targb") || "43,255,200";
+    const glow = Math.max(0.25, 1 - Math.abs(o) * 0.28);
+    el.style.width = W + "px";
+    el.style.height = H + "px";
+    el.style.marginLeft = (-W / 2) + "px";
+    el.style.top = (floorY - H) + "px";
+    el.style.zIndex = String(20 - Math.round(Math.abs(o) * 2));
+    el.style.opacity = k.op.toFixed(2);
+    el.style.pointerEvents = "auto";
+    el.style.transform = `translate(${(k.dx * W).toFixed(1)}px, ${(k.dy * H).toFixed(1)}px) perspective(900px) rotateY(${k.ry.toFixed(1)}deg) scale(${k.s.toFixed(3)})`;
+    el.style.filter = `brightness(${k.br.toFixed(2)})`;
+    const glowEl = el.querySelector(".fglow");
+    glowEl.style.filter = `drop-shadow(0 0 ${(7 * glow).toFixed(1)}px rgba(${rgb},.9)) drop-shadow(0 0 ${(26 * glow).toFixed(1)}px rgba(${rgb},.5))`;
+    el.querySelector(".frefl").style.opacity = (0.32 * Math.max(0, 1 - Math.abs(o) * 0.45)).toFixed(2);
+  });
+  const ci = n ? ((cIdx % n) + n) % n : -1;
   if(ci >= 0 && list[ci]){
-    applyTheme(gstage, list[ci]); applyTheme(reticle, list[ci]); applyTheme(document.documentElement, list[ci]);
-    reticle.classList.remove("hidden");
-    if(ci !== lastCenter){
-      lastCenter = ci;
-      $("greadout").innerHTML = "<span>Target //</span> " + list[ci].name + " · " + list[ci].type + " · " + String(ci + 1).padStart(2, "0") + " / " + list.length;
+    const c = list[ci];
+    applyTheme(gstage, c);
+    applyTheme(document.documentElement, c);
+    const arc = $("hudarc");
+    arc.style.width = (W * 1.55) + "px";
+    arc.style.left = fanGeom.cx + "px";
+    arc.style.top = (floorY - H / 2) + "px";
+    if(!reduceMotion){
+      const wrap = $("gstarwrap");
+      if(wrap) wrap.style.transform = `translate3d(${(-((fanPos % 1 + 1) % 1) * 7).toFixed(1)}px, 0, 0)`;
+    }
+    if(ci !== fanCenter){
+      fanCenter = ci;
+      $("greadout").innerHTML = "<span>Target //</span> " + c.name + " · " + c.type + " · " + String(ci + 1).padStart(2, "0") + " / " + n;
       updatePanel(ci);
     }
-  } else { reticle.classList.add("hidden"); $("gpanel").classList.add("hidden"); if(lastCenter !== -1){ lastCenter = -1; $("greadout").textContent = ""; } }
-  $("galempty").classList.toggle("hidden", list.length > 0);
+  } else if(fanCenter !== -1){
+    fanCenter = -1;
+    $("greadout").textContent = "";
+    $("gpanel").classList.add("hidden");
+  }
+  $("galempty").classList.toggle("hidden", n > 0);
 }
 function renderGallery(){
-  if(ringAnim) cancelAnimationFrame(ringAnim);
-  ringRot = 0; ringVel = 0; lastCenter = -2;
-  if(use3D && window.G3D){ window.G3D.setCards(list); layoutRing(); return; }
-  gring.innerHTML = list.map(c => {
-    const card = `<div class="excard">
-      <div class="art"><img src="${c.img}" alt="${c.name} photograph" draggable="false">
-      ${c.artist ? '<div class="ribbon">Artist impression</div>' : ''}</div>
-      <div class="exbody"><div class="exname">${c.name}</div>
-      <div class="extype">${c.type}</div>
-      <div class="extier">${c.tier} class</div></div>
-    </div>`;
-    return `<div class="exhibit" data-id="${c.id}">${card}<div class="exrefl" aria-hidden="true">${card}</div></div>`;
-  }).join("");
-  gring.querySelectorAll(".exhibit").forEach(ex => applyTheme(ex, CARDS.find(c => c.id === ex.dataset.id)));
-  layoutRing();
+  if(fanAnim) cancelAnimationFrame(fanAnim);
+  fanPos = 0; fanCenter = -2;
+  if(!fanEls.length) fanBuild();
+  fanEls.forEach(el => { el._wi = -1; });
+  renderFan();
 }
+
 function updatePanel(i){
   const c = list[i]; if(!c) return;
   const panel = $("gpanel");
@@ -1504,727 +1657,136 @@ function updatePanel(i){
   $("hudpos").textContent = String(i + 1).padStart(2, "0") + " / " + list.length;
   $("gpview").onclick = () => openFromGallery(i);
 }
-function ringAnimateTo(target, dur){
-  if(ringAnim) cancelAnimationFrame(ringAnim);
-  if(reduceMotion){ ringRot = target; layoutRing(); return; }
-  const from = ringRot, start = performance.now(); dur = dur || 420;
+function fanAnimateTo(target, dur){
+  if(fanAnim) cancelAnimationFrame(fanAnim);
+  if(reduceMotion){ fanPos = target; renderFan(); return; }
+  const from = fanPos, start = performance.now(); dur = dur || 420;
   const stepFn = t => {
     const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
-    ringRot = from + (target - from) * e; layoutRing();
-    if(p < 1) ringAnim = requestAnimationFrame(stepFn);
+    fanPos = from + (target - from) * e; renderFan();
+    if(p < 1) fanAnim = requestAnimationFrame(stepFn);
   };
-  ringAnim = requestAnimationFrame(stepFn);
+  fanAnim = requestAnimationFrame(stepFn);
 }
-function snapRing(animate = true){
-  const step = ringStep();
-  if(!step){ ringRot = 0; layoutRing(); return; }
-  const target = Math.round(ringRot / step) * step;
-  if(animate) ringAnimateTo(target); else { ringRot = target; layoutRing(); }
+function snapFan(animate = true){
+  const target = Math.round(fanPos);
+  if(animate) fanAnimateTo(target); else { fanPos = target; renderFan(); }
+}
+function fanGoTo(wi){
+  const n = list.length;
+  if(!n) return;
+  const base = Math.round(fanPos);
+  let d = ((wi - base) % n + n) % n;
+  if(d > n / 2) d -= n;
+  fanAnimateTo(base + d);
 }
 function openFromGallery(i){
   idx = i; rotY = 0; applyRot(); render(); setView("deck");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
-$("gprev").addEventListener("click", () => { const s = ringStep(); if(s) ringAnimateTo(Math.round(ringRot / s) * s + s); });
-$("gnext").addEventListener("click", () => { const s = ringStep(); if(s) ringAnimateTo(Math.round(ringRot / s) * s - s); });
-let gdrag = null;
+$("gprev").addEventListener("click", () => { if(list.length) fanAnimateTo(Math.round(fanPos) - 1); });
+$("gnext").addEventListener("click", () => { if(list.length) fanAnimateTo(Math.round(fanPos) + 1); });
+
+/* fan drag: horizontal drag moves the fan continuously, release glides
+   with inertia and snaps; a clean tap centers a side card or opens the
+   tilt overlay on the center card (prototype behavior) */
+let fdrag = null;
 gstage.addEventListener("pointerdown", e => {
   if(view !== "gallery") return;
   if(e.target.closest(".garrow")) return;
-  gdrag = { x: e.clientX, startRot: ringRot, moved: 0, lastX: e.clientX, lastT: performance.now(), vel: 0 };
-  ringVel = 0;
-  if(ringAnim) cancelAnimationFrame(ringAnim);
+  if(!$("tilt").classList.contains("hidden")) return;
+  fdrag = { x: e.clientX, startPos: fanPos, moved: 0, lastX: e.clientX, lastT: performance.now(), vel: 0 };
+  if(fanAnim) cancelAnimationFrame(fanAnim);
   gstage.setPointerCapture(e.pointerId);
 });
 gstage.addEventListener("pointermove", e => {
-  if(!gdrag) return;
-  const dx = e.clientX - gdrag.x;
-  gdrag.moved = Math.max(gdrag.moved, Math.abs(dx));
-  ringRot = gdrag.startRot + dx * 0.32;
-  const now = performance.now(), dt = now - gdrag.lastT;
-  if(dt > 0){ gdrag.vel = (e.clientX - gdrag.lastX) / dt * 16 * 0.32; gdrag.lastX = e.clientX; gdrag.lastT = now; }
-  layoutRing();
+  if(!fdrag) return;
+  const dx = e.clientX - fdrag.x;
+  fdrag.moved = Math.max(fdrag.moved, Math.abs(dx));
+  const spacing = fanGeom.W * 0.84;
+  fanPos = fdrag.startPos - dx / spacing;
+  const now = performance.now(), dt = now - fdrag.lastT;
+  if(dt > 0){ fdrag.vel = -(e.clientX - fdrag.lastX) / spacing * (16 / dt); fdrag.lastX = e.clientX; fdrag.lastT = now; }
+  renderFan();
 });
 gstage.addEventListener("pointerup", e => {
-  if(!gdrag) return;
-  const wasDrag = gdrag.moved > 8, vel = gdrag.vel;
-  gdrag = null;
+  if(!fdrag) return;
+  const wasDrag = fdrag.moved > 8, vel = fdrag.vel;
+  fdrag = null;
   if(wasDrag){
-    if(reduceMotion || Math.abs(vel) < 0.4){ snapRing(); return; }
-    ringVel = vel;
+    if(reduceMotion || Math.abs(vel) < 0.01){ snapFan(); return; }
+    let v = vel;
     const glide = () => {
-      ringRot += ringVel; ringVel *= 0.94; layoutRing();
-      if(Math.abs(ringVel) > 0.35) ringAnim = requestAnimationFrame(glide);
-      else snapRing();
+      fanPos += v; v *= 0.94; renderFan();
+      if(Math.abs(v) > 0.008) fanAnim = requestAnimationFrame(glide);
+      else snapFan();
     };
-    ringAnim = requestAnimationFrame(glide);
+    fanAnim = requestAnimationFrame(glide);
     return;
   }
-  let i = -1;
-  if(use3D && window.G3D){
-    i = window.G3D.pick(e.clientX, e.clientY);
-    if(i < 0) return;
-  } else {
-    const hit = document.elementFromPoint(e.clientX, e.clientY);
-    const ex = hit && hit.closest(".exhibit");
-    if(!ex) return;
-    i = list.findIndex(c => c.id === ex.dataset.id);
-    if(i < 0) return;
-  }
-  if(i === centerIndex()) openFromGallery(i);
-  else ringAnimateTo(-i * ringStep());
+  const hit = document.elementFromPoint(e.clientX, e.clientY);
+  const slot = hit && hit.closest(".fslot");
+  if(!slot || slot._wi < 0) return;
+  const wi = slot._wi;
+  if(wi === ((Math.round(fanPos) % list.length) + list.length) % list.length) openTilt(wi);
+  else fanGoTo(wi);
 });
-gstage.addEventListener("pointercancel", () => { gdrag = null; snapRing(); });
-window.addEventListener("resize", () => { if(view === "gallery") layoutRing(); });
+gstage.addEventListener("pointercancel", () => { fdrag = null; snapFan(); });
+if(window.ResizeObserver){
+  new ResizeObserver(() => { if(view === "gallery") renderFan(); }).observe(gstage);
+}
+window.addEventListener("resize", () => { if(view === "gallery") renderFan(); });
+document.addEventListener("keydown", e => {
+  if(view !== "gallery") return;
+  if(!$("tilt").classList.contains("hidden")){ if(e.key === "Escape") closeTilt(); return; }
+  if(e.key === "ArrowLeft") fanAnimateTo(Math.round(fanPos) - 1);
+  if(e.key === "ArrowRight") fanAnimateTo(Math.round(fanPos) + 1);
+});
+
+/* ---------- TILT-TO-INSPECT OVERLAY (prototype technique) ---------- */
+let tiltIdx = -1, tiltDrag = false;
+function openTilt(i){
+  const c = list[i];
+  if(!c) return;
+  tiltIdx = i;
+  const tc = $("tcard");
+  applyTheme(tc, c);
+  $("timg").src = c.img;
+  $("timg").alt = c.name + " photograph";
+  $("tribbon").classList.toggle("hidden", !c.artist);
+  $("ttier").textContent = c.tier + " class";
+  const nm = $("tname");
+  nm.textContent = c.name;
+  nm.classList.toggle("long", c.name.length > 13);
+  $("ttype").textContent = c.type + " // " + c.tier + " class";
+  $("tpips").textContent = fanPips(c);
+  tc.style.transform = "";
+  tc.style.setProperty("--x", "50%");
+  $("tilt").classList.remove("hidden");
+  tc.classList.remove("tpop");
+  void tc.offsetWidth;
+  if(!reduceMotion) tc.classList.add("tpop");
+  $("tclose").focus();
+}
+function closeTilt(){ $("tilt").classList.add("hidden"); }
+$("tclose").addEventListener("click", closeTilt);
+$("tdeck").addEventListener("click", () => { const i = tiltIdx; closeTilt(); if(i >= 0) openFromGallery(i); });
+let tiltDownSelf = false;
+$("tilt").addEventListener("click", e => { if(e.target === $("tilt") && tiltDownSelf) closeTilt(); });
+function tiltApply(e){
+  const tc = $("tcard"), r = tc.getBoundingClientRect();
+  const nx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+  const ny = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+  tc.style.transform = `rotateY(${(nx * 26).toFixed(1)}deg) rotateX(${(-ny * 20).toFixed(1)}deg)`;
+  tc.style.setProperty("--x", (50 - nx * 55) + "%");
+}
+$("tilt").addEventListener("pointerdown", e => { tiltDrag = true; tiltDownSelf = (e.target === $("tilt")); });
+window.addEventListener("pointerup", () => { tiltDrag = false; });
+$("tilt").addEventListener("pointermove", e => { if(tiltDrag || e.pointerType === "mouse") tiltApply(e); });
 
 applyRot(); render(); renderGrid(); renderGallery();
 </script>
-<script type="module">
-import * as THREE from './three.module.js';
-window.__THREE = THREE;
 
-/* ---------- GALLERY 3D: a real rendered room (Build 6, blueprint framing) ----------
-   Cards are 3D slabs with canvas-generated faces in a dark circular room:
-   glossy floor with mirrored card reflections, theme glow pool, overhead
-   ring lights, starfield dome. Bloom is faked with additive glow sprites
-   and bright emissive-style materials (no postprocessing chain, for phone
-   performance). If anything here fails, window.G3D stays unset and the
-   CSS gallery remains the live path.
-   Build 6 framing: the camera sits OUTSIDE the front of the ring looking
-   at its arc, and its distance is derived from the stage aspect at runtime
-   so the centered card holds the blueprint proportions (about 41% of stage
-   width, 44% of stage height) on any phone. The reticle is projected onto
-   the centered card every frame. G3D.measure() reports the composition
-   numbers the ship gate checks. */
-const THEMES_REF = (typeof THEMES !== 'undefined') ? THEMES : {};
-
-window.G3D = (() => {
-  const CW = 2.5, CH = 3.5, LIFT = 0.10;
-  const CAM_Y = 1.6, LOOK_Y = 2.2, CEIL_Y = 7.2, CEIL_R = 2.0;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let inited = false, active = false;
-  let stage = null, getRot = null, reticleEl = null, hudarcEl = null;
-  let renderer, scene, camera, raycaster;
-  let ringGroup, ceilGroup, stars, poolMat, ceilThemeMat, poolMesh = null;
-  let floorMats = [], floorScales = [];
-  const built = {};
-  let pickMeshes = [], curCards = [], radius = 5.4, stepDeg = 30, lastCenter = -1;
-  let camDist = 9, lastMeasure = null;
-  let glowTex = null, slabGeo, rimGeo, reflGeo, pedGeo, pedRingGeo;
-
-  function radialGlowTex(){
-    const c = document.createElement('canvas'); c.width = c.height = 256;
-    const x = c.getContext('2d');
-    const g = x.createRadialGradient(128,128,0,128,128,128);
-    g.addColorStop(0, 'rgba(255,255,255,0.85)');
-    g.addColorStop(0.35, 'rgba(255,255,255,0.32)');
-    g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g; x.fillRect(0,0,256,256);
-    return new THREE.CanvasTexture(c);
-  }
-  function floorTexMake(){
-    const c = document.createElement('canvas'); c.width = c.height = 512;
-    const x = c.getContext('2d');
-    const g = x.createRadialGradient(256,256,0,256,256,256);
-    g.addColorStop(0, '#0a1322'); g.addColorStop(0.55, '#060a14'); g.addColorStop(1, '#02030a');
-    x.fillStyle = g; x.fillRect(0,0,512,512);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  }
-  function domeTexMake(){
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
-    const x = c.getContext('2d');
-    const g = x.createLinearGradient(0,0,0,512);
-    g.addColorStop(0, '#0a1128'); g.addColorStop(0.5, '#05070f'); g.addColorStop(1, '#02030a');
-    x.fillStyle = g; x.fillRect(0,0,1024,512);
-    const blob = (bx, by, r, col) => {
-      const rg = x.createRadialGradient(bx,by,0,bx,by,r);
-      rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
-      x.fillStyle = rg; x.fillRect(bx-r, by-r, r*2, r*2);
-    };
-    blob(512, 60, 340, 'rgba(124,77,255,0.20)');
-    blob(120, 210, 260, 'rgba(255,61,240,0.10)');
-    blob(910, 230, 280, 'rgba(41,199,255,0.12)');
-    blob(700, 120, 200, 'rgba(43,255,200,0.07)');
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  }
-
-  function drawFace(rec){
-    const { canvas, card, theme } = rec;
-    const x = canvas.getContext('2d');
-    const W = 512, H = 717;
-    /* deterministic jitter seed from the card id: the plasma edge looks
-       irregular and alive, but a face redraws identically every time */
-    let seed = 7;
-    for(const ch of card.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-    const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-    const mixW = (hex, f) => {
-      const n = parseInt(hex.slice(1), 16);
-      const r = Math.round(((n >> 16) & 255) + (255 - ((n >> 16) & 255)) * f);
-      const g = Math.round(((n >> 8) & 255) + (255 - ((n >> 8) & 255)) * f);
-      const b = Math.round((n & 255) + (255 - (n & 255)) * f);
-      return `rgb(${r},${g},${b})`;
-    };
-    /* base */
-    x.fillStyle = '#04060c'; x.fillRect(0, 0, W, H);
-    /* FULL-BLEED photo: fills the face inside the plasma padding, with a
-       dark gradient band at the bottom carrying the name (reference) */
-    const px = 16, py = 16, pw = W - 32, ph = H - 32;
-    x.save(); x.beginPath(); x.rect(px, py, pw, ph); x.clip();
-    if(rec.img && rec.img.naturalWidth){
-      const ir = rec.img.naturalWidth / rec.img.naturalHeight, r = pw / ph;
-      let dw, dh;
-      if(ir > r){ dh = ph; dw = ph * ir; } else { dw = pw; dh = pw / ir; }
-      x.drawImage(rec.img, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
-    } else {
-      const g0 = x.createLinearGradient(0, 0, W, H);
-      g0.addColorStop(0, '#0d1526'); g0.addColorStop(1, '#070b16');
-      x.fillStyle = g0; x.fillRect(px, py, pw, ph);
-    }
-    const band = x.createLinearGradient(0, H - 300, 0, H);
-    band.addColorStop(0, 'rgba(4,6,12,0)');
-    band.addColorStop(0.45, 'rgba(4,6,12,0.55)');
-    band.addColorStop(0.75, 'rgba(4,6,12,0.92)');
-    band.addColorStop(1, 'rgba(4,6,12,0.98)');
-    x.fillStyle = band; x.fillRect(px, py, pw, ph);
-    x.restore();
-    if(card.artist){
-      x.fillStyle = 'rgba(5,7,15,0.85)'; x.fillRect(px + 12, py + 12, 176, 32);
-      x.strokeStyle = 'rgba(255,195,92,0.7)'; x.lineWidth = 1.5; x.strokeRect(px + 12, py + 12, 176, 32);
-      x.fillStyle = '#ffc35c'; x.font = '800 15px "Segoe UI", system-ui, sans-serif';
-      x.fillText('ARTIST IMPRESSION', px + 21, py + 33);
-    }
-    /* PLASMA EDGE (Copilot's layering): the frame lives in the padding
-       around the photo so its glow is never clipped by the texture edge.
-       Pass 1 wide and faint, pass 2 narrower and brighter, pass 3 a hot
-       core with white mixed in. Segmented strokes with seeded jitter
-       give the irregular energy feel instead of a flat neon line. */
-    const plasma = (inset, width, style, alpha, blur, jitter) => {
-      x.save();
-      x.globalAlpha = alpha; x.strokeStyle = style; x.lineWidth = width;
-      x.shadowColor = theme.a; x.shadowBlur = blur; x.lineCap = 'round';
-      const seg = 26, x0 = inset, y0 = inset, x1 = W - inset, y1 = H - inset;
-      const pt = (t) => { /* t walks the perimeter 0..1 */
-        const per = 2 * ((x1 - x0) + (y1 - y0)); let d = t * per;
-        if(d < x1 - x0) return [x0 + d, y0];
-        d -= x1 - x0; if(d < y1 - y0) return [x1, y0 + d];
-        d -= y1 - y0; if(d < x1 - x0) return [x1 - d, y1];
-        d -= x1 - x0; return [x0, y1 - d];
-      };
-      x.beginPath();
-      for(let i = 0; i <= seg; i++){
-        const [vx, vy] = pt(i / seg);
-        const jx = (rnd() - 0.5) * jitter, jy = (rnd() - 0.5) * jitter;
-        if(i === 0) x.moveTo(vx + jx, vy + jy); else x.lineTo(vx + jx, vy + jy);
-      }
-      x.closePath(); x.stroke(); x.restore();
-    };
-    plasma(15, 15, theme.a, 0.20, 26, 3.2);
-    plasma(15, 7, theme.a, 0.50, 16, 2.0);
-    plasma(15, 2.6, mixW(theme.a, 0.55), 0.95, 10, 1.1);
-    /* inner hairline in the second theme color, plus corner sparks */
-    x.save(); x.globalAlpha = 0.75; x.strokeStyle = theme.b; x.lineWidth = 1.6;
-    x.strokeRect(27, 27, W - 54, H - 54); x.restore();
-    x.fillStyle = mixW(theme.a, 0.4);
-    [[15,15],[W-15,15],[15,H-15],[W-15,H-15]].forEach(([cx, cy]) => {
-      x.save(); x.translate(cx, cy); x.rotate(Math.PI / 4); x.fillRect(-6, -6, 12, 12); x.restore();
-    });
-    /* bottom band text: NAME, TYPE // TIER, diamond pips */
-    const name = card.name.toUpperCase();
-    let fs = 52;
-    x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif';
-    while(x.measureText(name).width > W - 76 && fs > 22){ fs -= 3; x.font = '800 ' + fs + 'px "Segoe UI", system-ui, sans-serif'; }
-    x.save(); x.shadowColor = 'rgba(0,0,0,0.9)'; x.shadowBlur = 10;
-    x.fillStyle = '#f2f8ff'; x.fillText(name, 38, 606); x.restore();
-    try{ x.letterSpacing = '6px'; }catch(e){}
-    x.font = '700 22px "Segoe UI", system-ui, sans-serif';
-    x.fillStyle = theme.a;
-    x.fillText(card.type + ' // ' + card.tier + ' CLASS', 38, 646);
-    try{ x.letterSpacing = '0px'; }catch(e){}
-    const filled = card.tier === 'OMEGA' ? 5 : card.tier === 'APEX' ? 4 : 3;
-    for(let i = 0; i < 5; i++){
-      x.save(); x.translate(48 + i * 34, 676); x.rotate(Math.PI / 4);
-      x.fillStyle = i < filled ? theme.a : 'rgba(143,168,191,0.30)';
-      x.fillRect(-7, -7, 14, 14); x.restore();
-    }
-    rec.tex.needsUpdate = true;
-  }
-
-  function buildCard(card){
-    if(built[card.id]) return built[card.id];
-    const theme = THEMES_REF[card.id] || { a:'#2bffc8', b:'#ff3df0' };
-    const rec = { card, theme, canvas: null, tex: null, img: null, faceApplied: false };
-
-    const group = new THREE.Group();
-    const aCol = new THREE.Color(theme.a);
-    const sideMat = new THREE.MeshBasicMaterial({ color: aCol.clone().multiplyScalar(0.5) });
-    const backMat = new THREE.MeshBasicMaterial({ color: 0x0a0f1e });
-    /* Build 9 lazy faces: the shell ships with a plain dark front. The
-       512x717 canvas texture is only created when the card enters the
-       window around the centered card (applyFace), so a 54 card deck
-       never pays for 54 textures up front. Shells are cheap geometry
-       and shared materials only. */
-    const frontMat = new THREE.MeshBasicMaterial({ color: 0x0d1526 });
-    const slab = new THREE.Mesh(slabGeo, [sideMat, sideMat, sideMat, sideMat, frontMat, backMat]);
-    slab.position.y = CH/2 + LIFT;
-    slab.userData.cardId = card.id;
-    group.add(slab);
-    const rim = new THREE.Mesh(rimGeo, new THREE.MeshBasicMaterial({ color: theme.a }));
-    rim.position.set(0, CH/2 + LIFT, -0.058);
-    group.add(rim);
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({
-      map: glowTex, color: theme.a, transparent: true, opacity: 0.30,
-      blending: THREE.AdditiveBlending, depthWrite: false
-    }));
-    glow.scale.set(6.6, 7.8, 1);
-    glow.position.set(0, CH/2 + LIFT, -0.55);
-    group.add(glow);
-    const ped = new THREE.Mesh(pedGeo, new THREE.MeshBasicMaterial({ color: 0x0c1322 }));
-    ped.position.y = 0.05;
-    group.add(ped);
-    const pedRing = new THREE.Mesh(pedRingGeo, new THREE.MeshBasicMaterial({
-      color: theme.a, transparent: true, opacity: 0.85, side: THREE.DoubleSide
-    }));
-    pedRing.rotation.x = -Math.PI/2; pedRing.position.y = 0.104;
-    group.add(pedRing);
-    const refl = new THREE.Mesh(reflGeo, new THREE.MeshBasicMaterial({
-      color: theme.a, transparent: true, opacity: 0.07, depthWrite: false
-    }));
-    refl.position.y = -(CH/2) + LIFT;
-    refl.scale.y = -1;
-    refl.renderOrder = 1;
-    group.add(refl);
-    rec.refl = refl; rec.slab = slab;
-
-    built[card.id] = { group, slab, card, rec };
-    return built[card.id];
-  }
-
-  const TEX_WINDOW = 6; /* cards either side of center get real faces */
-  function applyFace(rec){
-    if(rec.faceApplied) return;
-    rec.faceApplied = true;
-    const canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 717;
-    rec.canvas = canvas;
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-    rec.tex = tex;
-    const img = new Image();
-    img.onload = () => { rec.img = img; drawFace(rec); };
-    img.src = rec.card.img;
-    if(img.complete && img.naturalWidth) rec.img = img;
-    drawFace(rec);
-    const mats = rec.slab.material.slice();
-    mats[4] = new THREE.MeshBasicMaterial({ map: tex });
-    rec.slab.material = mats;
-    rec.refl.material = new THREE.ShaderMaterial({
-      uniforms: { map: { value: tex }, uOp: { value: 0.62 } },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      fragmentShader: 'uniform sampler2D map; uniform float uOp; varying vec2 vUv; void main(){ vec4 c = texture2D(map, vUv); float a = uOp * pow(1.0 - vUv.y, 1.35); gl_FragColor = vec4(c.rgb, a); }',
-      transparent: true, depthWrite: false
-    });
-  }
-  function ensureWindow(centerIdx){
-    const n = curCards.length;
-    if(!n) return;
-    for(let o = -TEX_WINDOW; o <= TEX_WINDOW; o++){
-      const c = curCards[((centerIdx + o) % n + n) % n];
-      const b = built[c.id];
-      if(b) applyFace(b.rec);
-    }
-  }
-  function textureCount(){
-    return Object.values(built).filter(b => b.rec.faceApplied).length;
-  }
-
-  function buildRoom(){
-    scene.fog = new THREE.FogExp2(0x05070f, 0.010);
-    const dome = new THREE.Mesh(
-      new THREE.CylinderGeometry(30, 30, 42, 40, 1, true),
-      new THREE.MeshBasicMaterial({ map: domeTexMake(), side: THREE.BackSide, fog: false })
-    );
-    dome.position.y = 9;
-    dome.visible = false; /* Build 10: painted room backdrop replaces the dome */
-    scene.add(dome);
-    new THREE.TextureLoader().load('img/room.jpg', t => {
-      t.colorSpace = THREE.SRGBColorSpace;
-      scene.background = t;
-    }, undefined, () => {});
-    /* starfield */
-    const N = 900, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
-    const tints = [[1,1,1],[0.75,0.95,1],[1,0.85,0.95],[0.8,1,0.92]];
-    for(let i = 0; i < N; i++){
-      const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
-      const r = 20 + Math.random() * 7;
-      pos[i*3] = r * Math.sin(ph) * Math.cos(th);
-      pos[i*3+1] = Math.abs(r * Math.cos(ph)) * 0.8 - 1.5;
-      pos[i*3+2] = r * Math.sin(ph) * Math.sin(th);
-      const t = tints[(Math.random() * tints.length) | 0], b = 0.45 + Math.random() * 0.55;
-      col[i*3] = t[0]*b; col[i*3+1] = t[1]*b; col[i*3+2] = t[2]*b;
-    }
-    const sg = new THREE.BufferGeometry();
-    sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    sg.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    stars = new THREE.Points(sg, new THREE.PointsMaterial({
-      size: 0.085, vertexColors: true, fog: false, transparent: true, opacity: 0.9, depthWrite: false
-    }));
-    stars.visible = false; /* painted backdrop carries the starfield */
-    scene.add(stars);
-    /* floor: base, gloss over reflections, glow pool, rings */
-    const base = new THREE.Mesh(new THREE.CircleGeometry(1, 56),
-      new THREE.MeshBasicMaterial({ map: floorTexMake(), transparent: true, opacity: 0.92, depthWrite: false }));
-    base.rotation.x = -Math.PI/2; base.position.y = -0.02; base.renderOrder = 0; base.visible = false; /* painted floor */
-    scene.add(base); floorScales.push([base, 1]);
-    const gloss = new THREE.Mesh(new THREE.CircleGeometry(1, 56),
-      new THREE.MeshBasicMaterial({ color: 0x04060d, transparent: true, opacity: 0.72, depthWrite: false }));
-    gloss.rotation.x = -Math.PI/2; gloss.position.y = 0.0; gloss.renderOrder = 2; gloss.visible = false; /* painted floor */
-    scene.add(gloss); floorScales.push([gloss, 1]);
-    poolMat = new THREE.MeshBasicMaterial({
-      map: glowTex, color: 0x29c7ff, transparent: true, opacity: 0.34,
-      blending: THREE.AdditiveBlending, depthWrite: false
-    });
-    poolMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), poolMat);
-    poolMesh.rotation.x = -Math.PI/2; poolMesh.position.y = 0.012; poolMesh.renderOrder = 3;
-    scene.add(poolMesh);
-    [[0.985, 1.0, 0.30], [0.70, 0.715, 0.20], [0.42, 0.435, 0.26]].forEach(([a, b, op]) => {
-      const m = new THREE.MeshBasicMaterial({
-        color: 0x29c7ff, transparent: true, opacity: op, depthWrite: false, side: THREE.DoubleSide
-      });
-      const ring = new THREE.Mesh(new THREE.RingGeometry(a, b, 72), m);
-      ring.rotation.x = -Math.PI/2; ring.position.y = 0.014; ring.renderOrder = 3; ring.visible = false; /* painted floor rings */
-      scene.add(ring); floorMats.push(m); floorScales.push([ring, 1]);
-    });
-    /* overhead ring lights: blueprint scale, a modest structure over the
-       ring center that projects into the top fifth of the stage */
-    ceilGroup = new THREE.Group();
-    ceilGroup.position.set(0, CEIL_Y, 0);
-    const t1 = new THREE.Mesh(new THREE.TorusGeometry(CEIL_R, 0.030, 10, 120),
-      new THREE.MeshBasicMaterial({ color: 0x8a6cff, fog: false }));
-    t1.rotation.x = Math.PI/2; ceilGroup.add(t1);
-    ceilThemeMat = new THREE.MeshBasicMaterial({ color: 0xe07b39, fog: false });
-    const t2 = new THREE.Mesh(new THREE.TorusGeometry(CEIL_R * 0.68, 0.020, 10, 100), ceilThemeMat);
-    t2.rotation.x = Math.PI/2; t2.position.y = -0.14; ceilGroup.add(t2);
-    const t3 = new THREE.Mesh(new THREE.TorusGeometry(CEIL_R, 0.011, 8, 120),
-      new THREE.MeshBasicMaterial({ color: 0x2bffc8, fog: false }));
-    t3.rotation.x = Math.PI/2; t3.position.y = 0.16; ceilGroup.add(t3);
-    ceilGroup.visible = false; /* the backdrop's ceiling machine replaces the ring lights */
-    scene.add(ceilGroup);
-    ringGroup = new THREE.Group();
-    scene.add(ringGroup);
-  }
-
-  function layoutFloor(){
-    /* discs must reach past the camera (which now sits outside the ring)
-       so the floor reads as a surface the viewer stands over, not a rug */
-    const discR = radius + camDist + 7;
-    floorScales.forEach(([m, f]) => { m.scale.set(discR * f, discR * f, 1); });
-    if(poolMesh){ poolMesh.position.set(0, 0.012, radius); poolMesh.scale.set(8.2, 5.4, 1); }
-  }
-
-  /* Camera framing derived from the stage aspect at runtime: distance is
-     the larger of the width-driven and height-driven distances, so the
-     centered card lands inside both blueprint bands at any aspect.
-     Build 7: the stage height now flexes with the one-screen layout, so
-     stage aspect roams wider than Build 6 ever saw. The width share is
-     the gated band (0.38-0.45, target 0.415); the height target is
-     derived from it through the card's own aspect and clamped, so at a
-     short wide stage the card grows taller in frame instead of shrinking
-     sideways out of the band, and at a tall stage it eases back. The
-     ceiling rings scale mildly with distance so their angular size, and
-     their place in the top fifth, survives the same roam. */
-  let ceilScale = 1;
-  function frameCamera(){
-    if(!camera || !stage) return;
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if(!w || !h) return;
-    camera.aspect = w / h;
-    const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const tanH = tanV * camera.aspect;
-    const dW = (CW / 2) / (0.345 * tanH);
-    const thT = Math.min(0.72, Math.max(0.36, 0.345 * camera.aspect / (CW / CH)));
-    const dH = (CH / 2) / (thT * tanV);
-    camDist = Math.max(dW, dH);
-    camera.position.set(0, CAM_Y, radius + camDist);
-    /* Build 10: on short wide stages (the info panel and HUD bar earn
-       their room from stage height) the card grows tall in frame and its
-       base plane sinks past the dais; easing the look target down lifts
-       the whole composition back onto the pedestal. */
-    const lookY = LOOK_Y - Math.max(0, camera.aspect - 1.1) * 1.1;
-    camera.lookAt(0, lookY, radius);
-    camera.updateProjectionMatrix();
-    camera.updateMatrixWorld();
-    if(ceilGroup && ceilGroup.visible){
-      /* Build 9: with 54 cards the ring radius is ~25 units, so a fixed
-         ceiling over the ring center projects mid-frame or off the top
-         depending on aspect. Instead, place the ceiling over the front
-         arc and calibrate it by projection: iterate until its projected
-         center sits at 10% of stage height and its projected span is
-         ~17% of stage height, at any aspect or radius. */
-      ceilGroup.position.z = radius;
-      const targetY = 0.10, targetSpan = 0.17;
-      for(let it = 0; it < 3; it++){
-        const cy = ceilGroup.position.y;
-        const pC = projectPt(0, cy, radius);
-        const pT = projectPt(0, cy, radius + CEIL_R * ceilScale);
-        const pB = projectPt(0, cy, radius - CEIL_R * ceilScale);
-        const span = Math.abs(pT.fy - pB.fy), mid = (pT.fy + pB.fy) / 2;
-        const d = Math.max(1, camera.position.distanceTo(new THREE.Vector3(0, cy, radius)));
-        const worldPerFy = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * d;
-        ceilGroup.position.y = cy + (mid - targetY) * worldPerFy;
-        if(span > 0.001) ceilScale = Math.min(1.8, Math.max(0.25, ceilScale * (targetSpan / span)));
-        ceilGroup.scale.set(ceilScale, 1, ceilScale);
-      }
-    }
-    layoutFloor();
-  }
-
-  function setCards(list){
-    if(!inited) return;
-    curCards = list.slice();
-    stepDeg = curCards.length > 1 ? 360 / curCards.length : 0;
-    radius = curCards.length <= 1 ? 4.6
-      : curCards.length === 2 ? 3.8
-      : Math.min(14, Math.max(4.4, (CW/2 + 0.24) / Math.tan(Math.PI / curCards.length)));
-    while(ringGroup.children.length) ringGroup.remove(ringGroup.children[0]);
-    pickMeshes = [];
-    curCards.forEach((card, i) => {
-      const b = buildCard(card);
-      const a = i * stepDeg * Math.PI / 180;
-      /* front of the ring is the +Z side, faces pointing outward toward
-         the camera, which sits beyond the front card */
-      b.group.position.set(radius * Math.sin(a), 0, radius * Math.cos(a));
-      b.group.lookAt(radius * Math.sin(a) * 2, 0, radius * Math.cos(a) * 2);
-      b.group.userData.listIndex = i;
-      b.group.userData.ringPos = b.group.position.clone();
-      b.group.userData.ringRotY = b.group.rotation.y;
-      b.slab.userData.listIndex = i;
-      ringGroup.add(b.group);
-      pickMeshes.push(b.slab);
-    });
-    lastCenter = -1;
-    frameCamera();
-    ensureWindow(0);
-  }
-
-  const _v = new THREE.Vector3();
-  function projectPt(x, y, z){
-    _v.set(x, y, z).project(camera);
-    return { fx: (_v.x * 0.5 + 0.5), fy: (1 - (_v.y * 0.5 + 0.5)), behind: _v.z > 1 };
-  }
-  /* Projected composition, as fractions of the stage. This is what the
-     Build 6 ship gate measures, at several viewport sizes. */
-  function measure(){
-    if(!inited || !curCards.length) return lastMeasure;
-    const n = curCards.length;
-    const rot = getRot ? getRot() : 0;
-    const ci = stepDeg ? ((Math.round(-rot / stepDeg) % n) + n) % n : 0;
-    const b = built[curCards[ci].id];
-    if(!b) return lastMeasure;
-    const box = new THREE.Box3().setFromObject(b.slab);
-    let minFx = 1e9, maxFx = -1e9, minFy = 1e9, maxFy = -1e9;
-    for(const cx of [box.min.x, box.max.x]) for(const cy of [box.min.y, box.max.y]) for(const cz of [box.min.z, box.max.z]){
-      const p = projectPt(cx, cy, cz);
-      minFx = Math.min(minFx, p.fx); maxFx = Math.max(maxFx, p.fx);
-      minFy = Math.min(minFy, p.fy); maxFy = Math.max(maxFy, p.fy);
-    }
-    const floor = projectPt(0, 0, radius);
-    const reflBot = projectPt(0, LIFT - CH, radius);
-    let ceilTop = 1e9, ceilBot = -1e9;
-    const csr = CEIL_R * ceilScale;
-    const cz = ceilGroup ? ceilGroup.position.z : 0;
-    const cyY = ceilGroup ? ceilGroup.position.y : CEIL_Y;
-    for(const [px, pz] of [[0, cz + csr], [0, cz - csr], [csr, cz], [-csr, cz], [0, cz + csr * 0.68], [0, cz - csr * 0.68]]){
-      const p = projectPt(px, cyY, pz);
-      ceilTop = Math.min(ceilTop, p.fy); ceilBot = Math.max(ceilBot, p.fy);
-    }
-    const ceilHidden = !ceilGroup || !ceilGroup.visible;
-    lastMeasure = {
-      centerIndex: ci,
-      cardW: +(maxFx - minFx).toFixed(3), cardH: +(maxFy - minFy).toFixed(3),
-      cardLeft: +minFx.toFixed(3), cardTop: +minFy.toFixed(3),
-      floorY: +floor.fy.toFixed(3), reflBottom: +reflBot.fy.toFixed(3),
-      ceilTop: ceilHidden ? null : +ceilTop.toFixed(3), ceilBot: ceilHidden ? null : +ceilBot.toFixed(3),
-      camDist: +camDist.toFixed(2), radius: +radius.toFixed(2),
-      aspect: +camera.aspect.toFixed(3),
-      rectPx: null
-    };
-    const sw = stage.clientWidth, sh = stage.clientHeight;
-    if(sw && sh) lastMeasure.rectPx = {
-      x: Math.round(minFx * sw), y: Math.round(minFy * sh),
-      w: Math.round((maxFx - minFx) * sw), h: Math.round((maxFy - minFy) * sh)
-    };
-    return lastMeasure;
-  }
-
-  function placeReticle(){
-    if(!reticleEl) return;
-    const m = measure();
-    if(!m || !m.rectPx){ reticleEl.style.visibility = 'hidden'; if(hudarcEl) hudarcEl.style.visibility = 'hidden'; return; }
-    const pad = 12, r = m.rectPx;
-    reticleEl.style.visibility = 'visible';
-    reticleEl.style.left = (r.x - pad) + 'px';
-    reticleEl.style.top = (r.y - pad) + 'px';
-    reticleEl.style.width = (r.w + pad * 2) + 'px';
-    reticleEl.style.height = (r.h + pad * 2) + 'px';
-    const cy = (r.y + r.h / 2) + 'px';
-    stage.querySelectorAll('.garrow').forEach(a => { a.style.top = cy; });
-    if(hudarcEl){
-      const size = Math.round(Math.max(r.w, r.h) * 1.42);
-      hudarcEl.style.visibility = 'visible';
-      hudarcEl.style.left = Math.round(r.x + r.w / 2 - size / 2) + 'px';
-      hudarcEl.style.top = Math.round(r.y + r.h / 2 - size / 2) + 'px';
-      hudarcEl.style.width = size + 'px';
-      hudarcEl.style.height = size + 'px';
-    }
-  }
-
-  function tick(){
-    requestAnimationFrame(tick);
-    if(!active || document.hidden || !inited) return;
-    const rot = getRot ? getRot() : 0;
-    ringGroup.rotation.y = rot * Math.PI / 180;
-    /* back-arc cards are exhibits nobody can read; hide them so the room
-       behind the front arc stays dark like the reference */
-    const rotRad = rot * Math.PI / 180;
-    ringGroup.children.forEach(g => {
-      let a = (g.userData.listIndex * stepDeg + rot) % 360;
-      if(a > 180) a -= 360; if(a < -180) a += 360;
-      g.visible = Math.abs(a) <= 108;
-      const o = stepDeg ? a / stepDeg : 0; /* continuous offset in steps */
-      if(Math.abs(o) <= 2.6 && g.userData.ringPos){
-        const ao = Math.abs(o);
-        const dispA = Math.sign(o) * (ao <= 1 ? ao * 7.5 : 7.5 + (ao - 1) * 3.5), dist = radius, sc = 1 - 0.13 * ao;
-        const phi = (dispA - rot) * Math.PI / 180;
-        g.position.set(dist * Math.sin(phi), 0, dist * Math.cos(phi));
-        const push = new THREE.Vector3(0, 0, -1.5 * Math.abs(o)).applyAxisAngle(new THREE.Vector3(0, 1, 0), -rotRad);
-        g.position.add(push);
-        g.rotation.y = phi;
-        g.scale.setScalar(Math.max(0.68, sc));
-      } else if(g.userData.ringPos){
-        g.position.copy(g.userData.ringPos);
-        g.rotation.y = g.userData.ringRotY;
-        g.scale.setScalar(1);
-      }
-      const halo = g.children[2];
-      if(halo && halo.material){
-        const heat = Math.max(0, Math.cos(a * Math.PI / 180));
-        halo.material.opacity = 0.14 + 0.34 * heat * heat;
-      }
-    });
-    if(curCards.length && stepDeg){
-      const n = curCards.length;
-      const ci = ((Math.round(-rot / stepDeg) % n) + n) % n;
-      if(ci !== lastCenter){
-        lastCenter = ci;
-        ensureWindow(ci);
-        const th = THEMES_REF[curCards[ci].id];
-        if(th){
-          poolMat.color.set(th.a);
-          floorMats.forEach(m => m.color.set(th.a));
-          ceilThemeMat.color.set(th.a);
-        }
-      }
-    }
-    if(!reduceMotion){
-      ceilGroup.rotation.y += 0.0009;
-      stars.rotation.y += 0.00012;
-    }
-    placeReticle();
-    renderer.render(scene, camera);
-  }
-
-  function resize(){
-    if(!inited || !stage) return;
-    const w = stage.clientWidth, h = stage.clientHeight;
-    if(!w || !h) return;
-    renderer.setSize(w, h, false);
-    frameCamera();
-  }
-
-  return {
-    init(stageEl, getRotFn, reticle, hudarc){
-      if(inited) return true;
-      try{
-        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-        if(!renderer || !renderer.getContext()) return false;
-      }catch(e){ return false; }
-      stage = stageEl; getRot = getRotFn; reticleEl = reticle || null; hudarcEl = hudarc || null;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.setClearColor(0x05070f, 0);
-      const holder = stage.querySelector('#g3d');
-      if(!holder) return false;
-      holder.appendChild(renderer.domElement);
-      scene = new THREE.Scene();
-      camera = new THREE.PerspectiveCamera(50, 1, 0.1, 160);
-      camera.position.set(0, CAM_Y, radius + camDist);
-      camera.lookAt(0, LOOK_Y, radius);
-      raycaster = new THREE.Raycaster();
-      glowTex = radialGlowTex();
-      slabGeo = new THREE.BoxGeometry(CW, CH, 0.09);
-      rimGeo = new THREE.PlaneGeometry(CW + 0.16, CH + 0.16);
-      reflGeo = new THREE.PlaneGeometry(CW, CH);
-      pedGeo = new THREE.CylinderGeometry(1.32, 1.48, 0.10, 28);
-      pedRingGeo = new THREE.RingGeometry(1.14, 1.32, 28);
-      buildRoom();
-      inited = true;
-      if(window.ResizeObserver) new ResizeObserver(() => resize()).observe(stage);
-      resize();
-      window.addEventListener('resize', resize);
-      requestAnimationFrame(tick);
-      return true;
-    },
-    setCards,
-    setActive(b){
-      active = !!b;
-      if(active) resize();
-    },
-    pick(x, y){
-      if(!inited || !pickMeshes.length) return -1;
-      const rect = renderer.domElement.getBoundingClientRect();
-      if(!rect.width || !rect.height) return -1;
-      const v = new THREE.Vector2(
-        ((x - rect.left) / rect.width) * 2 - 1,
-        -((y - rect.top) / rect.height) * 2 + 1
-      );
-      raycaster.setFromCamera(v, camera);
-      const hits = raycaster.intersectObjects(pickMeshes, false);
-      return hits.length ? hits[0].object.userData.listIndex : -1;
-    },
-    frontBoxes(){
-      if(!inited || !curCards.length) return [];
-      const n = curCards.length;
-      const rot = getRot ? getRot() : 0;
-      const ci = stepDeg ? ((Math.round(-rot / stepDeg) % n) + n) % n : 0;
-      const out = [];
-      for(let o = -3; o <= 3; o++){
-        const idx = ((ci + o) % n + n) % n;
-        const b = built[curCards[idx].id];
-        if(!b) continue;
-        const box = new THREE.Box3().setFromObject(b.slab);
-        let l = 1e9, r = -1e9, t = 1e9, bt = -1e9;
-        for(const cx of [box.min.x, box.max.x]) for(const cy of [box.min.y, box.max.y]) for(const cz of [box.min.z, box.max.z]){
-          const q = projectPt(cx, cy, cz);
-          l = Math.min(l, q.fx); r = Math.max(r, q.fx); t = Math.min(t, q.fy); bt = Math.max(bt, q.fy);
-        }
-        out.push({ o, l: +l.toFixed(3), r: +r.toFixed(3), t: +t.toFixed(3), b: +bt.toFixed(3) });
-      }
-      return out;
-    },
-    measure,
-    debug(){
-      return {
-        inited, active, cards: curCards.length, pickMeshes: pickMeshes.length,
-        center: lastCenter, radius: +radius.toFixed(2),
-        reflections: Object.keys(built).length,
-        frontBoxes: this.frontBoxes ? this.frontBoxes() : [],
-        textures: textureCount(), shells: Object.keys(built).length,
-        composition: measure()
-      };
-    }
-  };
-})();
-
-window.dispatchEvent(new Event('three-ready'));
-</script>
 
 </body>
 </html>
